@@ -1,0 +1,6983 @@
+{
+ "_conventions": {
+  "units": "metre",
+  "forward": "+X",
+  "up": "+Y",
+  "right": "+Z",
+  "turret": "kule dosyasini body icinde turretPivot konumuna koyun, +Y ekseninde dondurun (turretYaw)",
+  "gun": "silah dosyasini gunParent icinde gunPivot konumuna koyun, +Y ekseninde dondurun (bearingUKSSTurretYaw)",
+  "origin": "ground = zemin y=0; center = govde ekseni",
+  "names": "ikinci listedeki adlar",
+  "waterline": "deniz araclarinda y=0 su hatti",
+  "area": "alanlar 10x10 m, hatlar X ekseni boyunca 10 m; ucuca dizilir",
+  "barriers": "set, tel, engel, hendek Z ekseni boyunca uzanir; hendek y=0 altina iner",
+  "alpha": "sis, duman ve alan zeminleri yari saydam (alphaMode BLEND)"
+ },
+ "types": {
+  "CGF_T-55": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_T-55.glb",
+    "turret": "kara/CGF_T-55_Turret.glb"
+   },
+   "turretPivot": [
+    0.15,
+    1.405,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    6.71,
+    1.59,
+    3.27
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 11952,
+    "turret": 2290
+   }
+  },
+  "CGF_T-62": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_T-62.glb",
+    "turret": "kara/CGF_T-62_Turret.glb"
+   },
+   "turretPivot": [
+    0.1,
+    1.405,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.13,
+    1.59,
+    3.3
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 12080,
+    "turret": 2290
+   }
+  },
+  "CGF_T-64": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_T-64.glb",
+    "turret": "kara/CGF_T-64_Turret.glb"
+   },
+   "turretPivot": [
+    0.05,
+    1.365,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.04,
+    1.49,
+    3.48
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 16360,
+    "turret": 3826
+   }
+  },
+  "CGF_T80": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_T80.glb",
+    "turret": "kara/CGF_T80_Turret.glb"
+   },
+   "turretPivot": [
+    0.15,
+    1.425,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.5,
+    1.65,
+    3.71
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 17224,
+    "turret": 4666
+   }
+  },
+  "CGF_T14ARMATA": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_T14ARMATA.glb",
+    "turret": "kara/CGF_T14ARMATA_Turret.glb"
+   },
+   "turretPivot": [
+    -0.5,
+    1.665,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    8.72,
+    1.74,
+    3.83
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 15272,
+    "turret": 3180
+   }
+  },
+  "CGF_PT-91": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_PT-91.glb",
+    "turret": "kara/CGF_PT-91_Turret.glb"
+   },
+   "turretPivot": [
+    0.1,
+    1.375,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.46,
+    1.59,
+    3.62
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 17144,
+    "turret": 5146
+   }
+  },
+  "CGF_CHALLENGER-2": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_CHALLENGER-2.glb",
+    "turret": "kara/CGF_CHALLENGER-2_Turret.glb"
+   },
+   "turretPivot": [
+    0.3,
+    1.595,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    8.45,
+    1.67,
+    3.58
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 15368,
+    "turret": 3140
+   }
+  },
+  "CGF_LEO1A5": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_LEO1A5.glb",
+    "turret": "kara/CGF_LEO1A5_Turret.glb"
+   },
+   "turretPivot": [
+    0.15,
+    1.505,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.21,
+    1.58,
+    3.4
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 16952,
+    "turret": 3652
+   }
+  },
+  "CGF_LEO1T": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_LEO1T.glb",
+    "turret": "kara/CGF_LEO1T_Turret.glb"
+   },
+   "turretPivot": [
+    0.15,
+    1.505,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.21,
+    1.58,
+    3.4
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 16952,
+    "turret": 3124
+   }
+  },
+  "CGF_LEO2A4": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_LEO2A4.glb",
+    "turret": "kara/CGF_LEO2A4_Turret.glb"
+   },
+   "turretPivot": [
+    0.1,
+    1.665,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.82,
+    1.74,
+    3.85
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 17440,
+    "turret": 3540
+   }
+  },
+  "CGF_LEO2A6": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_LEO2A6.glb",
+    "turret": "kara/CGF_LEO2A6_Turret.glb"
+   },
+   "turretPivot": [
+    0.1,
+    1.665,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.82,
+    1.74,
+    3.85
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 17440,
+    "turret": 3540
+   }
+  },
+  "CGF_LEONIDAS2": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_LEONIDAS2.glb",
+    "turret": "kara/CGF_LEONIDAS2_Turret.glb"
+   },
+   "turretPivot": [
+    0.35,
+    1.62,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    5.94,
+    3.32,
+    2.86
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 12212,
+    "turret": 644
+   }
+  },
+  "CGF_M1A1": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_M1A1.glb",
+    "turret": "kara/CGF_M1A1_Turret.glb"
+   },
+   "turretPivot": [
+    0.35,
+    1.565,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    8.04,
+    1.64,
+    3.79
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 16072,
+    "turret": 3316
+   }
+  },
+  "CGF_M1A2": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_M1A2.glb",
+    "turret": "kara/CGF_M1A2_Turret.glb"
+   },
+   "turretPivot": [
+    0.35,
+    1.565,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    8.04,
+    1.64,
+    3.79
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 16072,
+    "turret": 3586
+   }
+  },
+  "CGF_ALTAY": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_ALTAY.glb",
+    "turret": "kara/CGF_ALTAY_Turret.glb"
+   },
+   "turretPivot": [
+    0.1,
+    1.705,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.52,
+    1.78,
+    3.98
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 14536,
+    "turret": 4200
+   }
+  },
+  "CGF_M60TM": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_M60TM.glb",
+    "turret": "kara/CGF_M60TM_Turret.glb"
+   },
+   "turretPivot": [
+    0.35,
+    1.645,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.07,
+    1.72,
+    3.66
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 15272,
+    "turret": 3004
+   }
+  },
+  "CGF_YAVUZ_T155": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_YAVUZ_T155.glb",
+    "turret": "kara/CGF_YAVUZ_T155_Turret.glb"
+   },
+   "turretPivot": [
+    -2.7,
+    1.55,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    9.38,
+    3.45,
+    3.15
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 8068,
+    "turret": 1360
+   }
+  },
+  "CGF_BMP-3": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_BMP-3.glb",
+    "turret": "kara/CGF_BMP-3_Turret.glb"
+   },
+   "turretPivot": [
+    0.35,
+    1.765,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.21,
+    3.42,
+    3.35
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 13508,
+    "turret": 2352
+   }
+  },
+  "CGF_BTR80": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_BTR80.glb",
+    "turret": "kara/CGF_BTR80_Turret.glb"
+   },
+   "turretPivot": [
+    0.95,
+    2.025,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.91,
+    3.68,
+    3.08
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10764,
+    "turret": 744
+   }
+  },
+  "CGF_BTR90": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_BTR90.glb",
+    "turret": "kara/CGF_BTR90_Turret.glb"
+   },
+   "turretPivot": [
+    0.55,
+    2.125,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.9,
+    3.78,
+    3.38
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10764,
+    "turret": 1876
+   }
+  },
+  "CGF_MARDER_1A3": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_MARDER_1A3.glb",
+    "turret": "kara/CGF_MARDER_1A3_Turret.glb"
+   },
+   "turretPivot": [
+    0.45,
+    1.945,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.08,
+    3.6,
+    3.58
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 13908,
+    "turret": 1972
+   }
+  },
+  "CGF_ACV-300": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_ACV-300.glb",
+    "turret": "kara/CGF_ACV-300_Turret.glb"
+   },
+   "turretPivot": [
+    -0.15,
+    1.905,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    5.31,
+    3.56,
+    3.02
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10500,
+    "turret": 1572
+   }
+  },
+  "CGF_VAB": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_VAB.glb",
+    "turret": "kara/CGF_VAB_Turret.glb"
+   },
+   "turretPivot": [
+    -0.2,
+    2.105,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    6.16,
+    3.76,
+    2.67
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5796,
+    "turret": 1572
+   }
+  },
+  "CGF_MOWAG-PIRANHA-II": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_MOWAG-PIRANHA-II.glb",
+    "turret": "kara/CGF_MOWAG-PIRANHA-II_Turret.glb"
+   },
+   "turretPivot": [
+    -0.35,
+    1.895,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    6.51,
+    3.55,
+    2.68
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10700,
+    "turret": 1572
+   }
+  },
+  "CGF_PARS III 8X8": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_PARS_III_8X8.glb",
+    "turret": "kara/CGF_PARS_III_8X8_Turret.glb"
+   },
+   "turretPivot": [
+    -0.3,
+    2.295,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    8.18,
+    3.95,
+    3.18
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10668,
+    "turret": 1572
+   }
+  },
+  "CGF_PARS-III-8X8-RUAG": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_PARS-III-8X8-RUAG.glb",
+    "turret": "kara/CGF_PARS-III-8X8-RUAG_Turret.glb"
+   },
+   "turretPivot": [
+    -0.3,
+    2.295,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    8.18,
+    3.95,
+    3.18
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10668,
+    "turret": 1680
+   }
+  },
+  "CGF_PARS III 8x8 (RUAG)": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_PARS-III-8X8-RUAG.glb",
+    "turret": "kara/CGF_PARS-III-8X8-RUAG_Turret.glb"
+   },
+   "turretPivot": [
+    -0.3,
+    2.295,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    8.18,
+    3.95,
+    3.18
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10668,
+    "turret": 1680
+   },
+   "sameAs": "CGF_PARS-III-8X8-RUAG"
+  },
+  "CGF_RUAG": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_PARS-III-8X8-RUAG.glb",
+    "turret": "kara/CGF_PARS-III-8X8-RUAG_Turret.glb"
+   },
+   "turretPivot": [
+    -0.3,
+    2.295,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    8.18,
+    3.95,
+    3.18
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10668,
+    "turret": 1680
+   },
+   "sameAs": "CGF_PARS-III-8X8-RUAG"
+  },
+  "CGF_FNSS_AV8": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_FNSS_AV8.glb",
+    "turret": "kara/CGF_FNSS_AV8_Turret.glb"
+   },
+   "turretPivot": [
+    -0.35,
+    2.345,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    8.18,
+    4.0,
+    3.18
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10540,
+    "turret": 1936
+   }
+  },
+  "CGF_ZSU234": {
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_ZSU234.glb",
+    "turret": "kara/CGF_ZSU234_Turret.glb"
+   },
+   "turretPivot": [
+    0.1,
+    1.345,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    6.66,
+    1.42,
+    3.13
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 12272,
+    "turret": 1728
+   }
+  },
+  "CGF_M60TM_FIRAT": {
+   "kind": "turret+gun",
+   "files": {
+    "body": "kara/CGF_M60TM_FIRAT.glb",
+    "turret": "kara/CGF_M60TM_FIRAT_Turret.glb",
+    "gun": "kara/CGF_M60TM_FIRAT_Gun.glb"
+   },
+   "turretPivot": [
+    0.35,
+    1.645,
+    0.0
+   ],
+   "gunPivot": [
+    -0.35,
+    1.0,
+    -0.05
+   ],
+   "gunParent": "turret",
+   "bodySize_LHW_m": [
+    7.07,
+    1.72,
+    3.86
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 15992,
+    "turret": 3168,
+    "gun": 980
+   }
+  },
+  "CGF_M60TM_VOLKAN": {
+   "kind": "turret+gun",
+   "files": {
+    "body": "kara/CGF_M60TM_VOLKAN.glb",
+    "turret": "kara/CGF_M60TM_VOLKAN_Turret.glb",
+    "gun": "kara/CGF_M60TM_VOLKAN_Gun.glb"
+   },
+   "turretPivot": [
+    0.35,
+    1.645,
+    0.0
+   ],
+   "gunPivot": [
+    -0.75,
+    1.0,
+    0.0
+   ],
+   "gunParent": "turret",
+   "bodySize_LHW_m": [
+    7.07,
+    1.95,
+    3.86
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 16112,
+    "turret": 3324,
+    "gun": 980
+   }
+  },
+  "OWNSHIP_MODLEO2A4": {
+   "kind": "turret+gun",
+   "files": {
+    "body": "kara/OWNSHIP_MODLEO2A4.glb",
+    "turret": "kara/OWNSHIP_MODLEO2A4_Turret.glb",
+    "gun": "kara/OWNSHIP_MODLEO2A4_Gun.glb"
+   },
+   "turretPivot": [
+    0.1,
+    1.665,
+    0.0
+   ],
+   "gunPivot": [
+    -1.25,
+    0.86,
+    0.0
+   ],
+   "gunParent": "turret",
+   "bodySize_LHW_m": [
+    7.82,
+    1.74,
+    3.85
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 17440,
+    "turret": 3540,
+    "gun": 980
+   }
+  },
+  "OWNSHIP_ZPTZMA": {
+   "kind": "turret+gun",
+   "files": {
+    "body": "kara/OWNSHIP_ZPTZMA.glb",
+    "turret": "kara/OWNSHIP_ZPTZMA_Turret.glb",
+    "gun": "kara/OWNSHIP_ZPTZMA_Gun.glb"
+   },
+   "turretPivot": [
+    -0.15,
+    1.905,
+    0.0
+   ],
+   "gunPivot": [
+    -0.4,
+    0.62,
+    -0.0
+   ],
+   "gunParent": "turret",
+   "bodySize_LHW_m": [
+    5.31,
+    3.56,
+    3.02
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10500,
+    "turret": 1572,
+    "gun": 980
+   }
+  },
+  "CGF_ZPTZMA": {
+   "kind": "turret+gun",
+   "files": {
+    "body": "kara/OWNSHIP_ZPTZMA.glb",
+    "turret": "kara/OWNSHIP_ZPTZMA_Turret.glb",
+    "gun": "kara/OWNSHIP_ZPTZMA_Gun.glb"
+   },
+   "turretPivot": [
+    -0.15,
+    1.905,
+    0.0
+   ],
+   "gunPivot": [
+    -0.4,
+    0.62,
+    -0.0
+   ],
+   "gunParent": "turret",
+   "bodySize_LHW_m": [
+    5.31,
+    3.56,
+    3.02
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10500,
+    "turret": 1572,
+    "gun": 980
+   },
+   "sameAs": "OWNSHIP_ZPTZMA"
+  },
+  "CGF_KIRPI1": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_KIRPI1.glb",
+    "gun": "kara/CGF_KIRPI1_Gun.glb"
+   },
+   "gunPivot": [
+    0.1,
+    2.89,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    7.63,
+    4.65,
+    3.03
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7128,
+    "gun": 980
+   }
+  },
+  "CGF_KIRPI2": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_KIRPI2.glb",
+    "gun": "kara/CGF_KIRPI2_Gun.glb"
+   },
+   "gunPivot": [
+    0.1,
+    2.99,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    7.63,
+    4.75,
+    3.03
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7128,
+    "gun": 1004
+   }
+  },
+  "CGF_EJDER_YALCIN": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_EJDER_YALCIN.glb",
+    "gun": "kara/CGF_EJDER_YALCIN_Gun.glb"
+   },
+   "gunPivot": [
+    -0.35,
+    2.34,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    5.97,
+    4.1,
+    3.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7064,
+    "gun": 980
+   }
+  },
+  "CGF_KOBRA2": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_KOBRA2.glb",
+    "gun": "kara/CGF_KOBRA2_Gun.glb"
+   },
+   "gunPivot": [
+    -0.3,
+    2.29,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    6.45,
+    4.05,
+    3.07
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7068,
+    "gun": 980
+   }
+  },
+  "CGF_COBRA1": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_COBRA1.glb",
+    "gun": "kara/CGF_COBRA1_Gun.glb"
+   },
+   "gunPivot": [
+    -0.35,
+    2.14,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    5.61,
+    3.9,
+    2.74
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 6000,
+    "gun": 980
+   }
+  },
+  "CGF_HUMVEE": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_HUMVEE.glb",
+    "gun": "kara/CGF_HUMVEE_Gun.glb"
+   },
+   "gunPivot": [
+    -0.35,
+    1.87,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    4.98,
+    3.63,
+    2.68
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5932,
+    "gun": 748
+   }
+  },
+  "CGF_HUMWEE": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_HUMVEE.glb",
+    "gun": "kara/CGF_HUMVEE_Gun.glb"
+   },
+   "gunPivot": [
+    -0.35,
+    1.87,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    4.98,
+    3.63,
+    2.68
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5932,
+    "gun": 748
+   },
+   "sameAs": "CGF_HUMVEE"
+  },
+  "CGF_JEEP-COMANCHE": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_JEEP-COMANCHE.glb",
+    "gun": "kara/CGF_JEEP-COMANCHE_Gun.glb"
+   },
+   "gunPivot": [
+    -1.45,
+    1.55,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    4.37,
+    1.72,
+    2.07
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5720,
+    "gun": 296
+   }
+  },
+  "CGF_AKTAN_ARMORED": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_AKTAN_ARMORED.glb",
+    "gun": "kara/CGF_AKTAN_ARMORED_Gun.glb"
+   },
+   "gunPivot": [
+    3.18,
+    3.065,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    9.26,
+    3.5,
+    3.15
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 9072,
+    "gun": 980
+   }
+  },
+  "CGF_AKTAN_UNARMORED": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_AKTAN_UNARMORED.glb",
+    "gun": "kara/CGF_AKTAN_UNARMORED_Gun.glb"
+   },
+   "gunPivot": [
+    3.36,
+    2.915,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    9.26,
+    3.35,
+    3.1
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 8876,
+    "gun": 700
+   }
+  },
+  "CGF_M1126_STRYKER": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_M1126_STRYKER.glb",
+    "gun": "kara/CGF_M1126_STRYKER_Gun.glb"
+   },
+   "gunPivot": [
+    0.3,
+    2.06,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    7.13,
+    3.72,
+    2.9
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10524,
+    "gun": 980
+   }
+  },
+  "CGF_M113_A2": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_M113_A2.glb",
+    "gun": "kara/CGF_M113_A2_Gun.glb"
+   },
+   "gunPivot": [
+    0.2,
+    1.87,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    4.97,
+    3.53,
+    2.89
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 9772,
+    "gun": 748
+   }
+  },
+  "CGF_PANHARD-VBL": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_PANHARD-VBL.glb",
+    "gun": "kara/CGF_PANHARD-VBL_Gun.glb"
+   },
+   "gunPivot": [
+    -0.45,
+    1.74,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    4.31,
+    3.5,
+    2.54
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 6856,
+    "gun": 700
+   }
+  },
+  "CGF_TTZA": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_TTZA.glb",
+    "gun": "kara/CGF_TTZA_Gun.glb"
+   },
+   "gunPivot": [
+    -0.1,
+    2.49,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    6.65,
+    4.25,
+    3.02
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7064,
+    "gun": 1076
+   }
+  },
+  "CGF_ADVANCED ARMORED PERSONNEL CARRIER": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_ADVANCED_ARMORED_PERSONNEL_CARRIER.glb",
+    "gun": "kara/CGF_ADVANCED_ARMORED_PERSONNEL_CARRIER_Gun.glb"
+   },
+   "gunPivot": [
+    -0.2,
+    2.29,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    7.18,
+    3.95,
+    2.98
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 8464,
+    "gun": 980
+   }
+  },
+  "CGF_ASKERI_TEKERLEKLI": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_ASKERI_TEKERLEKLI.glb",
+    "gun": "kara/CGF_ASKERI_TEKERLEKLI_Gun.glb"
+   },
+   "gunPivot": [
+    0.2,
+    2.69,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    6.96,
+    4.45,
+    3.02
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7128,
+    "gun": 980
+   }
+  },
+  "CGF_ARMORED_COMBAT_VEHICLE": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_ARMORED_COMBAT_VEHICLE.glb",
+    "gun": "kara/CGF_ARMORED_COMBAT_VEHICLE_Gun.glb"
+   },
+   "gunPivot": [
+    -0.3,
+    2.14,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    6.58,
+    3.8,
+    2.93
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 6132,
+    "gun": 1076
+   }
+  },
+  "CGF_PARS_WEAPON_CARRIER": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_PARS_WEAPON_CARRIER.glb",
+    "gun": "kara/CGF_PARS_WEAPON_CARRIER_Gun.glb"
+   },
+   "gunPivot": [
+    -0.95,
+    1.79,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    5.38,
+    3.45,
+    2.68
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 6132,
+    "gun": 1154
+   }
+  },
+  "CGF_TIGER_WEAPON_CARRIER": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_TIGER_WEAPON_CARRIER.glb",
+    "gun": "kara/CGF_TIGER_WEAPON_CARRIER_Gun.glb"
+   },
+   "gunPivot": [
+    -0.75,
+    1.59,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    5.64,
+    3.25,
+    3.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 11596,
+    "gun": 1154
+   }
+  },
+  "CGF_SABER-25": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_SABER-25.glb",
+    "gun": "kara/CGF_SABER-25_Gun.glb"
+   },
+   "gunPivot": [
+    -0.15,
+    1.905,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    5.31,
+    3.56,
+    3.02
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10500,
+    "gun": 1572
+   }
+  },
+  "CGF_90": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_90.glb",
+    "gun": "kara/CGF_90_Gun.glb"
+   },
+   "gunPivot": [
+    -0.2,
+    1.945,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    6.18,
+    3.6,
+    2.78
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 6132,
+    "gun": 2004
+   }
+  },
+  "M60_SarpMono": {
+   "kind": "gun",
+   "files": {
+    "body": "kara/M60_SarpMono.glb",
+    "gun": "kara/M60_SarpMono_Gun.glb"
+   },
+   "gunPivot": [
+    -0.55,
+    2.645,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    9.5,
+    4.23,
+    3.85
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 18276,
+    "gun": 980
+   }
+  },
+  "CGF_F16": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_F16.glb"
+   },
+   "bodySize_LHW_m": [
+    16.0,
+    4.41,
+    10.08
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2824
+   }
+  },
+  "CGF_F4": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_F4.glb"
+   },
+   "bodySize_LHW_m": [
+    19.55,
+    4.37,
+    11.72
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 3276
+   }
+  },
+  "CGF_MIG29": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_MIG29.glb"
+   },
+   "bodySize_LHW_m": [
+    18.4,
+    3.97,
+    11.3
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 3596
+   }
+  },
+  "CGF_MIG35": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_MIG35.glb"
+   },
+   "bodySize_LHW_m": [
+    18.4,
+    3.97,
+    11.3
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 3784
+   }
+  },
+  "CGF_SU35": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_SU35.glb"
+   },
+   "bodySize_LHW_m": [
+    22.55,
+    4.85,
+    15.02
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 3956
+   }
+  },
+  "CGF_SU57": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_SU57.glb"
+   },
+   "bodySize_LHW_m": [
+    21.45,
+    3.55,
+    14.0
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2756
+   }
+  },
+  "CGF_JET": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_JET.glb"
+   },
+   "bodySize_LHW_m": [
+    13.85,
+    3.35,
+    10.12
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2652
+   }
+  },
+  "CGF_T129_ATAK": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_T129_ATAK.glb"
+   },
+   "bodySize_LHW_m": [
+    14.38,
+    4.31,
+    11.22
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 4452
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ]
+  },
+  "CGF_TAARRUZ_HELIKOPTERI": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_TAARRUZ_HELIKOPTERI.glb"
+   },
+   "bodySize_LHW_m": [
+    14.38,
+    4.31,
+    11.22
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 4452
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ]
+  },
+  "CGF_GENEL_MAKSATLI_HELIKOPTER": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_GENEL_MAKSATLI_HELIKOPTER.glb"
+   },
+   "bodySize_LHW_m": [
+    19.0,
+    5.89,
+    16.19
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2766
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ]
+  },
+  "CGF_AH1W_SUPER_COBRA": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_AH1W_SUPER_COBRA.glb"
+   },
+   "bodySize_LHW_m": [
+    15.86,
+    4.19,
+    3.75
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 3472
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ]
+  },
+  "CGF_KAMOV_KA50": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_KAMOV_KA50.glb"
+   },
+   "bodySize_LHW_m": [
+    14.77,
+    5.29,
+    12.63
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 4228
+   },
+   "spinNodes": [
+    "MainRotorUpper",
+    "MainRotorLower"
+   ]
+  },
+  "CGF_Mİ24_HIND": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_MI24_HIND.glb"
+   },
+   "bodySize_LHW_m": [
+    19.69,
+    6.09,
+    16.3
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 4136
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ]
+  },
+  "CGF_Mİ28": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_MI28.glb"
+   },
+   "bodySize_LHW_m": [
+    19.13,
+    6.24,
+    16.24
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 4508
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ]
+  },
+  "CGF_NH-INDUSTRIES-NH-90": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_NH-INDUSTRIES-NH-90.glb"
+   },
+   "bodySize_LHW_m": [
+    17.94,
+    5.99,
+    16.01
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2798
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ]
+  },
+  "CGF_WESTLAND-LYNX": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_WESTLAND-LYNX.glb"
+   },
+   "bodySize_LHW_m": [
+    14.83,
+    4.96,
+    12.66
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2018
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ]
+  },
+  "CGF_ANKA_UAV": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_ANKA_UAV.glb"
+   },
+   "bodySize_LHW_m": [
+    8.23,
+    2.96,
+    17.56
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2092
+   },
+   "spinNodes": [
+    "Propeller"
+   ]
+  },
+  "CGF_BAYRAKTAR_UAV": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_BAYRAKTAR_UAV.glb"
+   },
+   "bodySize_LHW_m": [
+    7.3,
+    2.77,
+    12.0
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2232
+   },
+   "spinNodes": [
+    "Propeller"
+   ]
+  },
+  "CGF_HERON_UAV": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_HERON_UAV.glb"
+   },
+   "bodySize_LHW_m": [
+    8.7,
+    2.72,
+    16.6
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 1892
+   },
+   "spinNodes": [
+    "Propeller"
+   ]
+  },
+  "CGF_PREDATOR_UAV": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_PREDATOR_UAV.glb"
+   },
+   "bodySize_LHW_m": [
+    8.28,
+    2.17,
+    14.8
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 1920
+   },
+   "spinNodes": [
+    "Propeller"
+   ]
+  },
+  "CGF_PARAMOTOR_UAV": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_PARAMOTOR_UAV.glb"
+   },
+   "bodySize_LHW_m": [
+    2.11,
+    6.3,
+    9.17
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 2484
+   },
+   "spinNodes": [
+    "Propeller"
+   ]
+  },
+  "CGF_SERCE_UAV": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_SERCE_UAV.glb"
+   },
+   "bodySize_LHW_m": [
+    0.84,
+    0.27,
+    0.86
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 938
+   },
+   "spinNodes": [
+    "Rotor0",
+    "Rotor1",
+    "Rotor2",
+    "Rotor3"
+   ]
+  },
+  "CGF_IHA": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_IHA.glb"
+   },
+   "bodySize_LHW_m": [
+    3.57,
+    1.23,
+    4.4
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 1688
+   },
+   "spinNodes": [
+    "Propeller"
+   ]
+  },
+  "CGF_RECONNAISSANCE_AIRCRAFT": {
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_RECONNAISSANCE_AIRCRAFT.glb"
+   },
+   "bodySize_LHW_m": [
+    14.3,
+    4.18,
+    16.82
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2048
+   },
+   "spinNodes": [
+    "PropR",
+    "PropL"
+   ]
+  },
+  "CGF_MILITARY_TRUCK": {
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_MILITARY_TRUCK.glb"
+   },
+   "bodySize_LHW_m": [
+    8.39,
+    3.35,
+    3.1
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7990
+   }
+  },
+  "CGF_TRUCK": {
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_TRUCK.glb"
+   },
+   "bodySize_LHW_m": [
+    7.38,
+    3.2,
+    3.05
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7884
+   }
+  },
+  "CGF_PICKUP TRUCK": {
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_PICKUP_TRUCK.glb"
+   },
+   "bodySize_LHW_m": [
+    5.37,
+    1.88,
+    2.17
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5856
+   }
+  },
+  "CGF_MOTORBIKE": {
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_MOTORBIKE.glb"
+   },
+   "bodySize_LHW_m": [
+    2.08,
+    1.0,
+    0.81
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 3262
+   }
+  },
+  "CGF_SIVIL_ARAC": {
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_SIVIL_ARAC.glb"
+   },
+   "bodySize_LHW_m": [
+    4.52,
+    1.65,
+    2.17
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5760
+   }
+  },
+  "CGF_CAR-1": {
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_CAR-1.glb"
+   },
+   "bodySize_LHW_m": [
+    4.67,
+    1.45,
+    2.12
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5648
+   }
+  },
+  "CGF_CAR-2": {
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_CAR-2.glb"
+   },
+   "bodySize_LHW_m": [
+    4.12,
+    1.5,
+    2.07
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5648
+   }
+  },
+  "CGF_AMBULANCE": {
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_AMBULANCE.glb"
+   },
+   "bodySize_LHW_m": [
+    5.99,
+    2.66,
+    2.32
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 6188
+   }
+  },
+  "CGF_ARMORED_AMBULANCE": {
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_ARMORED_AMBULANCE.glb"
+   },
+   "bodySize_LHW_m": [
+    7.0,
+    3.3,
+    3.1
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 6308
+   }
+  },
+  "CGF_KURTARICI": {
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_KURTARICI.glb"
+   },
+   "bodySize_LHW_m": [
+    9.6,
+    3.96,
+    3.15
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 8428
+   }
+  },
+  "CGF_TAMAY": {
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_TAMAY.glb"
+   },
+   "bodySize_LHW_m": [
+    9.15,
+    3.46,
+    3.63
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 15284
+   }
+  },
+  "CGF_MAKAS_KOPRULU_TANK": {
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_MAKAS_KOPRULU_TANK.glb"
+   },
+   "bodySize_LHW_m": [
+    9.55,
+    2.79,
+    3.63
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 16044
+   }
+  },
+  "CGF_MAYIN_PULLUKLU_TANK": {
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_MAYIN_PULLUKLU_TANK.glb"
+   },
+   "bodySize_LHW_m": [
+    9.5,
+    4.23,
+    3.85
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 18724
+   }
+  },
+  "VehicleBridge": {
+   "kind": "body",
+   "files": {
+    "body": "kara/VehicleBridge.glb"
+   },
+   "bodySize_LHW_m": [
+    18.0,
+    0.97,
+    3.8
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1776
+   }
+  },
+  "CGF_TANK_CARRIER": {
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_TANK_CARRIER.glb"
+   },
+   "bodySize_LHW_m": [
+    15.3,
+    3.5,
+    3.35
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 21592
+   }
+  },
+  "CGF_TANK_CARRIER_2": {
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_TANK_CARRIER_2.glb"
+   },
+   "bodySize_LHW_m": [
+    17.76,
+    3.65,
+    3.35
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 26816
+   }
+  },
+  "CGF_TANK_CARRIER_3": {
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_TANK_CARRIER_3.glb"
+   },
+   "bodySize_LHW_m": [
+    16.3,
+    3.55,
+    3.35
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 21660
+   }
+  },
+  "CGF_BMC-TANK-TASIYICI": {
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_BMC-TANK-TASIYICI.glb"
+   },
+   "bodySize_LHW_m": [
+    18.53,
+    3.7,
+    3.35
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 26996
+   }
+  },
+  "CGF_FORTIFICATION_COMBAT_VEHICLE": {
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_FORTIFICATION_COMBAT_VEHICLE.glb"
+   },
+   "bodySize_LHW_m": [
+    7.67,
+    3.75,
+    3.49
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 14136
+   }
+  }
+ },
+ "names": {
+  "PARS": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/PARS.glb",
+    "turret": "kara/PARS_Turret.glb"
+   },
+   "turretPivot": [
+    -0.3,
+    2.245,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.08,
+    3.9,
+    3.08
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 8400,
+    "turret": 1572
+   }
+  },
+  "M60A3": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/M60A3.glb",
+    "turret": "kara/M60A3_Turret.glb"
+   },
+   "turretPivot": [
+    0.35,
+    1.645,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.07,
+    1.72,
+    3.63
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 14264,
+    "turret": 2820
+   }
+  },
+  "Challenger 2": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_CHALLENGER-2.glb",
+    "turret": "kara/CGF_CHALLENGER-2_Turret.glb"
+   },
+   "turretPivot": [
+    0.3,
+    1.595,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    8.45,
+    1.67,
+    3.58
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 15368,
+    "turret": 3140
+   },
+   "sameAs": "CGF_CHALLENGER-2"
+  },
+  "M1A1": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_M1A1.glb",
+    "turret": "kara/CGF_M1A1_Turret.glb"
+   },
+   "turretPivot": [
+    0.35,
+    1.565,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    8.04,
+    1.64,
+    3.79
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 16072,
+    "turret": 3316
+   },
+   "sameAs": "CGF_M1A1"
+  },
+  "T-72": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/T-72.glb",
+    "turret": "kara/T-72_Turret.glb"
+   },
+   "turretPivot": [
+    0.1,
+    1.375,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.46,
+    1.59,
+    3.62
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 16064,
+    "turret": 2970
+   }
+  },
+  "T-55": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_T-55.glb",
+    "turret": "kara/CGF_T-55_Turret.glb"
+   },
+   "turretPivot": [
+    0.15,
+    1.405,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    6.71,
+    1.59,
+    3.27
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 11952,
+    "turret": 2290
+   },
+   "sameAs": "CGF_T-55"
+  },
+  "T-62": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_T-62.glb",
+    "turret": "kara/CGF_T-62_Turret.glb"
+   },
+   "turretPivot": [
+    0.1,
+    1.405,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.13,
+    1.59,
+    3.3
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 12080,
+    "turret": 2290
+   },
+   "sameAs": "CGF_T-62"
+  },
+  "BTR 60": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/BTR_60.glb",
+    "turret": "kara/BTR_60_Turret.glb"
+   },
+   "turretPivot": [
+    0.95,
+    1.965,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.82,
+    3.62,
+    3.01
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10764,
+    "turret": 466
+   }
+  },
+  "VAB": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_VAB.glb",
+    "turret": "kara/CGF_VAB_Turret.glb"
+   },
+   "turretPivot": [
+    -0.2,
+    2.105,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    6.16,
+    3.76,
+    2.67
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5796,
+    "turret": 1572
+   },
+   "sameAs": "CGF_VAB"
+  },
+  "Mowag Piranha II": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_MOWAG-PIRANHA-II.glb",
+    "turret": "kara/CGF_MOWAG-PIRANHA-II_Turret.glb"
+   },
+   "turretPivot": [
+    -0.35,
+    1.895,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    6.51,
+    3.55,
+    2.68
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10700,
+    "turret": 1572
+   },
+   "sameAs": "CGF_MOWAG-PIRANHA-II"
+  },
+  "PARS III 8X8": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_PARS_III_8X8.glb",
+    "turret": "kara/CGF_PARS_III_8X8_Turret.glb"
+   },
+   "turretPivot": [
+    -0.3,
+    2.295,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    8.18,
+    3.95,
+    3.18
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10668,
+    "turret": 1572
+   },
+   "sameAs": "CGF_PARS III 8X8"
+  },
+  "SABER-25": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_SABER-25.glb",
+    "gun": "kara/CGF_SABER-25_Gun.glb"
+   },
+   "gunPivot": [
+    -0.15,
+    1.905,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    5.31,
+    3.56,
+    3.02
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10500,
+    "gun": 1572
+   },
+   "sameAs": "CGF_SABER-25"
+  },
+  "PARS III 8X8 (RUAG)": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_PARS-III-8X8-RUAG.glb",
+    "turret": "kara/CGF_PARS-III-8X8-RUAG_Turret.glb"
+   },
+   "turretPivot": [
+    -0.3,
+    2.295,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    8.18,
+    3.95,
+    3.18
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10668,
+    "turret": 1680
+   },
+   "sameAs": "CGF_PARS-III-8X8-RUAG"
+  },
+  "RUAG": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_PARS-III-8X8-RUAG.glb",
+    "turret": "kara/CGF_PARS-III-8X8-RUAG_Turret.glb"
+   },
+   "turretPivot": [
+    -0.3,
+    2.295,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    8.18,
+    3.95,
+    3.18
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10668,
+    "turret": 1680
+   },
+   "sameAs": "CGF_PARS-III-8X8-RUAG"
+  },
+  "BMP-1": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/BMP-1.glb",
+    "turret": "kara/BMP-1_Turret.glb"
+   },
+   "turretPivot": [
+    0.15,
+    1.525,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    6.87,
+    3.18,
+    3.14
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 13276,
+    "turret": 1196
+   }
+  },
+  "BMP-2": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/BMP-2.glb",
+    "turret": "kara/BMP-2_Turret.glb"
+   },
+   "turretPivot": [
+    0.15,
+    1.525,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    6.87,
+    3.18,
+    3.14
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 13276,
+    "turret": 1486
+   }
+  },
+  "BMP-3": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_BMP-3.glb",
+    "turret": "kara/CGF_BMP-3_Turret.glb"
+   },
+   "turretPivot": [
+    0.35,
+    1.765,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.21,
+    3.42,
+    3.35
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 13508,
+    "turret": 2352
+   },
+   "sameAs": "CGF_BMP-3"
+  },
+  "M113 A1": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/M113_A1.glb",
+    "gun": "kara/M113_A1_Gun.glb"
+   },
+   "gunPivot": [
+    0.2,
+    1.87,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    4.97,
+    3.53,
+    2.89
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 9772,
+    "gun": 700
+   }
+  },
+  "BRDM": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/BRDM.glb",
+    "turret": "kara/BRDM_Turret.glb"
+   },
+   "turretPivot": [
+    0.0,
+    1.895,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    5.93,
+    3.55,
+    2.53
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 6516,
+    "turret": 466
+   }
+  },
+  "ACV300": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_ACV-300.glb",
+    "turret": "kara/CGF_ACV-300_Turret.glb"
+   },
+   "turretPivot": [
+    -0.15,
+    1.905,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    5.31,
+    3.56,
+    3.02
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10500,
+    "turret": 1572
+   },
+   "sameAs": "CGF_ACV-300"
+  },
+  "PT-91": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_PT-91.glb",
+    "turret": "kara/CGF_PT-91_Turret.glb"
+   },
+   "turretPivot": [
+    0.1,
+    1.375,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.46,
+    1.59,
+    3.62
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 17144,
+    "turret": 5146
+   },
+   "sameAs": "CGF_PT-91"
+  },
+  "TANK WITH SCISSOR BRIDGE": {
+   "category": "Araçlar",
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_MAKAS_KOPRULU_TANK.glb"
+   },
+   "bodySize_LHW_m": [
+    9.55,
+    2.79,
+    3.63
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 16044
+   },
+   "sameAs": "CGF_MAKAS_KOPRULU_TANK"
+  },
+  "MINE PLOUGH TANK": {
+   "category": "Araçlar",
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_MAYIN_PULLUKLU_TANK.glb"
+   },
+   "bodySize_LHW_m": [
+    9.5,
+    4.23,
+    3.85
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 18724
+   },
+   "sameAs": "CGF_MAYIN_PULLUKLU_TANK"
+  },
+  "M48A5T2": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/M48A5T2.glb",
+    "turret": "kara/M48A5T2_Turret.glb"
+   },
+   "turretPivot": [
+    0.3,
+    1.595,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    6.52,
+    1.67,
+    3.63
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 14072,
+    "turret": 2976
+   }
+  },
+  "M60T": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_M60TM.glb",
+    "turret": "kara/CGF_M60TM_Turret.glb"
+   },
+   "turretPivot": [
+    0.35,
+    1.645,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.07,
+    1.72,
+    3.66
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 15272,
+    "turret": 3004
+   },
+   "sameAs": "CGF_M60TM"
+  },
+  "T-80": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_T80.glb",
+    "turret": "kara/CGF_T80_Turret.glb"
+   },
+   "turretPivot": [
+    0.15,
+    1.425,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.5,
+    1.65,
+    3.71
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 17224,
+    "turret": 4666
+   },
+   "sameAs": "CGF_T80"
+  },
+  "T-90": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/T-90.glb",
+    "turret": "kara/T-90_Turret.glb"
+   },
+   "turretPivot": [
+    0.1,
+    1.375,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.46,
+    1.59,
+    3.62
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 17144,
+    "turret": 4930
+   }
+  },
+  "Merkava": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/Merkava.glb",
+    "turret": "kara/Merkava_Turret.glb"
+   },
+   "turretPivot": [
+    -0.75,
+    1.665,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.82,
+    1.74,
+    3.85
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 14748,
+    "turret": 3876
+   }
+  },
+  "T14 Armata": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_T14ARMATA.glb",
+    "turret": "kara/CGF_T14ARMATA_Turret.glb"
+   },
+   "turretPivot": [
+    -0.5,
+    1.665,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    8.72,
+    1.74,
+    3.83
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 15272,
+    "turret": 3180
+   },
+   "sameAs": "CGF_T14ARMATA"
+  },
+  "Kobra-1 Keskin": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/Kobra-1_Keskin.glb",
+    "gun": "kara/Kobra-1_Keskin_Gun.glb"
+   },
+   "gunPivot": [
+    -0.35,
+    2.14,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    5.61,
+    3.9,
+    2.74
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 6000,
+    "gun": 1004
+   }
+  },
+  "Kobra-2": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_KOBRA2.glb",
+    "gun": "kara/CGF_KOBRA2_Gun.glb"
+   },
+   "gunPivot": [
+    -0.3,
+    2.29,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    6.45,
+    4.05,
+    3.07
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7068,
+    "gun": 980
+   },
+   "sameAs": "CGF_KOBRA2"
+  },
+  "Kirpi-2": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_KIRPI2.glb",
+    "gun": "kara/CGF_KIRPI2_Gun.glb"
+   },
+   "gunPivot": [
+    0.1,
+    2.99,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    7.63,
+    4.75,
+    3.03
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7128,
+    "gun": 1004
+   },
+   "sameAs": "CGF_KIRPI2"
+  },
+  "Kirpi 1": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_KIRPI1.glb",
+    "gun": "kara/CGF_KIRPI1_Gun.glb"
+   },
+   "gunPivot": [
+    0.1,
+    2.89,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    7.63,
+    4.65,
+    3.03
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7128,
+    "gun": 980
+   },
+   "sameAs": "CGF_KIRPI1"
+  },
+  "Cobra 1": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_COBRA1.glb",
+    "gun": "kara/CGF_COBRA1_Gun.glb"
+   },
+   "gunPivot": [
+    -0.35,
+    2.14,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    5.61,
+    3.9,
+    2.74
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 6000,
+    "gun": 980
+   },
+   "sameAs": "CGF_COBRA1"
+  },
+  "Vuran": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/Vuran.glb",
+    "gun": "kara/Vuran_Gun.glb"
+   },
+   "gunPivot": [
+    -0.2,
+    2.59,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    6.41,
+    4.35,
+    3.02
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7064,
+    "gun": 980
+   }
+  },
+  "Ejder Yalçın": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_EJDER_YALCIN.glb",
+    "gun": "kara/CGF_EJDER_YALCIN_Gun.glb"
+   },
+   "gunPivot": [
+    -0.35,
+    2.34,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    5.97,
+    4.1,
+    3.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7064,
+    "gun": 980
+   },
+   "sameAs": "CGF_EJDER_YALCIN"
+  },
+  "AV8": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_FNSS_AV8.glb",
+    "turret": "kara/CGF_FNSS_AV8_Turret.glb"
+   },
+   "turretPivot": [
+    -0.35,
+    2.345,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    8.18,
+    4.0,
+    3.18
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10540,
+    "turret": 1936
+   },
+   "sameAs": "CGF_FNSS_AV8"
+  },
+  "BTR-80": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_BTR80.glb",
+    "turret": "kara/CGF_BTR80_Turret.glb"
+   },
+   "turretPivot": [
+    0.95,
+    2.025,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.91,
+    3.68,
+    3.08
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10764,
+    "turret": 744
+   },
+   "sameAs": "CGF_BTR80"
+  },
+  "BTR-90": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_BTR90.glb",
+    "turret": "kara/CGF_BTR90_Turret.glb"
+   },
+   "turretPivot": [
+    0.55,
+    2.125,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.9,
+    3.78,
+    3.38
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10764,
+    "turret": 1876
+   },
+   "sameAs": "CGF_BTR90"
+  },
+  "M1126 Stryker": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_M1126_STRYKER.glb",
+    "gun": "kara/CGF_M1126_STRYKER_Gun.glb"
+   },
+   "gunPivot": [
+    0.3,
+    2.06,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    7.13,
+    3.72,
+    2.9
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10524,
+    "gun": 980
+   },
+   "sameAs": "CGF_M1126_STRYKER"
+  },
+  "Pars Silah Taşıyıcı": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_PARS_WEAPON_CARRIER.glb",
+    "gun": "kara/CGF_PARS_WEAPON_CARRIER_Gun.glb"
+   },
+   "gunPivot": [
+    -0.95,
+    1.79,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    5.38,
+    3.45,
+    2.68
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 6132,
+    "gun": 1154
+   },
+   "sameAs": "CGF_PARS_WEAPON_CARRIER"
+  },
+  "HIZIR": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/HIZIR.glb",
+    "gun": "kara/HIZIR_Gun.glb"
+   },
+   "gunPivot": [
+    -0.35,
+    2.49,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    6.11,
+    4.25,
+    3.02
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7064,
+    "gun": 1004
+   }
+  },
+  "Amazon": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/Amazon.glb",
+    "gun": "kara/Amazon_Gun.glb"
+   },
+   "gunPivot": [
+    -0.25,
+    2.34,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    5.49,
+    4.1,
+    2.87
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7004,
+    "gun": 980
+   }
+  },
+  "Aktan (Zırhlı)": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_AKTAN_ARMORED.glb",
+    "gun": "kara/CGF_AKTAN_ARMORED_Gun.glb"
+   },
+   "gunPivot": [
+    3.18,
+    3.065,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    9.26,
+    3.5,
+    3.15
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 9072,
+    "gun": 980
+   },
+   "sameAs": "CGF_AKTAN_ARMORED"
+  },
+  "Aktan (Zırhsız)": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_AKTAN_UNARMORED.glb",
+    "gun": "kara/CGF_AKTAN_UNARMORED_Gun.glb"
+   },
+   "gunPivot": [
+    3.36,
+    2.915,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    9.26,
+    3.35,
+    3.1
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 8876,
+    "gun": 700
+   },
+   "sameAs": "CGF_AKTAN_UNARMORED"
+  },
+  "ZSU-23-4": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_ZSU234.glb",
+    "turret": "kara/CGF_ZSU234_Turret.glb"
+   },
+   "turretPivot": [
+    0.1,
+    1.345,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    6.66,
+    1.42,
+    3.13
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 12272,
+    "turret": 1728
+   },
+   "sameAs": "CGF_ZSU234"
+  },
+  "ZMA-FNSS": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/ZMA-FNSS.glb",
+    "turret": "kara/ZMA-FNSS_Turret.glb"
+   },
+   "turretPivot": [
+    -0.15,
+    1.905,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    5.31,
+    3.56,
+    3.02
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10500,
+    "turret": 1636
+   }
+  },
+  "Leonidas-2": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_LEONIDAS2.glb",
+    "turret": "kara/CGF_LEONIDAS2_Turret.glb"
+   },
+   "turretPivot": [
+    0.35,
+    1.62,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    5.94,
+    3.32,
+    2.86
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 12212,
+    "turret": 644
+   },
+   "sameAs": "CGF_LEONIDAS2"
+  },
+  "BMP-1P": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/BMP-1P.glb",
+    "turret": "kara/BMP-1P_Turret.glb"
+   },
+   "turretPivot": [
+    0.15,
+    1.525,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    6.87,
+    3.18,
+    3.14
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 13276,
+    "turret": 1232
+   }
+  },
+  "GZPT-FNSS": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/GZPT-FNSS.glb",
+    "gun": "kara/GZPT-FNSS_Gun.glb"
+   },
+   "gunPivot": [
+    -0.15,
+    1.9,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    5.31,
+    3.56,
+    3.02
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10500,
+    "gun": 748
+   }
+  },
+  "MARDER-1A3": {
+   "category": "Araçlar",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_MARDER_1A3.glb",
+    "turret": "kara/CGF_MARDER_1A3_Turret.glb"
+   },
+   "turretPivot": [
+    0.45,
+    1.945,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.08,
+    3.6,
+    3.58
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 13908,
+    "turret": 1972
+   },
+   "sameAs": "CGF_MARDER_1A3"
+  },
+  "Kaplan Silah Taşıyıcı": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_TIGER_WEAPON_CARRIER.glb",
+    "gun": "kara/CGF_TIGER_WEAPON_CARRIER_Gun.glb"
+   },
+   "gunPivot": [
+    -0.75,
+    1.59,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    5.64,
+    3.25,
+    3.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 11596,
+    "gun": 1154
+   },
+   "sameAs": "CGF_TIGER_WEAPON_CARRIER"
+  },
+  "Köprücü Tank": {
+   "category": "Araçlar",
+   "kind": "body",
+   "files": {
+    "body": "kara/Koprucu_Tank.glb"
+   },
+   "bodySize_LHW_m": [
+    10.6,
+    2.7,
+    3.4
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 18528
+   }
+  },
+  "Pulluklu Tank": {
+   "category": "Araçlar",
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_MAYIN_PULLUKLU_TANK.glb"
+   },
+   "bodySize_LHW_m": [
+    9.5,
+    4.23,
+    3.85
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 18724
+   },
+   "sameAs": "CGF_MAYIN_PULLUKLU_TANK"
+  },
+  "Armoured Vehicle Launched Bridge": {
+   "category": "Araçlar",
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_MAKAS_KOPRULU_TANK.glb"
+   },
+   "bodySize_LHW_m": [
+    9.55,
+    2.79,
+    3.63
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 16044
+   },
+   "sameAs": "CGF_MAKAS_KOPRULU_TANK"
+  },
+  "M60 SARP MONO": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/M60_SarpMono.glb",
+    "gun": "kara/M60_SarpMono_Gun.glb"
+   },
+   "gunPivot": [
+    -0.55,
+    2.645,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    9.5,
+    4.23,
+    3.85
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 18276,
+    "gun": 980
+   },
+   "sameAs": "M60_SarpMono"
+  },
+  "M60 SARP DUAL": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/M60_SARP_DUAL.glb",
+    "gun": "kara/M60_SARP_DUAL_Gun.glb"
+   },
+   "gunPivot": [
+    -0.5,
+    2.625,
+    -0.1
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    9.52,
+    4.05,
+    3.63
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 17084,
+    "gun": 1220
+   }
+  },
+  "M60 SHARP-SHOOTER": {
+   "category": "Araçlar",
+   "kind": "gun",
+   "files": {
+    "body": "kara/M60_SHARP-SHOOTER.glb",
+    "gun": "kara/M60_SHARP-SHOOTER_Gun.glb"
+   },
+   "gunPivot": [
+    -0.5,
+    2.625,
+    -0.1
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    9.52,
+    4.05,
+    3.63
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 17084,
+    "gun": 552
+   }
+  },
+  "DRONE": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/DRONE.glb"
+   },
+   "spinNodes": [
+    "Rotor0",
+    "Rotor1",
+    "Rotor2",
+    "Rotor3",
+    "Rotor4",
+    "Rotor5"
+   ],
+   "bodySize_LHW_m": [
+    1.35,
+    0.41,
+    1.33
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 1050
+   }
+  },
+  "JET": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_JET.glb"
+   },
+   "bodySize_LHW_m": [
+    13.85,
+    3.35,
+    10.12
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2652
+   },
+   "sameAs": "CGF_JET"
+  },
+  "F-16": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_F16.glb"
+   },
+   "bodySize_LHW_m": [
+    16.0,
+    4.41,
+    10.08
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2824
+   },
+   "sameAs": "CGF_F16"
+  },
+  "F-4": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_F4.glb"
+   },
+   "bodySize_LHW_m": [
+    19.55,
+    4.37,
+    11.72
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 3276
+   },
+   "sameAs": "CGF_F4"
+  },
+  "F-35": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/F-35.glb"
+   },
+   "bodySize_LHW_m": [
+    15.95,
+    3.42,
+    10.7
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2204
+   }
+  },
+  "Su-50": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_SU57.glb"
+   },
+   "bodySize_LHW_m": [
+    21.45,
+    3.55,
+    14.0
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2756
+   },
+   "sameAs": "CGF_SU57"
+  },
+  "Su-39": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/Su-39.glb"
+   },
+   "bodySize_LHW_m": [
+    16.05,
+    3.73,
+    14.72
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 3908
+   }
+  },
+  "MIG-29": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_MIG29.glb"
+   },
+   "bodySize_LHW_m": [
+    18.4,
+    3.97,
+    11.3
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 3596
+   },
+   "sameAs": "CGF_MIG29"
+  },
+  "MIG-35": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_MIG35.glb"
+   },
+   "bodySize_LHW_m": [
+    18.4,
+    3.97,
+    11.3
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 3784
+   },
+   "sameAs": "CGF_MIG35"
+  },
+  "Eurofighter": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/Eurofighter.glb"
+   },
+   "bodySize_LHW_m": [
+    16.6,
+    4.62,
+    11.52
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 3564
+   }
+  },
+  "Paramotor": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_PARAMOTOR_UAV.glb"
+   },
+   "bodySize_LHW_m": [
+    2.11,
+    6.3,
+    9.17
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 2484
+   },
+   "spinNodes": [
+    "Propeller"
+   ],
+   "sameAs": "CGF_PARAMOTOR_UAV"
+  },
+  "FPV-İHA": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/FPV-IHA.glb"
+   },
+   "spinNodes": [
+    "Rotor0",
+    "Rotor1",
+    "Rotor2",
+    "Rotor3"
+   ],
+   "bodySize_LHW_m": [
+    0.34,
+    0.22,
+    0.34
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 774
+   }
+  },
+  "Bombalı-İHA": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/Bombali-IHA.glb"
+   },
+   "spinNodes": [
+    "Rotor0",
+    "Rotor1",
+    "Rotor2",
+    "Rotor3"
+   ],
+   "bodySize_LHW_m": [
+    1.08,
+    0.41,
+    1.17
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 1026
+   }
+  },
+  "Predator-IHA": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_PREDATOR_UAV.glb"
+   },
+   "bodySize_LHW_m": [
+    8.28,
+    2.17,
+    14.8
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 1920
+   },
+   "spinNodes": [
+    "Propeller"
+   ],
+   "sameAs": "CGF_PREDATOR_UAV"
+  },
+  "Heron-IHA": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_HERON_UAV.glb"
+   },
+   "bodySize_LHW_m": [
+    8.7,
+    2.72,
+    16.6
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 1892
+   },
+   "spinNodes": [
+    "Propeller"
+   ],
+   "sameAs": "CGF_HERON_UAV"
+  },
+  "Bayraktar-IHA": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_BAYRAKTAR_UAV.glb"
+   },
+   "bodySize_LHW_m": [
+    7.3,
+    2.77,
+    12.0
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2232
+   },
+   "spinNodes": [
+    "Propeller"
+   ],
+   "sameAs": "CGF_BAYRAKTAR_UAV"
+  },
+  "Anka-IHA": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_ANKA_UAV.glb"
+   },
+   "bodySize_LHW_m": [
+    8.23,
+    2.96,
+    17.56
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2092
+   },
+   "spinNodes": [
+    "Propeller"
+   ],
+   "sameAs": "CGF_ANKA_UAV"
+  },
+  "Serçe": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_SERCE_UAV.glb"
+   },
+   "bodySize_LHW_m": [
+    0.84,
+    0.27,
+    0.86
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 938
+   },
+   "spinNodes": [
+    "Rotor0",
+    "Rotor1",
+    "Rotor2",
+    "Rotor3"
+   ],
+   "sameAs": "CGF_SERCE_UAV"
+  },
+  "İnsanlı Keşif Uçağı (İKU)": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_RECONNAISSANCE_AIRCRAFT.glb"
+   },
+   "bodySize_LHW_m": [
+    14.3,
+    4.18,
+    16.82
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2048
+   },
+   "spinNodes": [
+    "PropR",
+    "PropL"
+   ],
+   "sameAs": "CGF_RECONNAISSANCE_AIRCRAFT"
+  },
+  "Westland Lynx": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_WESTLAND-LYNX.glb"
+   },
+   "bodySize_LHW_m": [
+    14.83,
+    4.96,
+    12.66
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2018
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ],
+   "sameAs": "CGF_WESTLAND-LYNX"
+  },
+  "NHIndustries NH90": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_NH-INDUSTRIES-NH-90.glb"
+   },
+   "bodySize_LHW_m": [
+    17.94,
+    5.99,
+    16.01
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2798
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ],
+   "sameAs": "CGF_NH-INDUSTRIES-NH-90"
+  },
+  "AH64": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/AH-64_Apache.glb"
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ],
+   "bodySize_LHW_m": [
+    16.56,
+    5.63,
+    14.43
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 4484
+   },
+   "sameAs": "AH-64 Apache"
+  },
+  "MI 17": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/MI_17.glb"
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ],
+   "bodySize_LHW_m": [
+    22.54,
+    6.2,
+    20.0
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2866
+   }
+  },
+  "ATTACK HELICOPTER": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_TAARRUZ_HELIKOPTERI.glb"
+   },
+   "bodySize_LHW_m": [
+    14.38,
+    4.31,
+    11.22
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 4452
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ],
+   "sameAs": "CGF_TAARRUZ_HELIKOPTERI"
+  },
+  "GENERAL PURPOSE HELICOPTER": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_GENEL_MAKSATLI_HELIKOPTER.glb"
+   },
+   "bodySize_LHW_m": [
+    19.0,
+    5.89,
+    16.19
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2766
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ],
+   "sameAs": "CGF_GENEL_MAKSATLI_HELIKOPTER"
+  },
+  "AH-64 Apache": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/AH-64_Apache.glb"
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ],
+   "bodySize_LHW_m": [
+    16.56,
+    5.63,
+    14.43
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 4484
+   }
+  },
+  "MI-28": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_MI28.glb"
+   },
+   "bodySize_LHW_m": [
+    19.13,
+    6.24,
+    16.24
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 4508
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ],
+   "sameAs": "CGF_Mİ28"
+  },
+  "T-129 ATAK": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_T129_ATAK.glb"
+   },
+   "bodySize_LHW_m": [
+    14.38,
+    4.31,
+    11.22
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 4452
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ],
+   "sameAs": "CGF_T129_ATAK"
+  },
+  "Kamov K-50": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_KAMOV_KA50.glb"
+   },
+   "bodySize_LHW_m": [
+    14.77,
+    5.29,
+    12.63
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 4228
+   },
+   "spinNodes": [
+    "MainRotorUpper",
+    "MainRotorLower"
+   ],
+   "sameAs": "CGF_KAMOV_KA50"
+  },
+  "AH-1W Super Cobra": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_AH1W_SUPER_COBRA.glb"
+   },
+   "bodySize_LHW_m": [
+    15.86,
+    4.19,
+    3.75
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 3472
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ],
+   "sameAs": "CGF_AH1W_SUPER_COBRA"
+  },
+  "MI-24 Hind": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CGF_MI24_HIND.glb"
+   },
+   "bodySize_LHW_m": [
+    19.69,
+    6.09,
+    16.3
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 4136
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ],
+   "sameAs": "CGF_Mİ24_HIND"
+  },
+  "UH-60 Blackhawk": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/UH-60_Blackhawk.glb"
+   },
+   "spinNodes": [
+    "MainRotor",
+    "TailRotor"
+   ],
+   "bodySize_LHW_m": [
+    19.0,
+    5.89,
+    16.19
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 2766
+   }
+  },
+  "CH-47 Chinook": {
+   "category": "Hava araçları",
+   "kind": "body",
+   "files": {
+    "body": "hava/CH-47_Chinook.glb"
+   },
+   "spinNodes": [
+    "RotorOn",
+    "RotorArka"
+   ],
+   "bodySize_LHW_m": [
+    27.18,
+    5.61,
+    15.93
+   ],
+   "origin": "center",
+   "triangles": {
+    "body": 3636
+   }
+  },
+  "Fırkateyn": {
+   "category": "Deniz araçları",
+   "kind": "body",
+   "files": {
+    "body": "deniz/Firkateyn.glb"
+   },
+   "spinNodes": [
+    "TopKulesi",
+    "Radar",
+    "AtesKontrolRadari",
+    "YakinSavunma"
+   ],
+   "bodySize_LHW_m": [
+    122.04,
+    33.0,
+    14.8
+   ],
+   "origin": "waterline",
+   "triangles": {
+    "body": 5036
+   }
+  },
+  "Çıkartma Gemisi": {
+   "category": "Deniz araçları",
+   "kind": "body",
+   "files": {
+    "body": "deniz/Cikartma_Gemisi.glb"
+   },
+   "spinNodes": [
+    "Radar",
+    "Top"
+   ],
+   "bodySize_LHW_m": [
+    82.66,
+    22.2,
+    13.5
+   ],
+   "origin": "waterline",
+   "triangles": {
+    "body": 2928
+   }
+  },
+  "Yolcu Gemisi": {
+   "category": "Deniz araçları",
+   "kind": "body",
+   "files": {
+    "body": "deniz/Yolcu_Gemisi.glb"
+   },
+   "spinNodes": [
+    "Radar"
+   ],
+   "bodySize_LHW_m": [
+    186.44,
+    46.6,
+    29.8
+   ],
+   "origin": "waterline",
+   "triangles": {
+    "body": 12064
+   }
+  },
+  "Korvet": {
+   "category": "Deniz araçları",
+   "kind": "body",
+   "files": {
+    "body": "deniz/Korvet.glb"
+   },
+   "spinNodes": [
+    "TopKulesi",
+    "Radar",
+    "RAM_Lancer"
+   ],
+   "bodySize_LHW_m": [
+    103.09,
+    29.9,
+    14.4
+   ],
+   "origin": "waterline",
+   "triangles": {
+    "body": 3504
+   }
+  },
+  "MILITARY WHEELED": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/MILITARY_WHEELED.glb"
+   },
+   "bodySize_LHW_m": [
+    6.78,
+    3.3,
+    3.1
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5898
+   }
+  },
+  "Unimog": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/Unimog.glb"
+   },
+   "bodySize_LHW_m": [
+    5.48,
+    3.1,
+    2.9
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5966
+   }
+  },
+  "Ural": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/Ural.glb"
+   },
+   "bodySize_LHW_m": [
+    7.58,
+    3.25,
+    3.1
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 8058
+   }
+  },
+  "Humvee": {
+   "category": "Kara araçları",
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_HUMVEE.glb",
+    "gun": "kara/CGF_HUMVEE_Gun.glb"
+   },
+   "gunPivot": [
+    -0.35,
+    1.87,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    4.98,
+    3.63,
+    2.68
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5932,
+    "gun": 748
+   },
+   "sameAs": "CGF_HUMVEE"
+  },
+  "BMC Kamyon": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/BMC_Kamyon.glb"
+   },
+   "bodySize_LHW_m": [
+    8.39,
+    3.35,
+    3.1
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7964
+   }
+  },
+  "BMC Tank Taşıyıcı": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_BMC-TANK-TASIYICI.glb"
+   },
+   "bodySize_LHW_m": [
+    18.53,
+    3.7,
+    3.35
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 26996
+   },
+   "sameAs": "CGF_BMC-TANK-TASIYICI"
+  },
+  "Mercedes Tank Taşıyıcı": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/Mercedes_Tank_Tasiyici.glb"
+   },
+   "bodySize_LHW_m": [
+    15.83,
+    3.85,
+    3.35
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 21552
+   }
+  },
+  "Scania Tank Taşıyıcı": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/Scania_Tank_Tasiyici.glb"
+   },
+   "bodySize_LHW_m": [
+    16.45,
+    4.0,
+    3.35
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 24912
+   }
+  },
+  "Zırhlı Tank Taşıyıcı": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/Zirhli_Tank_Tasiyici.glb"
+   },
+   "bodySize_LHW_m": [
+    19.23,
+    3.65,
+    3.35
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 30292
+   }
+  },
+  "Zırhlı Ambulans": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_ARMORED_AMBULANCE.glb"
+   },
+   "bodySize_LHW_m": [
+    7.0,
+    3.3,
+    3.1
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 6308
+   },
+   "sameAs": "CGF_ARMORED_AMBULANCE"
+  },
+  "MKE Yavuz T-155": {
+   "category": "Kara araçları",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_YAVUZ_T155.glb",
+    "turret": "kara/CGF_YAVUZ_T155_Turret.glb"
+   },
+   "turretPivot": [
+    -2.7,
+    1.55,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    9.38,
+    3.45,
+    3.15
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 8068,
+    "turret": 1360
+   },
+   "sameAs": "CGF_YAVUZ_T155"
+  },
+  "M-88 Tank Kurtarıcı": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/M-88_Tank_Kurtarici.glb"
+   },
+   "bodySize_LHW_m": [
+    9.3,
+    4.3,
+    3.43
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 15760
+   }
+  },
+  "Tamay Kurtarıcı": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_TAMAY.glb"
+   },
+   "bodySize_LHW_m": [
+    9.15,
+    3.46,
+    3.63
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 15284
+   },
+   "sameAs": "CGF_TAMAY"
+  },
+  "İstihkam Savaş Aracı": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_FORTIFICATION_COMBAT_VEHICLE.glb"
+   },
+   "bodySize_LHW_m": [
+    7.67,
+    3.75,
+    3.49
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 14136
+   },
+   "sameAs": "CGF_FORTIFICATION_COMBAT_VEHICLE"
+  },
+  "Bombalı Kamikaze Araç": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/Bombali_Kamikaze_Arac.glb"
+   },
+   "bodySize_LHW_m": [
+    5.42,
+    1.88,
+    2.17
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5996
+   }
+  },
+  "Jeep Comanche": {
+   "category": "Kara araçları",
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_JEEP-COMANCHE.glb",
+    "gun": "kara/CGF_JEEP-COMANCHE_Gun.glb"
+   },
+   "gunPivot": [
+    -1.45,
+    1.55,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    4.37,
+    1.72,
+    2.07
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5720,
+    "gun": 296
+   },
+   "sameAs": "CGF_JEEP-COMANCHE"
+  },
+  "Panhard VBL": {
+   "category": "Kara araçları",
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_PANHARD-VBL.glb",
+    "gun": "kara/CGF_PANHARD-VBL_Gun.glb"
+   },
+   "gunPivot": [
+    -0.45,
+    1.74,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    4.31,
+    3.5,
+    2.54
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 6856,
+    "gun": 700
+   },
+   "sameAs": "CGF_PANHARD-VBL"
+  },
+  "Bus": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/Bus.glb"
+   },
+   "bodySize_LHW_m": [
+    12.21,
+    3.32,
+    2.94
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5632
+   }
+  },
+  "Mini Bus": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/Mini_Bus.glb"
+   },
+   "bodySize_LHW_m": [
+    6.41,
+    2.65,
+    2.49
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5468
+   }
+  },
+  "Kamyon": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_TRUCK.glb"
+   },
+   "bodySize_LHW_m": [
+    7.38,
+    3.2,
+    3.05
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7884
+   },
+   "sameAs": "CGF_TRUCK"
+  },
+  "Otomobil": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_CAR-1.glb"
+   },
+   "bodySize_LHW_m": [
+    4.67,
+    1.45,
+    2.12
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5648
+   },
+   "sameAs": "CGF_CAR-1"
+  },
+  "Motosiklet": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_MOTORBIKE.glb"
+   },
+   "bodySize_LHW_m": [
+    2.08,
+    1.0,
+    0.81
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 3262
+   },
+   "sameAs": "CGF_MOTORBIKE"
+  },
+  "Ambulans": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/CGF_AMBULANCE.glb"
+   },
+   "bodySize_LHW_m": [
+    5.99,
+    2.66,
+    2.32
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 6188
+   },
+   "sameAs": "CGF_AMBULANCE"
+  },
+  "Otobüs": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/Otobus.glb"
+   },
+   "bodySize_LHW_m": [
+    12.71,
+    3.5,
+    2.94
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5564
+   }
+  },
+  "Minibüs": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/Minibus.glb"
+   },
+   "bodySize_LHW_m": [
+    5.99,
+    2.55,
+    2.32
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5872
+   }
+  },
+  "Toyota Pikap": {
+   "category": "Kara araçları",
+   "kind": "body",
+   "files": {
+    "body": "kara/Toyota_Pikap.glb"
+   },
+   "bodySize_LHW_m": [
+    5.37,
+    1.88,
+    2.17
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5856
+   }
+  },
+  "Unarmed Foreign Soldier": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Unarmed_Foreign_Soldier.glb"
+   },
+   "bodySize_LHW_m": [
+    0.35,
+    1.78,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5774
+   }
+  },
+  "Unarmed Oman Soldier": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Unarmed_Oman_Soldier.glb"
+   },
+   "bodySize_LHW_m": [
+    0.35,
+    1.77,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5722
+   }
+  },
+  "Foreign Soldier With Riffle": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Foreign_Soldier_With_Riffle.glb"
+   },
+   "bodySize_LHW_m": [
+    0.85,
+    1.8,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7006
+   }
+  },
+  "Foreign Soldier With Machine Gun": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Foreign_Soldier_With_Machine_Gun.glb"
+   },
+   "bodySize_LHW_m": [
+    1.33,
+    1.8,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7054
+   }
+  },
+  "Oman Soldier With Riffle": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Oman_Soldier_With_Riffle.glb"
+   },
+   "bodySize_LHW_m": [
+    1.1,
+    1.8,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7206
+   }
+  },
+  "Oman Soldier With Machine Gun": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Oman_Soldier_With_Machine_Gun.glb"
+   },
+   "bodySize_LHW_m": [
+    1.48,
+    1.8,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7254
+   }
+  },
+  "Male Civilian Pedestrian": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Male_Civilian_Pedestrian.glb"
+   },
+   "bodySize_LHW_m": [
+    0.82,
+    1.79,
+    0.62
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 4056
+   }
+  },
+  "Female Civilian Pedestrian": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Female_Civilian_Pedestrian.glb"
+   },
+   "bodySize_LHW_m": [
+    0.77,
+    1.68,
+    0.55
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 4056
+   }
+  },
+  "ARMED ENEMY TYPE 1": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/ARMED_ENEMY_TYPE_1.glb"
+   },
+   "bodySize_LHW_m": [
+    0.85,
+    1.76,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 4972
+   }
+  },
+  "ARMED ENEMY TYPE 2": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/ARMED_ENEMY_TYPE_2.glb"
+   },
+   "bodySize_LHW_m": [
+    1.13,
+    1.76,
+    0.54
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 4852
+   }
+  },
+  "UNARMED ENEMY": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/UNARMED_ENEMY.glb"
+   },
+   "bodySize_LHW_m": [
+    0.37,
+    1.76,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 3880
+   }
+  },
+  "KISIM TSK Personeli": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/KISIM_TSK_Personeli.glb"
+   },
+   "personCount": 18,
+   "bodySize_LHW_m": [
+    6.15,
+    1.8,
+    11.78
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 130492
+   }
+  },
+  "MANGA TSK Personeli": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/MANGA_TSK_Personeli.glb"
+   },
+   "personCount": 9,
+   "bodySize_LHW_m": [
+    5.99,
+    1.8,
+    5.41
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 65246
+   }
+  },
+  "TAKIM TSK Personeli": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/TAKIM_TSK_Personeli.glb"
+   },
+   "personCount": 36,
+   "bodySize_LHW_m": [
+    9.01,
+    1.8,
+    20.14
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 260984
+   }
+  },
+  "TİM TSK Personeli": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/TIM_TSK_Personeli.glb"
+   },
+   "personCount": 4,
+   "bodySize_LHW_m": [
+    3.42,
+    1.8,
+    3.05
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 28936
+   }
+  },
+  "KISIM Yabancı Asker": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/KISIM_Yabanci_Asker.glb"
+   },
+   "personCount": 18,
+   "bodySize_LHW_m": [
+    6.15,
+    1.8,
+    11.78
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 130204
+   }
+  },
+  "MANGA Yabancı Asker": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/MANGA_Yabanci_Asker.glb"
+   },
+   "personCount": 9,
+   "bodySize_LHW_m": [
+    5.99,
+    1.8,
+    5.41
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 65102
+   }
+  },
+  "TAKIM Yabancı Asker": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/TAKIM_Yabanci_Asker.glb"
+   },
+   "personCount": 36,
+   "bodySize_LHW_m": [
+    9.01,
+    1.8,
+    20.14
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 260408
+   }
+  },
+  "TİM Yabancı Asker": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/TIM_Yabanci_Asker.glb"
+   },
+   "personCount": 4,
+   "bodySize_LHW_m": [
+    3.42,
+    1.8,
+    3.05
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 28872
+   }
+  },
+  "KISIM Terörist": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/KISIM_Terorist.glb"
+   },
+   "personCount": 18,
+   "bodySize_LHW_m": [
+    5.99,
+    1.76,
+    11.78
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 89032
+   }
+  },
+  "MANGA Terörist": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/MANGA_Terorist.glb"
+   },
+   "personCount": 9,
+   "bodySize_LHW_m": [
+    5.97,
+    1.76,
+    5.41
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 44516
+   }
+  },
+  "TAKIM Terörist": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/TAKIM_Terorist.glb"
+   },
+   "personCount": 36,
+   "bodySize_LHW_m": [
+    9.0,
+    1.76,
+    20.14
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 178064
+   }
+  },
+  "TİM Terörist": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/TIM_Terorist.glb"
+   },
+   "personCount": 4,
+   "bodySize_LHW_m": [
+    3.26,
+    1.76,
+    3.05
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 19696
+   }
+  },
+  "Tabancalı Yabancı Asker": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Tabancali_Yabanci_Asker.glb"
+   },
+   "bodySize_LHW_m": [
+    0.9,
+    1.8,
+    0.5
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 6870
+   }
+  },
+  "Tabancalı Terörist": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Tabancali_Terorist.glb"
+   },
+   "bodySize_LHW_m": [
+    0.9,
+    1.76,
+    0.5
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 3892
+   }
+  },
+  "Piyade Tüfekli TSK Personeli": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Piyade_Tufekli_TSK_Personeli.glb"
+   },
+   "bodySize_LHW_m": [
+    1.1,
+    1.8,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7222
+   }
+  },
+  "Piyade Tüfekli Yabancı Asker": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Piyade_Tufekli_Yabanci_Asker.glb"
+   },
+   "bodySize_LHW_m": [
+    1.1,
+    1.8,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7206
+   }
+  },
+  "Piyade Tüfekli Terörist": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/ARMED_ENEMY_TYPE_1.glb"
+   },
+   "bodySize_LHW_m": [
+    0.85,
+    1.76,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 4972
+   },
+   "sameAs": "ARMED ENEMY TYPE 1"
+  },
+  "Makineli Tüfekli TSK Personeli": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Makineli_Tufekli_TSK_Personeli.glb"
+   },
+   "bodySize_LHW_m": [
+    1.48,
+    1.8,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7270
+   }
+  },
+  "Makineli Tüfekli Yabancı Asker": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Makineli_Tufekli_Yabanci_Asker.glb"
+   },
+   "bodySize_LHW_m": [
+    1.48,
+    1.8,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7254
+   }
+  },
+  "Makineli Tüfekli Terörist": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Makineli_Tufekli_Terorist.glb"
+   },
+   "bodySize_LHW_m": [
+    1.33,
+    1.76,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 4900
+   }
+  },
+  "TAS TSK Personeli": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/TAS_TSK_Personeli.glb"
+   },
+   "bodySize_LHW_m": [
+    1.42,
+    1.8,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7422
+   }
+  },
+  "TAS Yabancı Asker": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/TAS_Yabanci_Asker.glb"
+   },
+   "bodySize_LHW_m": [
+    1.42,
+    1.8,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7406
+   }
+  },
+  "TAS Terörist": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/TAS_Terorist.glb"
+   },
+   "bodySize_LHW_m": [
+    1.41,
+    1.76,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5172
+   }
+  },
+  "TAS Timi Yabancı Asker": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/TAS_Timi_Yabanci_Asker.glb"
+   },
+   "personCount": 3,
+   "bodySize_LHW_m": [
+    2.92,
+    1.8,
+    3.65
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 21818
+   }
+  },
+  "TAS Timi Terörist": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/TAS_Timi_Terorist.glb"
+   },
+   "personCount": 3,
+   "bodySize_LHW_m": [
+    2.68,
+    1.76,
+    3.65
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 15116
+   }
+  },
+  "Silahlı Sivil": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Silahli_Sivil.glb"
+   },
+   "bodySize_LHW_m": [
+    0.85,
+    1.78,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 4324
+   }
+  },
+  "Canlı Bomba Terörist": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Canli_Bomba_Terorist.glb"
+   },
+   "bodySize_LHW_m": [
+    0.37,
+    1.76,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 4260
+   }
+  },
+  "Silahsız TSK Personeli": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Silahsiz_TSK_Personeli.glb"
+   },
+   "bodySize_LHW_m": [
+    0.35,
+    1.78,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5790
+   }
+  },
+  "Silahsız Yabancı Asker": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Silahsiz_Yabanci_Asker.glb"
+   },
+   "bodySize_LHW_m": [
+    0.35,
+    1.77,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5722
+   }
+  },
+  "Silahsız Terörist": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/UNARMED_ENEMY.glb"
+   },
+   "bodySize_LHW_m": [
+    0.37,
+    1.76,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 3880
+   },
+   "sameAs": "UNARMED ENEMY"
+  },
+  "Erkek": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Erkek.glb"
+   },
+   "bodySize_LHW_m": [
+    0.35,
+    1.78,
+    0.59
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 4040
+   }
+  },
+  "Kadın": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Kadin.glb"
+   },
+   "bodySize_LHW_m": [
+    0.37,
+    1.66,
+    0.55
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 4256
+   }
+  },
+  "Çocuk": {
+   "category": "Piyade / personel",
+   "kind": "body",
+   "files": {
+    "body": "personel/Cocuk.glb"
+   },
+   "bodySize_LHW_m": [
+    0.56,
+    1.29,
+    0.41
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 4040
+   }
+  },
+  "Sokak Lambası Tip 1": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Sokak_Lambasi_Tip_1.glb"
+   },
+   "bodySize_LHW_m": [
+    2.5,
+    8.32,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 244
+   }
+  },
+  "Sokak Lambası Tip 2": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Sokak_Lambasi_Tip_2.glb"
+   },
+   "bodySize_LHW_m": [
+    0.6,
+    9.1,
+    4.4
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 292
+   }
+  },
+  "Sokak Lambası Tip 3": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Sokak_Lambasi_Tip_3.glb"
+   },
+   "bodySize_LHW_m": [
+    0.6,
+    4.35,
+    0.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 294
+   }
+  },
+  "Labut": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Labut.glb"
+   },
+   "bodySize_LHW_m": [
+    0.23,
+    0.84,
+    0.23
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 682
+   }
+  },
+  "Guide": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Guide.glb"
+   },
+   "bodySize_LHW_m": [
+    0.67,
+    1.76,
+    0.64
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 3128
+   }
+  },
+  "Camel": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Camel.glb"
+   },
+   "bodySize_LHW_m": [
+    3.48,
+    2.44,
+    0.86
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 3620
+   }
+  },
+  "House Type 1": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/House_Type_1.glb"
+   },
+   "bodySize_LHW_m": [
+    10.63,
+    6.54,
+    10.87
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1872
+   }
+  },
+  "House Type 2": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/House_Type_2.glb"
+   },
+   "bodySize_LHW_m": [
+    10.8,
+    8.76,
+    11.9
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 2438
+   }
+  },
+  "House Type 3": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/House_Type_3.glb"
+   },
+   "bodySize_LHW_m": [
+    10.51,
+    6.36,
+    9.32
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1444
+   }
+  },
+  "House Type 4": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/House_Type_4.glb"
+   },
+   "bodySize_LHW_m": [
+    10.51,
+    7.56,
+    13.47
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 2552
+   }
+  },
+  "House Type 5": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/House_Type_5.glb"
+   },
+   "bodySize_LHW_m": [
+    7.78,
+    5.98,
+    8.87
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1660
+   }
+  },
+  "Build Type 1": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Build_Type_1.glb"
+   },
+   "bodySize_LHW_m": [
+    13.9,
+    22.2,
+    21.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 5450
+   }
+  },
+  "Build Type 2": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Build_Type_2.glb"
+   },
+   "bodySize_LHW_m": [
+    15.9,
+    31.8,
+    25.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 11426
+   }
+  },
+  "Build Type 3": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Build_Type_3.glb"
+   },
+   "bodySize_LHW_m": [
+    21.0,
+    56.6,
+    21.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1238
+   }
+  },
+  "Build Type 4": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Build_Type_4.glb"
+   },
+   "bodySize_LHW_m": [
+    24.67,
+    8.52,
+    14.64
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 3372
+   }
+  },
+  "Build Type 5": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Build_Type_5.glb"
+   },
+   "bodySize_LHW_m": [
+    10.57,
+    8.9,
+    16.47
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 3490
+   }
+  },
+  "Bina Tip 6": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Bina_Tip_6.glb"
+   },
+   "bodySize_LHW_m": [
+    20.06,
+    16.4,
+    37.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7812
+   }
+  },
+  "Bina Tip 7": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Bina_Tip_7.glb"
+   },
+   "bodySize_LHW_m": [
+    20.5,
+    23.2,
+    35.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 9698
+   }
+  },
+  "Bina Tip 8": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Bina_Tip_8.glb"
+   },
+   "bodySize_LHW_m": [
+    26.67,
+    15.5,
+    24.5
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 4812
+   }
+  },
+  "Bina Tip 9": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Bina_Tip_9.glb"
+   },
+   "bodySize_LHW_m": [
+    26.6,
+    8.31,
+    18.6
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1500
+   }
+  },
+  "Bina Tip 10": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Bina_Tip_10.glb"
+   },
+   "bodySize_LHW_m": [
+    17.9,
+    41.4,
+    19.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 12674
+   }
+  },
+  "Ev-Yapı Tip 1": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Ev-Yapi_Tip_1.glb"
+   },
+   "bodySize_LHW_m": [
+    8.51,
+    5.1,
+    12.47
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1622
+   }
+  },
+  "Ev-Yapı Tip 2": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Ev-Yapi_Tip_2.glb"
+   },
+   "bodySize_LHW_m": [
+    9.51,
+    11.1,
+    9.47
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 4340
+   }
+  },
+  "Ev-Yapı Tip 3": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Ev-Yapi_Tip_3.glb"
+   },
+   "bodySize_LHW_m": [
+    6.34,
+    4.66,
+    6.35
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 590
+   }
+  },
+  "Ev-Yapı Tip 4": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Ev-Yapi_Tip_4.glb"
+   },
+   "bodySize_LHW_m": [
+    12.63,
+    10.1,
+    14.87
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 4636
+   }
+  },
+  "Ev-Yapı Tip 5": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Ev-Yapi_Tip_5.glb"
+   },
+   "bodySize_LHW_m": [
+    9.6,
+    3.3,
+    10.4
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 2468
+   }
+  },
+  "Ev-Yapı Tip 6": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Ev-Yapi_Tip_6.glb"
+   },
+   "bodySize_LHW_m": [
+    4.3,
+    8.53,
+    4.3
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 582
+   }
+  },
+  "Ev-Yapı Tip 7": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Ev-Yapi_Tip_7.glb"
+   },
+   "bodySize_LHW_m": [
+    7.2,
+    17.01,
+    7.2
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 912
+   }
+  },
+  "Ev-Yapı Tip 8": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Ev-Yapi_Tip_8.glb"
+   },
+   "bodySize_LHW_m": [
+    12.67,
+    4.96,
+    8.64
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1736
+   }
+  },
+  "Ev-Yapı Tip 9": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Ev-Yapi_Tip_9.glb"
+   },
+   "bodySize_LHW_m": [
+    7.78,
+    8.98,
+    7.87
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 2448
+   }
+  },
+  "Ev-Yapı Tip 10": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Ev-Yapi_Tip_10.glb"
+   },
+   "bodySize_LHW_m": [
+    13.9,
+    19.0,
+    31.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 6062
+   }
+  },
+  "Bridge Type 1": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Bridge_Type_1.glb"
+   },
+   "bodySize_LHW_m": [
+    30.0,
+    6.31,
+    9.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1368
+   }
+  },
+  "Bridge Type 2": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Bridge_Type_2.glb"
+   },
+   "bodySize_LHW_m": [
+    36.0,
+    6.31,
+    8.1
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 2002
+   }
+  },
+  "Bridge Type 3": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Bridge_Type_3.glb"
+   },
+   "bodySize_LHW_m": [
+    40.19,
+    10.67,
+    8.8
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1752
+   }
+  },
+  "Bush Type 1": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Bush_Type_1.glb"
+   },
+   "bodySize_LHW_m": [
+    2.36,
+    1.09,
+    2.16
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1800
+   }
+  },
+  "Bush Type 2": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Bush_Type_2.glb"
+   },
+   "bodySize_LHW_m": [
+    1.69,
+    1.21,
+    1.72
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1800
+   }
+  },
+  "Bush Type 3": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Bush_Type_3.glb"
+   },
+   "bodySize_LHW_m": [
+    2.94,
+    1.03,
+    2.11
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 2952
+   }
+  },
+  "Sandbags": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Sandbags.glb"
+   },
+   "bodySize_LHW_m": [
+    1.48,
+    0.83,
+    3.71
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 4400
+   }
+  },
+  "Stone Type 1": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Stone_Type_1.glb"
+   },
+   "bodySize_LHW_m": [
+    0.64,
+    0.4,
+    0.51
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 320
+   }
+  },
+  "Stone Type 2": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Stone_Type_2.glb"
+   },
+   "bodySize_LHW_m": [
+    1.17,
+    0.7,
+    0.99
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 320
+   }
+  },
+  "Stone Type 3": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Stone_Type_3.glb"
+   },
+   "bodySize_LHW_m": [
+    1.65,
+    0.93,
+    1.45
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 320
+   }
+  },
+  "Stone Type 4": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Stone_Type_4.glb"
+   },
+   "bodySize_LHW_m": [
+    2.41,
+    1.61,
+    2.01
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1280
+   }
+  },
+  "Stone Type 5": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Stone_Type_5.glb"
+   },
+   "bodySize_LHW_m": [
+    5.16,
+    1.77,
+    4.01
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 2240
+   }
+  },
+  "Stone Type 6": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Stone_Type_6.glb"
+   },
+   "bodySize_LHW_m": [
+    1.47,
+    2.61,
+    1.3
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1280
+   }
+  },
+  "Stone Type 7": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Stone_Type_7.glb"
+   },
+   "bodySize_LHW_m": [
+    6.8,
+    2.47,
+    5.53
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 3200
+   }
+  },
+  "Stone Type 8": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Stone_Type_8.glb"
+   },
+   "bodySize_LHW_m": [
+    2.99,
+    0.79,
+    2.65
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1280
+   }
+  },
+  "Stone Type 9": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Stone_Type_9.glb"
+   },
+   "bodySize_LHW_m": [
+    8.67,
+    3.72,
+    7.26
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 4160
+   }
+  },
+  "Stone Type 10": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Stone_Type_10.glb"
+   },
+   "bodySize_LHW_m": [
+    1.45,
+    0.57,
+    1.35
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1280
+   }
+  },
+  "Tank Bridge": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "kara/VehicleBridge.glb"
+   },
+   "bodySize_LHW_m": [
+    18.0,
+    0.97,
+    3.8
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1776
+   },
+   "sameAs": "VehicleBridge"
+  },
+  "Tree Baboa": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Tree_Baboa.glb"
+   },
+   "bodySize_LHW_m": [
+    11.67,
+    11.84,
+    11.57
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 14120
+   }
+  },
+  "Tree Frankincense": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Tree_Frankincense.glb"
+   },
+   "bodySize_LHW_m": [
+    4.47,
+    3.07,
+    4.32
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 6144
+   }
+  },
+  "Tree Palm": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Tree_Palm.glb"
+   },
+   "bodySize_LHW_m": [
+    7.06,
+    9.79,
+    6.87
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7024
+   }
+  },
+  "Tree Papaya": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Tree_Papaya.glb"
+   },
+   "bodySize_LHW_m": [
+    3.08,
+    4.32,
+    3.21
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1492
+   }
+  },
+  "Tree Mango": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Tree_Mango.glb"
+   },
+   "bodySize_LHW_m": [
+    7.0,
+    7.31,
+    7.11
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10068
+   }
+  },
+  "Tree Sidr": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Tree_Sidr.glb"
+   },
+   "bodySize_LHW_m": [
+    3.93,
+    4.85,
+    4.27
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7228
+   }
+  },
+  "Tunnel": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Tunnel.glb"
+   },
+   "bodySize_LHW_m": [
+    38.0,
+    10.55,
+    26.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1496
+   }
+  },
+  "Hasarsız Köprü": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Hasarsiz_Kopru.glb"
+   },
+   "bodySize_LHW_m": [
+    38.0,
+    6.31,
+    9.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1552
+   }
+  },
+  "Hasarlı Köprü": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Hasarli_Kopru.glb"
+   },
+   "bodySize_LHW_m": [
+    38.4,
+    12.33,
+    9.07
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 4112
+   }
+  },
+  "Dikenli Tel": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Dikenli_Tel.glb"
+   },
+   "bodySize_LHW_m": [
+    1.71,
+    1.7,
+    6.06
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 10736
+   }
+  },
+  "Zemin Sisi": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Zemin_Sisi.glb"
+   },
+   "bodySize_LHW_m": [
+    9.12,
+    1.4,
+    8.86
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 3840
+   }
+  },
+  "Kar Seti": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Kar_Seti.glb"
+   },
+   "bodySize_LHW_m": [
+    4.0,
+    1.81,
+    10.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1122
+   }
+  },
+  "Toprak Seti": {
+   "category": "Yapılar ve nesneler",
+   "kind": "body",
+   "files": {
+    "body": "yapi_nesne/Toprak_Seti.glb"
+   },
+   "bodySize_LHW_m": [
+    4.0,
+    1.72,
+    10.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1122
+   }
+  },
+  "Ateş Alanı": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Ates_Alani.glb"
+   },
+   "bodySize_LHW_m": [
+    10.35,
+    2.07,
+    10.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 2382
+   }
+  },
+  "İşaret Fişeği Alanı": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Isaret_Fisegi_Alani.glb"
+   },
+   "bodySize_LHW_m": [
+    10.35,
+    4.66,
+    10.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1640
+   }
+  },
+  "Sis Alanı": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Sis_Alani.glb"
+   },
+   "bodySize_LHW_m": [
+    11.02,
+    1.88,
+    10.35
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 4544
+   }
+  },
+  "Aydınlatma Alanı": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Aydinlatma_Alani.glb"
+   },
+   "bodySize_LHW_m": [
+    10.35,
+    6.55,
+    10.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1392
+   }
+  },
+  "Anti Personel Mayın Alanı": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Anti_Personel_Mayin_Alani.glb"
+   },
+   "bodySize_LHW_m": [
+    10.35,
+    1.88,
+    10.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 6760
+   }
+  },
+  "Anti Tank Mayın Alanı": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Anti_Tank_Mayin_Alani.glb"
+   },
+   "bodySize_LHW_m": [
+    10.35,
+    1.88,
+    10.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 4736
+   }
+  },
+  "Ateş Hattı": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Ates_Hatti.glb"
+   },
+   "bodySize_LHW_m": [
+    10.35,
+    1.88,
+    0.69
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 2453
+   }
+  },
+  "İşaret Fişeği Hattı": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Isaret_Fisegi_Hatti.glb"
+   },
+   "bodySize_LHW_m": [
+    10.35,
+    4.36,
+    0.9
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1174
+   }
+  },
+  "Sis Hattı": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Sis_Hatti.glb"
+   },
+   "bodySize_LHW_m": [
+    10.83,
+    1.94,
+    1.76
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 2398
+   }
+  },
+  "Aydınlatma Hattı": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Aydinlatma_Hatti.glb"
+   },
+   "bodySize_LHW_m": [
+    10.35,
+    5.65,
+    1.7
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1230
+   }
+  },
+  "Anti Personel Mayın Hattı": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Anti_Personel_Mayin_Hatti.glb"
+   },
+   "bodySize_LHW_m": [
+    10.35,
+    1.88,
+    1.01
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1906
+   }
+  },
+  "Anti Tank Mayın Hattı": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Anti_Tank_Mayin_Hatti.glb"
+   },
+   "bodySize_LHW_m": [
+    10.35,
+    1.88,
+    1.53
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1686
+   }
+  },
+  "El Yapımı Patlayıcı": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/El_Yapimi_Patlayici.glb"
+   },
+   "bodySize_LHW_m": [
+    1.4,
+    0.26,
+    0.93
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 712
+   }
+  },
+  "Obstacle": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Obstacle.glb"
+   },
+   "bodySize_LHW_m": [
+    1.37,
+    1.1,
+    7.35
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 192
+   }
+  },
+  "Ditch": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Ditch.glb"
+   },
+   "bodySize_LHW_m": [
+    6.54,
+    2.2,
+    10.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 450
+   }
+  },
+  "Engel": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Engel.glb"
+   },
+   "bodySize_LHW_m": [
+    0.8,
+    1.0,
+    9.9
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 352
+   }
+  },
+  "Hendek": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Ditch.glb"
+   },
+   "bodySize_LHW_m": [
+    6.54,
+    2.2,
+    10.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 450
+   },
+   "sameAs": "Ditch"
+  },
+  "Driving Line": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Driving_Line.glb"
+   },
+   "bodySize_LHW_m": [
+    10.0,
+    0.03,
+    0.7
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 15
+   }
+  },
+  "Driving Road": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Driving_Road.glb"
+   },
+   "bodySize_LHW_m": [
+    10.0,
+    0.04,
+    8.8
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 96
+   }
+  },
+  "Start Point": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Start_Point.glb"
+   },
+   "bodySize_LHW_m": [
+    0.7,
+    4.2,
+    6.7
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 284
+   }
+  },
+  "End Point": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/End_Point.glb"
+   },
+   "bodySize_LHW_m": [
+    1.0,
+    4.2,
+    6.7
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1652
+   }
+  },
+  "KBRN Uyarı Alanı": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/KBRN_Uyari_Alani.glb"
+   },
+   "bodySize_LHW_m": [
+    10.35,
+    1.93,
+    10.0
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 3364
+   }
+  },
+  "Hat Başlatıcı": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Hat_Baslatici.glb"
+   },
+   "bodySize_LHW_m": [
+    4.8,
+    1.99,
+    1.8
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 371
+   }
+  },
+  "Bölge Başlatıcı": {
+   "category": "Alan / hat",
+   "kind": "body",
+   "files": {
+    "body": "alan_hat/Bolge_Baslatici.glb"
+   },
+   "bodySize_LHW_m": [
+    2.2,
+    2.0,
+    1.91
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 326
+   }
+  },
+  "Helikopter Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/Helikopter_Hedefi.glb"
+   },
+   "bodySize_LHW_m": [
+    1.19,
+    3.97,
+    9.4
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 264
+   }
+  },
+  "Sütre Gerisindeki Tank Cephe Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/Sutre_Gerisindeki_Tank_Cephe_Hedefi.glb"
+   },
+   "bodySize_LHW_m": [
+    3.37,
+    1.95,
+    6.5
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 1318
+   }
+  },
+  "Tank Cephe Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/Tank_Cephe_Hedefi.glb"
+   },
+   "bodySize_LHW_m": [
+    1.67,
+    2.32,
+    2.3
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 204
+   }
+  },
+  "Tank Geniş Cephe Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/Tank_Genis_Cephe_Hedefi.glb"
+   },
+   "bodySize_LHW_m": [
+    1.19,
+    2.32,
+    7.3
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 656
+   }
+  },
+  "Tank Kule Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/Tank_Kule_Hedefi.glb"
+   },
+   "bodySize_LHW_m": [
+    1.66,
+    1.23,
+    1.9
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 196
+   }
+  },
+  "Leopard2A4 UKSS": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "turret+gun",
+   "files": {
+    "body": "kara/OWNSHIP_MODLEO2A4.glb",
+    "turret": "kara/OWNSHIP_MODLEO2A4_Turret.glb",
+    "gun": "kara/OWNSHIP_MODLEO2A4_Gun.glb"
+   },
+   "turretPivot": [
+    0.1,
+    1.665,
+    0.0
+   ],
+   "gunPivot": [
+    -1.25,
+    0.86,
+    0.0
+   ],
+   "gunParent": "turret",
+   "bodySize_LHW_m": [
+    7.82,
+    1.74,
+    3.85
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 17440,
+    "turret": 3540,
+    "gun": 980
+   },
+   "sameAs": "OWNSHIP_MODLEO2A4"
+  },
+  "M60 UKSS": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "turret+gun",
+   "files": {
+    "body": "hedef/M60_UKSS.glb",
+    "turret": "hedef/M60_UKSS_Turret.glb",
+    "gun": "hedef/M60_UKSS_Gun.glb"
+   },
+   "turretPivot": [
+    0.35,
+    1.645,
+    0.0
+   ],
+   "gunPivot": [
+    -0.95,
+    1.0,
+    0.0
+   ],
+   "gunParent": "turret",
+   "bodySize_LHW_m": [
+    7.07,
+    1.72,
+    3.66
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 15272,
+    "turret": 3004,
+    "gun": 980
+   }
+  },
+  "Vuran SarpDual": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "gun",
+   "files": {
+    "body": "hedef/Vuran_SarpDual.glb",
+    "gun": "hedef/Vuran_SarpDual_Gun.glb"
+   },
+   "gunPivot": [
+    -0.2,
+    2.59,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    6.41,
+    4.35,
+    3.02
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7064,
+    "gun": 1220
+   }
+  },
+  "Vuran SarpMono": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "gun",
+   "files": {
+    "body": "kara/Vuran.glb",
+    "gun": "kara/Vuran_Gun.glb"
+   },
+   "gunPivot": [
+    -0.2,
+    2.59,
+    0.0
+   ],
+   "gunParent": "body",
+   "bodySize_LHW_m": [
+    6.41,
+    4.35,
+    3.02
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 7064,
+    "gun": 980
+   },
+   "sameAs": "Vuran"
+  },
+  "LEO2T": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "turret",
+   "files": {
+    "body": "hedef/LEO2T.glb",
+    "turret": "hedef/LEO2T_Turret.glb"
+   },
+   "turretPivot": [
+    0.1,
+    1.665,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.82,
+    1.74,
+    4.08
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 18160,
+    "turret": 3260
+   }
+  },
+  "Leopard 2A4": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_LEO2A4.glb",
+    "turret": "kara/CGF_LEO2A4_Turret.glb"
+   },
+   "turretPivot": [
+    0.1,
+    1.665,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.82,
+    1.74,
+    3.85
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 17440,
+    "turret": 3540
+   },
+   "sameAs": "CGF_LEO2A4"
+  },
+  "Leopard 1T": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_LEO1T.glb",
+    "turret": "kara/CGF_LEO1T_Turret.glb"
+   },
+   "turretPivot": [
+    0.15,
+    1.505,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.21,
+    1.58,
+    3.4
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 16952,
+    "turret": 3124
+   },
+   "sameAs": "CGF_LEO1T"
+  },
+  "Modernize M60T": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "turret",
+   "files": {
+    "body": "kara/CGF_M60TM.glb",
+    "turret": "kara/CGF_M60TM_Turret.glb"
+   },
+   "turretPivot": [
+    0.35,
+    1.645,
+    0.0
+   ],
+   "bodySize_LHW_m": [
+    7.07,
+    1.72,
+    3.66
+   ],
+   "origin": "ground",
+   "triangles": {
+    "body": 15272,
+    "turret": 3004
+   },
+   "sameAs": "CGF_M60TM"
+  }
+ }
+}
