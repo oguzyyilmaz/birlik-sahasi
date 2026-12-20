@@ -4,7 +4,7 @@ GLB paketindeki 288 unsurla çalışan, tarayıcıda açılan 3B saha.
 
 Aç: https://oguzyyilmaz.github.io/birlik-sahasi/
 
-Oyun: https://oguzyyilmaz.github.io/birlik-sahasi/v2/
+Oyun: https://oguzyyilmaz.github.io/birlik-sahasi/v3/ (önceki sürüm: `v2/`)
 
 - Birlik ekle menüsü: kategori ve arama. Modeller eklendikçe yüklenir.
 - Harita: `?k=enlem,boylam` ile ya da Harita düğmesinden gerçek uydu görüntüsü ve arazi üzerinde açılır. Örnek: `/?k=39.925018,32.836956`
@@ -39,3 +39,24 @@ Tek tank sürülen oyun. Bilgisayara karşı ya da oda koduyla arkadaşlara kar�
 | `v2/oyun.js` | Sürüş, nişan, mermi ve isabet, bilgisayar tankları, modlar, menüler |
 | `v2/ag.js` | Oda kodu, WebRTC, röle yedeği |
 | `v2/secp256k1.js` | noble-secp256k1 2.3.0 (MIT, Paul Miller), röle iletilerini imzalar |
+
+## Oyun 3 (`v3/`)
+
+v2 ile aynı oyun; bilgisayarda yalnız klavyeyle oynanır. Fare isteğe bağlıdır, fare kıpırdayınca nişan fareye geçer.
+
+| Tuş | Görev |
+| --- | --- |
+| Oklar, WASD | Sür |
+| Q E (ya da J L) | Kuleyi çevir |
+| Tab, Shift+Tab | Sıradaki düşmana kilitlen, kule kendisi döner |
+| Boşluk | Ateş |
+| R F | Kilitsiz atışta menzili uzat, kısalt |
+| V | Kamera kulenin baktığı yerde ya da gövdenin arkasında |
+| + − | Yaklaş, uzaklaş |
+| X | Kilidi bırak |
+| M | Ses |
+| H | Tuş listesini göster, gizle |
+| Esc, P | Duraklat |
+| Menüde oklar, 1 2 3, Enter | Tank seç, mod seç, oyna |
+
+Çevrimiçi katman (`v3/ag.js`) v2 ile aynıdır.

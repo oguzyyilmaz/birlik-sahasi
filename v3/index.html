@@ -21,7 +21,7 @@ h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800
 #yuk{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:24px;background:var(--bg);z-index:20}#yuk progress{width:min(280px,70vw);height:10px;accent-color:var(--acc);margin:0 auto}
 </style>
 <div id="harita"></div><canvas id="gl" aria-label="Oyun sahası"></canvas><canvas id="fx" aria-hidden="true"></canvas><div id="kaynak"></div>
-<div id="yuk"><h1 style="font-size:44px">Birlik sahası: Tank</h1><p id="yukM">Yükleniyor</p><progress id="yukP" max="100" value="0"></progress></div>
+<div id="yuk"><h1 style="font-size:44px">Birlik sahası: Tank 3</h1><p id="yukM">Yükleniyor</p><progress id="yukP" max="100" value="0"></progress></div>
 
 <style>
 .ek{position:fixed;inset:0;z-index:10;overflow-y:auto;background:linear-gradient(180deg,#0b4552f2,#06262de6);-webkit-overflow-scrolling:touch}
@@ -46,7 +46,7 @@ h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800
 <h2>Saha</h2><div class="sec iki" id="saha"><button data-v="d">Düz saha</button><button data-v="h">Haritada</button></div><small id="sahaD"></small>
 <div id="kAlan" hidden><form id="kF"><input id="kIn" placeholder="39.925018, 32.836956" aria-label="Koordinat (enlem, boylam)" autocomplete="off"><button>Git</button><p id="kH" hidden role="alert"></p></form><small>Google Haritalar'da yere uzun bas, çıkan koordinatı kopyala.</small></div>
 <h2>Bilgisayar</h2><div class="sec" id="zorluk"><button data-v="kolay">Kolay</button><button data-v="normal">Normal</button><button data-v="zor">Zor</button></div></div>
-<div class="kart dugme"><button class="go" id="bTek">Tek başına oyna <small style="font-size:14px;opacity:.7">Enter</small></button>
+<div class="kart dugme"><button class="go" id="bTek">Tek başına oyna <small style="font-size:14px;color:#3d5512">Enter</small></button>
 <label for="ad" class="dim">Çevrimiçi adın</label><input id="ad" maxlength="18" placeholder="Örnek: Bozkurt" autocomplete="nickname">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><button id="bKur">Oda kur</button><button type="button" onclick="document.getElementById('kod').focus()">Odaya katıl</button></div>
 <form id="jF"><input id="kod" maxlength="6" placeholder="Oda kodu" aria-label="Oda kodu" autocomplete="off"><button>Katıl</button></form></div>
