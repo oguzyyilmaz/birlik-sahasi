@@ -49,6 +49,7 @@ class CesiumCizim {
     const d = new DataView(buf), n = d.getUint32(12, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, n))), bin = new Uint8Array(buf, 28 + n);
     this.mod[ad] = j.nodes.filter(x => x.mesh !== undefined).map((x, i) => {
       const q = { no: ad + '#' + i, ad: x.name, o: x.translation || [0, 0, 0] }, anahtar = JSON.stringify;
+      q.lo = [9e9, 9e9, 9e9]; q.hi = [-9e9, -9e9, -9e9]; for (const p of j.meshes[x.mesh].primitives) { const c = j.accessors[p.attributes.POSITION]; for (let k = 0; k < 3; k++) { q.lo[k] = Math.min(q.lo[k], c.min[k]); q.hi[k] = Math.max(q.hi[k], c.max[k]); } }
       q.u = renk => this.adres(q.no + '|' + (renk[0] < 0 ? '' : renk), () => {
         const t = JSON.parse(anahtar(j)); t.scenes = [{ nodes: [0] }]; t.nodes = [{ mesh: 0 }]; t.meshes = [t.meshes[x.mesh]];
         for (const m of t.materials) { m.doubleSided = true; if (renk[0] >= 0 && /^boya2?$/.test(m.name)) m.pbrMetallicRoughness.baseColorFactor = [...renk.map(c => Math.pow(c, 2.2) * (m.name === 'boya' ? .8 : .5)), 1]; }
