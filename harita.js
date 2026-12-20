@@ -17,7 +17,7 @@ class CesiumCizim {
     const dar = Math.min(innerWidth, innerHeight) < 560, r = Math.min(devicePixelRatio || 1, 1.5);
     const v = this.v = new Cesium.Viewer('harita', { baseLayer: new Cesium.ImageryLayer(new Cesium.UrlTemplateImageryProvider({ url: HARITA.UYDU, maximumLevel: 18 })), terrainProvider: new Cesium.EllipsoidTerrainProvider(), creditContainer: 'kaynak', useDefaultRenderLoop: false, animation: false, timeline: false, baseLayerPicker: false, geocoder: false, homeButton: false, sceneModePicker: false, navigationHelpButton: false, infoBox: false, selectionIndicator: false, fullscreenButton: false, shadows: !dar });
     v.useBrowserRecommendedResolution = false; v.resolutionScale = r / (devicePixelRatio || 1);
-    { const k = document.createElement('span'); k.textContent = ' Uydu ve arazi: Esri, Maxar, Earthstar Geographics. Harita: CesiumJS'; document.getElementById('kaynak').append(k); }
+    { const k = document.createElement('span'); k.textContent = ' Uydu ve arazi: Esri, Maxar, Earthstar Geographics'; k.style.display = 'block'; document.getElementById('kaynak').append(k); }
     const s = v.scene; s.screenSpaceCameraController.enableInputs = false; s.screenSpaceCameraController.enableCollisionDetection = false; s.globe.depthTestAgainstTerrain = true; s.globe.maximumScreenSpaceError = dar ? 2 : 1.6; s.highDynamicRange = false;
     s.shadowMap.maximumDistance = 350; s.shadowMap.size = 2048; s.shadowMap.darkness = .45; s.fog.enabled = true; s.light = new Cesium.DirectionalLight({ direction: new Cesium.Cartesian3(1, 0, 0), intensity: 3.8 });
     this.halka = { no: 'halka', u: () => this.adres('halka', halkaGlb) };
