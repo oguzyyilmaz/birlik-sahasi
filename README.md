@@ -4,7 +4,7 @@ GLB paketindeki 288 unsurla çalışan, tarayıcıda açılan 3B saha.
 
 Aç: https://oguzyyilmaz.github.io/birlik-sahasi/
 
-Oyun: https://oguzyyilmaz.github.io/birlik-sahasi/v4/ (önceki sürümler: `v2/`, `v3/`)
+Oyun: https://oguzyyilmaz.github.io/birlik-sahasi/v5/ (önceki sürümler: `v2/` ile `v4/` arası)
 
 - Birlik ekle menüsü: kategori ve arama. Modeller eklendikçe yüklenir.
 - Harita: `?k=enlem,boylam` ile ya da Harita düğmesinden gerçek uydu görüntüsü ve arazi üzerinde açılır. Örnek: `/?k=39.925018,32.836956`
@@ -78,3 +78,18 @@ Kule gövdeden ayrı yönetilir ve kamera her zaman kulenin nişan aldığı yer
 | Telefon | Sol oklar gövdeyi sürer, ekranı sürüklemek kuleyi çevirir; Dürbün, Kilit ve Ateş düğmeleri |
 
 Nişangâhın yanındaki sayı hedefe uzaklıktır. Sarı nokta namlunun şu an baktığı yerdir; kule dönerken nişangâha doğru kayar.
+
+## Oyun 5 (`v5/`)
+
+v4'ün kumandası üstüne ilerleme sistemi.
+
+- **Profil:** Seviye, deneyim, para, sahip olunan tanklar, yükseltmeler ve tamir kitleri tarayıcıda saklanır (`localStorage`, anahtar `birlik-tank-profil`). Başlangıç: 600 para, M48A5T2 ve T-55, 2 kit.
+- **Kazanç:** Vurulan tank 120 para ve 100 deneyim, isabet 15 ve 10, nokta alma 80 ve 60, ulaşılan dalga 40 ve 30, kazanma 250 ve 200, maçı bitirme 60 ve 50. Kolayda ×0,7, zorda ×1,4. Çevrimiçi ×1.
+- **Seviye:** 10 seviye. Deneyim eşikleri 400, 1000, 1900, 3100, 4700, 6700, 9200, 12200, 15800.
+- **Tank kademeleri:** 1. kademe 1. seviyede, 2. kademe 3. seviyede, 3. kademe 5. seviyede, 4. kademe (Challenger 2, Leopard 2A6, M1A2, T-14 Armata, Altay) 8. seviyede açılır ve parayla alınır. Üst kademe daha dayanıklı, daha hızlı, daha sert vurur ve daha çabuk dolar.
+- **Yükseltmeler:** Her tank için Zırh (+%12 dayanıklılık), Top (+%8 hasar), Motor (+%6 hız, dönüş ve kule hızı), Dolum (−%6 dolum süresi), her biri 5 basamak.
+- **Hasar:** Gövde ve kulenin canı vardır. Her isabet atanın hasarı kadar düşürür. Yarının altında parça içi boş görünür ve zayıflar, sıfırda tank imha olur.
+- **Tamir kiti:** Garajda 150 paraya alınır, maça en çok 3 tane yüklenir. Maçta T tuşu ya da Tamir düğmesi gövdenin ve kulenin yarısını onarır. Kullanılmayan kitler maç sonunda envantere döner.
+- **Süreli maçlar:** 3, 5 ya da 8 dakika. İmhada süre bitince en çok tank vuran takım kazanır. Vurulan oyuncu imha ve nokta modunda 8, dalga modunda 10 saniye sonra yeniden doğar.
+
+Profil yalnız o tarayıcıda tutulur. Başka cihazda sıfırdan başlanır, tarayıcı verisi silinirse profil de silinir.
