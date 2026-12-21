@@ -146,3 +146,17 @@ Profil yalnız o tarayıcıda tutulur. Başka cihazda sıfırdan başlanır, tar
 
 - **Top sesi:** Keskin çatlama, göğüste hissedilen gümleme, alt bas vuruşu ve uzayan yankı. Uzaktaki atış kısık ve boğuk gelir, ses hızıyla gecikir (1 km'de yaklaşık 3 sn). Kendi tankında kama ve kovan şakırtısı duyulur, dolum bitince kilit sesi gelir. Bütün sesler ortak bir sıkıştırıcıdan geçer, üst üste binince patlamaz.
 - **Taramalı tüfek (G basılı tut, orta tık; telefonda taramalı düğmesi):** Kuleyle birlikte nişan yönüne saniyede 11 mermi atar, ince sarı izli mermiler görünür. Tank zırhını delmez ama yan, arka ve üstten vuruşta 1 hasar verir. Değdiği düşmanı 4 saniye işaretler, kamuflajda olsa da görünür kalır. Uzun basınca ısınır ve 3 saniye kilitlenir. 600 mermi, üste dolar. Bilgisayar tankları da yakında kısa taramalar yapar.
+
+### v5: güçlendirmeler
+
+**Seri ödülleri** (Call of Duty'deki gibi). Ölmeden seri puanı topladıkça açılır, istediğin an kullanırsın: bilgisayarda 4-8 tuşları ya da sağ alttaki düğmeler, telefonda sağ üstteki düğmeler. Seri puanı: imha 100, delen isabet 25, ilk tespit 15, nokta alma 60. Ölünce seri sıfırlanır, kazanılmış ama kullanılmamış ödül kaybolmaz. 800'den sonra seri baştan döner.
+
+| Puan | Ödül | Etki |
+| --- | --- | --- |
+| 150 | Nitro (4) | 6 sn %75 hızlı, daha çabuk döner; arkadan mavi alev |
+| 300 | Kalkan (5) | 5 sn hiç hasar almaz; tankın çevresinde mavi balon |
+| 450 | Tungsten (6) | Sonraki 3 atış iki kat hasar, hiç sekmez |
+| 600 | İHA (7) | 10 sn bütün düşmanlar görünür; İHA sahanın üstünde döner |
+| 800 | Topçu (8) | 2,5 sn sonra nişan aldığın yere 6 top mermisi yağar, 8 m içindeki düşmanlara ağır hasar |
+
+**Destek sandıkları** (Tanki Online'daki gibi). Yarım dakikada bir sahaya paraşütle sandık düşer, aynı anda en çok iki tane. Rengi ve harfi içinde ne olduğunu söyler, mini haritada renkli kare görünür. Üstünden geçen alır: Nitro, Kalkan, Tungsten, Onarım (+%40 ve arızalar gider) ya da İkmal (mermi, taramalı ve sis dolar). Bilgisayar tankları da kimseyi görmüyorken yakındaki sandığa gider.
