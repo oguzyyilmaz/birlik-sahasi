@@ -113,3 +113,11 @@ Profil yalnız o tarayıcıda tutulur. Başka cihazda sıfırdan başlanır, tar
 - **Delme:** Delen mermi alev topu ve kıvılcım çıkarır. Vurduğun yerde "Gövde −34" ya da "Kule −30" yazar, imha edince "İMHA!" yazar.
 - **Yanma:** Canı yarının altına inen tank tüter. Çok hasarlıysa alev alır, imha olan tank birkaç saniye yanar.
 - **Vurulunca:** Ekranın kenarı kızarır, kırmızı bir yay atışın geldiği yönü gösterir. Seken mermide kenar mavi yanar.
+
+### v5: gece, termal, bölgesel hasar, üs
+
+- **Sis havanı (Boşluk):** Yüksek yaylı atılır, tankın önüne ve iki yanına düşer, çevresini sis perdesiyle sarar. Her canda 2 tane.
+- **Gece:** Maç sırasında ara sıra hava kararır. Gece görüş yaklaşık 130 m'ye iner, uzaktaki düşmanlar görünmez.
+- **Termal (N, telefonda Termal):** Periskop açıkken sıcak tanklar beyaz, yapılar koyu görünür. Karanlığı ve sisi deler.
+- **Bölgesel hasar:** Ön zırh az hasar alır ve sektirir. Yan normaldir. Arka motoru vurur, tank yavaşlar ve yanabilir. Palet kopunca tank 6 sn kımıldayamaz. Kule arkası cephaneyi tutuşturabilir. Namlu vurulursa atış dağılır, dolum uzar. Yangın canı yavaş yavaş eritir. Tamir kiti arızaları da giderir.
+- **Üs ve mermi:** Mermi 24 tanedir ve biter. Kendi üssüne (doğduğun yerdeki halka) dönünce tank bedava onarılır, arızalar gider, mermi ve sis havanı dolar. Mermi azalınca ekranda üssün yönü çıkar.

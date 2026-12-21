@@ -19,7 +19,7 @@ void main(){Y=mix((M*vec4(a,1.)).y,(M*vec4(b,1.)).y,k.x);vec4 p=VP*M*vec4(a,1.),
 vec2 s=(q.xy/q.w-p.xy/p.w)*ek;float l=length(s);s=l>1e-4?s/l:vec2(1,0);vec4 r=k.x<.5?p:q;r.xy+=vec2(-s.y,s.x)*k.y*kal/ek*r.w;r.z-=.0004*r.w;gl_Position=r;}`,
       H + `in float Y;uniform float kes;uniform vec4 renk;out vec4 o;void main(){if(Y<kes)discard;o=renk;}`);
     this.zemin = this.prog(H + `layout(location=0)in vec2 k;uniform mat4 VP;uniform vec2 C;out vec2 w;void main(){w=C+k*900.;gl_Position=VP*vec4(w.x,0.,w.y,1.);}`,
-      H + `in vec2 w;uniform float T,kiyi;uniform vec2 C;uniform vec3 S;uniform vec3 sr;uniform float menzil;out vec4 o;
+      H + `in vec2 w;uniform float T,kiyi,termal;uniform vec2 C;uniform vec3 S;uniform vec3 sr;uniform float menzil;out vec4 o;
 float h(vec2 p){p=mod(p,289.);return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){return ns(p)*.5+ns(p*2.1+7.)*.27+ns(p*4.3+3.)*.15+ns(p*9.)*.08;}
 float cz(float a,float b){float d=abs(fract(w.x/a-.5)-.5)*a,e=abs(fract(w.y/a-.5)-.5)*a;vec2 f=fwidth(w);return max(1.-smoothstep(b*.5,b*.5+f.x*1.3,d),1.-smoothstep(b*.5,b*.5+f.y*1.3,e))*clamp(.22*a/max(f.x,f.y)-.3,0.,1.);}
@@ -28,7 +28,7 @@ k=mix(k,k*.80,cz(10.,.05)*.45);k=mix(k,k*.62,cz(50.,.16)*.6);
 float c=kiyi+(ns(vec2(w.x*.03,2.))-.5)*14.,d=c-w.y;vec3 s=mix(vec3(.30,.66,.66),vec3(.06,.36,.43),smoothstep(0.,70.,d));s+=.035*smoothstep(.6,.95,sin(d*.45-T*.8+ns(w*.06)*5.)*.5+.5)*(1.-smoothstep(10.,60.,d));s+=.05*(ns(w*.35+T*.15)-.5);
 k=mix(k,vec3(.93,.87,.68),smoothstep(-9.,0.,d));vec3 r=mix(k,s,smoothstep(-.4,.6,d));r=mix(r,vec3(.97,.97,.90),(1.-smoothstep(.3,1.4,abs(d+sin(T*.6)*.5)))*.7);
 if(S.z>0.){float q=distance(w,S.xy),a=fwidth(q);float e=abs(q-S.z);r=mix(r,sr,1.-smoothstep(S.z*.018,S.z*.018+a*1.5,e));r=mix(r,sr,.10*step(q,S.z));}
-r=mix(r,vec3(.043,.27,.32),smoothstep(menzil*.55,menzil,distance(w,C)));o=vec4(r,1.);}`);
+r=mix(r,vec3(.043,.27,.32),smoothstep(menzil*.55,menzil,distance(w,C)));r=mix(r,vec3(dot(r,vec3(.3,.5,.2))*.26+.03),termal);o=vec4(r,1.);}`);
     this.kare = g.createVertexArray(); g.bindVertexArray(this.kare); this.tampon(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1])); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
     this.uc = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, this.uc); g.bufferData(g.ARRAY_BUFFER, new Float32Array([0, -1, 1, -1, 0, 1, 1, 1]), g.STATIC_DRAW); g.bindVertexArray(null);
   }
@@ -67,16 +67,16 @@ r=mix(r,vec3(.043,.27,.32),smoothstep(menzil*.55,menzil,distance(w,C)));o=vec4(r
   // parcalar: [{m,M,renk,durum,id,ust,kes}]  durum 0 sağlam, 1 hasarlı, 2 imha; kes: bu yüksekliğin altı çizilmez (su)
   ciz(parcalar, s) {
     const g = this.g, W = this.cv.width, H = this.cv.height; this.kamera(W, H);
-    g.viewport(0, 0, W, H); g.clearColor(.043, .27, .32, s.zemin === false ? 0 : 1); g.clearStencil(0); g.depthMask(true); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT | g.STENCIL_BUFFER_BIT); g.enable(g.DEPTH_TEST); g.depthFunc(g.LEQUAL); g.disable(g.BLEND); g.disable(g.CULL_FACE);
+    g.viewport(0, 0, W, H); s.termal ? g.clearColor(.05, .05, .06, 1) : g.clearColor(.043, .27, .32, s.zemin === false ? 0 : 1); g.clearStencil(0); g.depthMask(true); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT | g.STENCIL_BUFFER_BIT); g.enable(g.DEPTH_TEST); g.depthFunc(g.LEQUAL); g.disable(g.BLEND); g.disable(g.CULL_FACE);
     if (s.zemin !== false) {
-      const Z = this.zemin; g.useProgram(Z.p); g.uniformMatrix4fv(Z.u.VP, false, this.VP); g.uniform2f(Z.u.C, this.cam.x, this.cam.z); g.uniform1f(Z.u.T, s.T); g.uniform1f(Z.u.kiyi, s.kiyi); g.uniform1f(Z.u.menzil, 320 + this.cam.d * 3.2); g.uniform3fv(Z.u.S, s.secim || [0, 0, 0]); g.uniform3fv(Z.u.sr, s.secimRenk || [1, 1, 1]);
+      const Z = this.zemin; g.useProgram(Z.p); g.uniformMatrix4fv(Z.u.VP, false, this.VP); g.uniform2f(Z.u.C, this.cam.x, this.cam.z); g.uniform1f(Z.u.termal, s.termal ? 1 : 0); g.uniform1f(Z.u.T, s.T); g.uniform1f(Z.u.kiyi, s.kiyi); g.uniform1f(Z.u.menzil, 320 + this.cam.d * 3.2); g.uniform3fv(Z.u.S, s.secim || [0, 0, 0]); g.uniform3fv(Z.u.sr, s.secimRenk || [1, 1, 1]);
       g.bindVertexArray(this.kare); g.depthMask(false); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); g.depthMask(true);
     }
     const K = this.kati, L = this.cizgi, kati = parcalar.filter(p => !p.durum && p.m.kati), bos = parcalar.filter(p => p.durum && p.m.kati), saydam = parcalar.filter(p => p.m.saydam);
     const dolgu = p => { g.uniformMatrix4fv(K.u.M, false, p.M); g.uniform1f(K.u.kes, p.kes ?? -1e6); g.bindVertexArray(p.m.kati.vao); g.drawElements(g.TRIANGLES, p.m.kati.n, g.UNSIGNED_INT, 0); };
     g.useProgram(K.p); g.uniformMatrix4fv(K.u.VP, false, this.VP); g.uniform4f(K.u.boya, 0, 0, 0, 0); g.uniform1f(K.u.alfa, 1); g.uniform1f(K.u.saydam, 0); g.uniform4f(K.u.kabuk, 0, 0, 0, 0); g.uniform3fv(K.u.goz, this.goz);
-    if (s.zemin !== false) { g.uniform1f(K.u.golge, 1); g.enable(g.BLEND); g.blendFuncSeparate(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA, g.ONE, g.ONE); g.enable(g.STENCIL_TEST); g.stencilFunc(g.EQUAL, 0, 255); g.stencilOp(g.KEEP, g.KEEP, g.INCR); g.depthMask(false); for (const p of kati) dolgu(p); g.depthMask(true); g.disable(g.STENCIL_TEST); g.disable(g.BLEND); }
-    g.uniform1f(K.u.golge, 0); for (const p of kati) { g.uniform3fv(K.u.T, p.renk); dolgu(p); }
+    if (s.zemin !== false && !s.termal) { g.uniform1f(K.u.golge, 1); g.enable(g.BLEND); g.blendFuncSeparate(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA, g.ONE, g.ONE); g.enable(g.STENCIL_TEST); g.stencilFunc(g.EQUAL, 0, 255); g.stencilOp(g.KEEP, g.KEEP, g.INCR); g.depthMask(false); for (const p of kati) dolgu(p); g.depthMask(true); g.disable(g.STENCIL_TEST); g.disable(g.BLEND); }
+    g.uniform1f(K.u.golge, 0); for (const p of kati) { if (s.termal) p.soguk ? g.uniform4f(K.u.boya, .1, .1, .1, .78) : g.uniform4f(K.u.boya, .97, .97, .93, .84); g.uniform3fv(K.u.T, p.renk); dolgu(p); } g.uniform4f(K.u.boya, 0, 0, 0, 0); // termal: sıcak birlikler beyaz, soğuk yapılar koyu
     // içi boş parçalar: arkadan öne, önce arka kenarlar, sonra derinlik, saydam dolgu ve ön kenarlar
     for (const p of bos) p.uz = Math.hypot(p.M[12] - this.goz[0], p.M[13] - this.goz[1], p.M[14] - this.goz[2]) - (p.ust ? .01 : 0);
     const gr = {}; for (const p of bos) gr[p.id] = Math.min(gr[p.id] ?? 1e9, p.uz);

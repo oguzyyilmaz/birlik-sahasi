@@ -75,7 +75,7 @@ class CesiumCizim {
     const K = v.camera; K.frustum.fov = 2 * Math.atan(this.a > 1 ? this.t * this.a : this.t); K.frustum.near = .3; K.setView({ destination: this.nokta(this.goz), orientation: { direction: this.yonD(this.F), up: this.yonD(this.U) } });
     for (const p of parcalar) {
       const k = p.id + '|' + p.ust + '|' + p.m.no;
-      if (!p.durum) { this.koy(k, 'd' + p.renk, () => p.m.u(p.renk), p.M); continue; }
+      if (!p.durum) { if (s.termal) this.koy(k, 't' + (p.soguk ? 's' : 'h'), () => p.m.u([-1, 0, 0]), p.M, p.soguk ? new C.Color(.1, .1, .1, 1) : new C.Color(1, 1, .96, 1), p.soguk ? .75 : .85); else this.koy(k, 'd' + p.renk, () => p.m.u(p.renk), p.M); continue; }
       const i = p.durum === 2, kr = i ? [.015, .008, .005, 1] : [1, .34, .01, 1];
       this.koy(k, 'b' + p.durum, () => p.m.u([-1, 0, 0]), p.M, i ? new C.Color(.10, .09, .08, Math.max(.02, s.opak * .3)) : new C.Color(1, .72, .36, Math.max(.02, s.opak)), i ? .85 : .45); this.koy(k + '|k', 'k' + p.durum, () => p.m.kenar(kr), p.M);
     }
