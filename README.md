@@ -99,3 +99,17 @@ Profil yalnız o tarayıcıda tutulur. Başka cihazda sıfırdan başlanır, tar
 
 - Dolum süreleri kısaldı: kademeye göre 2,6, 2,4, 2,2 ve 2,0 saniye (Dolum yükseltmesiyle daha da kısalır). Bilgisayar tankları zorluğa göre biraz daha yavaş dolar.
 - Geri tepme: top ateşlenince tank süspansiyonun üstünde topun tersine yatar ve sönümlenerek sallanır. İleri atışta burun kalkar, yana atışta tank karşı tarafa yatar. Gövde bir an geri kayar, kule ve namlu geri teper. Namlu ağzında alev ve duman, tankın önünde yerden toz kalkar, kamera sarsılır. Üst kademe tanklarda tepme biraz daha güçlüdür.
+
+### Periskop, sis ve isabet geri bildirimi (v5 güncellemesi)
+
+| Kumanda | Görev |
+| --- | --- |
+| Sol tık, Enter | Ateş |
+| Sağ tık, Z | Periskop. Kısa tık açar ve kapatır, basılı tutunca bırakınca kapanır |
+| Boşluk | Sis bombası. Önüne üç bulutluk, 15 saniyelik sis perdesi atar. Her canda 2 tane, aralarında 5 saniye |
+
+- **Sis:** Perdenin içinden ve arkasından görülmez. Bilgisayar tankları seni hedef alamaz, Tab kilidi ve nişan yardımı çalışmaz, düşman işaretleri gizlenir. Hasar gören bilgisayar tankları da bazen sis atar.
+- **Sekme:** Mermi zırha sıyırarak gelirse seker ve hasar vermez. Çarptığı yüzle arasındaki açı 75°'nin üstündeyse kesin, 63°'nin üstündeyse yarı yarıya seker. Her atışta %6 şans payı da vardır. Kıvılcım saçılır, seken mermi havaya savrulur, çınlama sesi duyulur ve "Sekti" yazar.
+- **Delme:** Delen mermi alev topu ve kıvılcım çıkarır. Vurduğun yerde "Gövde −34" ya da "Kule −30" yazar, imha edince "İMHA!" yazar.
+- **Yanma:** Canı yarının altına inen tank tüter. Çok hasarlıysa alev alır, imha olan tank birkaç saniye yanar.
+- **Vurulunca:** Ekranın kenarı kızarır, kırmızı bir yay atışın geldiği yönü gösterir. Seken mermide kenar mavi yanar.
