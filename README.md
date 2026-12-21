@@ -124,8 +124,9 @@ Profil yalnız o tarayıcıda tutulur. Başka cihazda sıfırdan başlanır, tar
 
 ### v5: telefon düzeni
 
-- Sol altta joystick: yukarı ileri, aşağı geri, yanlara dönüş. Ne kadar itersen o kadar hızlı gider.
-- Ekranın geri kalanında parmağı kaydırınca kule döner.
+- Oyun telefonda yatay oynanır. Oyna'ya basınca tam ekran açılır ve ekran yataya kilitlenir (destekleyen tarayıcılarda). Dikey tutulursa "Telefonunu yan çevir" uyarısı çıkar, tek kişilik oyun bekler.
+- Ekranın sol yarısında nereye dokunursan joystick orada açılır: yukarı ileri, aşağı geri, yanlara dönüş. Ne kadar itersen o kadar hızlı gider.
+- Sağ yarıda parmağı kaydırınca kule döner.
 - Sağ altta büyük ATEŞ düğmesi; çevresindeki halka dolum süresini, altındaki sayı kalan mermiyi gösterir.
 - ATEŞ'in çevresinde ikon düğmeler var: sis havanı, tamir, periskop, kilit. Periskopta termal düğmesi de çıkar. Rozetler kalan sayıyı gösterir.
 - Büyük durum paneli yerine ince gövde ve kule çubukları var. Haberler kısa süre görünür, aynı anda en çok iki tane.
