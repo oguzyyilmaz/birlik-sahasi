@@ -121,3 +121,12 @@ Profil yalnız o tarayıcıda tutulur. Başka cihazda sıfırdan başlanır, tar
 - **Termal (N, telefonda Termal):** Periskop açıkken sıcak tanklar beyaz, yapılar koyu görünür. Karanlığı ve sisi deler.
 - **Bölgesel hasar:** Ön zırh az hasar alır ve sektirir. Yan normaldir. Arka motoru vurur, tank yavaşlar ve yanabilir. Palet kopunca tank 6 sn kımıldayamaz. Kule arkası cephaneyi tutuşturabilir. Namlu vurulursa atış dağılır, dolum uzar. Yangın canı yavaş yavaş eritir. Tamir kiti arızaları da giderir.
 - **Üs ve mermi:** Mermi 24 tanedir ve biter. Kendi üssüne (doğduğun yerdeki halka) dönünce tank bedava onarılır, arızalar gider, mermi ve sis havanı dolar. Mermi azalınca ekranda üssün yönü çıkar.
+
+### v5: telefon düzeni
+
+- Sol altta joystick: yukarı ileri, aşağı geri, yanlara dönüş. Ne kadar itersen o kadar hızlı gider.
+- Ekranın geri kalanında parmağı kaydırınca kule döner.
+- Sağ altta büyük ATEŞ düğmesi; çevresindeki halka dolum süresini, altındaki sayı kalan mermiyi gösterir.
+- ATEŞ'in çevresinde ikon düğmeler var: sis havanı, tamir, periskop, kilit. Periskopta termal düğmesi de çıkar. Rozetler kalan sayıyı gösterir.
+- Büyük durum paneli yerine ince gövde ve kule çubukları var. Haberler kısa süre görünür, aynı anda en çok iki tane.
+- Telefon yan çevrilince çubuklar ve haberler üste taşınır.
