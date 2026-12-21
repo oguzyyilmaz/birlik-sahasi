@@ -131,3 +131,13 @@ Profil yalnız o tarayıcıda tutulur. Başka cihazda sıfırdan başlanır, tar
 - ATEŞ'in çevresinde ikon düğmeler var: sis havanı, tamir, periskop, kilit. Periskopta termal düğmesi de çıkar. Rozetler kalan sayıyı gösterir.
 - Büyük durum paneli yerine ince gövde ve kule çubukları var. Haberler kısa süre görünür, aynı anda en çok iki tane.
 - Telefon yan çevrilince çubuklar ve haberler üste taşınır.
+
+### v5: World of Tanks tarzı rekabet özellikleri
+
+- **Görünme ve kamuflaj:** Düşman ancak takımından biri onu görünce belirir, takım gördüğünü paylaşır. Görüş 300 m, 50 m içi her zaman görünür. Duran tank, giden tanktan zor görülür; ağaç ve çalılık yanında beklemek kamuflajı artırır. Ateş eden 5 saniye ele verir. Bina, taş ve sis görüşü keser. Seni gördüklerinde ekranın üstünde turuncu **!** lambası ve "GÖRÜLDÜN" yazısı çıkar.
+- **Mermi türleri (1, 2, 3; telefonda ZD düğmesi):** Zırh delici (ZD) her işi görür. Kumulatif (KUM) kalın ön zırhı da deler ve az sekter; garajdan tunçla alınır, maça yüklenir, kullanılmayan geri döner. Patlayıcı (PAT) hiç sekmez, zırha bakmadan az ama kesin hasar verir, palet, motor ve yangın arızası yapar.
+- **Nişan toplama:** Dururken nişan çemberi daralır; yürürken, gövde ya da kule dönerken ve atıştan sonra açılır. Mermi çemberin içine gider.
+- **Mini harita:** Dostlar, görülen düşmanlar ve az önce görülenler, üsler, sis ve nişan yönün.
+- **Madalyalar:** Keskin nişancı, Hayalet, Gözcü, Kaya gibi, Yıldırım, Ölümsüz. Her biri +60 tunç.
+- **Günlük görevler:** Garajda her gün 3 yeni görev; ilerleme maçlar boyunca birikir.
+- Bilgisayar tankları da aynı görünme kurallarına uyar; kimseyi görmüyorlarsa son görülen yere ya da ortaya ilerler.
