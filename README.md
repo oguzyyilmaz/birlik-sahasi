@@ -141,3 +141,8 @@ Profil yalnız o tarayıcıda tutulur. Başka cihazda sıfırdan başlanır, tar
 - **Madalyalar:** Keskin nişancı, Hayalet, Gözcü, Kaya gibi, Yıldırım, Ölümsüz. Her biri +60 tunç.
 - **Günlük görevler:** Garajda her gün 3 yeni görev; ilerleme maçlar boyunca birikir.
 - Bilgisayar tankları da aynı görünme kurallarına uyar; kimseyi görmüyorlarsa son görülen yere ya da ortaya ilerler.
+
+### v5: top sesi ve taramalı tüfek
+
+- **Top sesi:** Keskin çatlama, göğüste hissedilen gümleme, alt bas vuruşu ve uzayan yankı. Uzaktaki atış kısık ve boğuk gelir, ses hızıyla gecikir (1 km'de yaklaşık 3 sn). Kendi tankında kama ve kovan şakırtısı duyulur, dolum bitince kilit sesi gelir. Bütün sesler ortak bir sıkıştırıcıdan geçer, üst üste binince patlamaz.
+- **Taramalı tüfek (G basılı tut, orta tık; telefonda taramalı düğmesi):** Kuleyle birlikte nişan yönüne saniyede 11 mermi atar, ince sarı izli mermiler görünür. Tank zırhını delmez ama yan, arka ve üstten vuruşta 1 hasar verir. Değdiği düşmanı 4 saniye işaretler, kamuflajda olsa da görünür kalır. Uzun basınca ısınır ve 3 saniye kilitlenir. 600 mermi, üste dolar. Bilgisayar tankları da yakında kısa taramalar yapar.
