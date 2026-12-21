@@ -5,6 +5,8 @@
 const $ = i => document.getElementById(i), RAD = Math.PI / 180, N = a => ((a % 360) + 360) % 360, F = a => ((a + 540) % 360) - 180;
 const HRT = !!window.CesiumCizim, YOL = '../modeller/', dar = () => innerWidth <= 700, dokun = matchMedia('(pointer:coarse)').matches;
 const P = new URLSearchParams(location.search);
+// eski önbellekte kalmış sayfa yeni betikle karışırsa eksik öğe olur: sayfayı bir kez taze yükle
+{ const eks = ['dX', 'dTM', 'bTaram', 'bMermi', 'dondur', 'gorevL', 'kumY', 'joyAlan'].filter(i => !$(i)); if (eks.length) { let y = 0; try { y = +sessionStorage.getItem('birlik-tazele') || 0; } catch {} if (Date.now() - y > 60000) { try { sessionStorage.setItem('birlik-tazele', Date.now()); } catch {} location.replace(location.pathname + '?t=' + Date.now() + (P.get('k') ? '&k=' + P.get('k') : '')); throw new Error('Sayfa tazeleniyor'); } } }
 
 /* ---- katalog: v1 ile aynı sıra, menü resimleri buna göre dizili ---- */
 const EK = { 'CGF_ALTAY': 'Altay', 'CGF_T-64': 'T-64', 'CGF_LEO1A5': 'Leopard 1A5', 'CGF_LEO2A6': 'Leopard 2A6', 'CGF_M1A2': 'M1A2 Abrams', 'CGF_M60TM_FIRAT': 'M60TM Fırat', 'CGF_M60TM_VOLKAN': 'M60TM Volkan', 'OWNSHIP_ZPTZMA': 'ZPT / ZMA UKSS', 'CGF_M113_A2': 'M113 A2', 'CGF_TTZA': 'TTZA', 'CGF_ADVANCED ARMORED PERSONNEL CARRIER': 'Gelişmiş ZPT', 'CGF_ASKERI_TEKERLEKLI': 'Askeri Tekerlekli', 'CGF_ARMORED_COMBAT_VEHICLE': 'Zırhlı Muharebe Aracı', 'CGF_90': 'CGF 90', 'CGF_SU35': 'Su-35', 'CGF_IHA': 'İHA', 'CGF_MILITARY_TRUCK': 'Askeri Kamyon', 'CGF_PICKUP TRUCK': 'Pikap', 'CGF_SIVIL_ARAC': 'Sivil Araç', 'CGF_CAR-2': 'Otomobil 2', 'CGF_KURTARICI': 'Kurtarıcı', 'CGF_TANK_CARRIER': 'Tank Taşıyıcı', 'CGF_TANK_CARRIER_2': 'Tank Taşıyıcı 2', 'CGF_TANK_CARRIER_3': 'Tank Taşıyıcı 3' };
@@ -518,7 +520,9 @@ function kamera(dt) {
   if (D.sars > 0) { D.sars -= dt; C.x += (Math.random() - .5) * D.sars * .6; C.z += (Math.random() - .5) * D.sars * .6; }
 }
 let once = 0, dur = false;
-function adim(t) {
+/* Döngü: bir karede hata çıksa da oyun durmaz; hata bir kez haber olarak gösterilir. */
+let hataSay = 0; function adim(t) { try { adimIc(t); } catch (e) { if (hataSay++ < 3) { console.error(e); haber('Bir hata oldu: ' + (e && e.message || e), '#ff6a55'); } } requestAnimationFrame(adim); }
+function adimIc(t) {
   const dt = Math.min(.05, (t - once) / 1000 || 0); once = t; boyut(); const dikey = dokun && innerHeight > innerWidth && document.body.dataset.ekran === 'oyun'; document.body.classList.toggle('dikey', dikey);
   if (D && !dur && !(dikey && !D.cevrim)) {
     D.zaman += dt; D.isaret = Math.max(0, D.isaret - dt); sisTik(); gorusTik(); for (const u of D.birlik) if (sahibim(u)) yayTik(u, dt);
@@ -536,7 +540,6 @@ function adim(t) {
     const B = D.bolge; $('gece').style.opacity = termal ? 0 : (karanlik() * .8).toFixed(3); V.ciz(L, { termal, T: D.zaman, kiyi: -1e5, opak: .3, dpr: V.dpr, secim: B && (HRT ? [B.x, B.z, B.r, yer(B.x, B.z)] : [B.x, B.z, B.r]), secimRenk: B && B.sahip >= 0 ? (B.sahip ? [1, .42, .33] : [.36, .61, 1]) : [.97, 1, .8] });
     katman(); hud();
   }
-  requestAnimationFrame(adim);
 }
 function boyut() { const vv = window.visualViewport, W_ = Math.round(vv?.width || innerWidth), H_ = Math.round(vv?.height || innerHeight), r = Math.min(devicePixelRatio || 1, Math.min(W_, H_) < 560 ? 1.5 : 2), w = Math.round(W_ * r), h = Math.round(H_ * r); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } V.cw = W_; V.ch = H_; V.dpr = r; V.cam.gor = dokun && H_ < 520 && W_ > H_ ? .44 : .36; } // yatay telefonda dikey görüş açısı geniş: ekran basık görünmesin
 /* Telefonda oyun yatay oynanır: oyuna girerken tam ekran açılıp ekran yataya kilitlenir (destekleyen tarayıcılarda); dikeyde çevirme uyarısı çıkar ve tek kişilik oyun bekler. */

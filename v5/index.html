@@ -126,13 +126,14 @@ body.durbun #mini,body.durbun #haber{opacity:.75}}
 <section id="durak" class="orta" hidden aria-label="Duraklatıldı"><div class="kart"><h2>Duraklatıldı</h2><p class="dim">Çevrimiçi maçta oyun sen dururken de sürer.</p><button class="go" id="dDevam">Devam et</button><button id="dCik">Menüye dön</button></div></section>
 <section id="son" class="orta" hidden aria-label="Maç sonu"><div class="kart"><h2 id="sB"></h2><p id="sA"></p><ul id="sOdul"></ul><p id="sTop"></p><p id="sSv" hidden></p><button class="go" id="sYeni">Yeniden oyna</button><button id="sMenu">Menüye dön</button></div></section>
 
-<script src="../glb.js"></script><script src="../cizim.js"></script>
+<script src="../glb.js?v=20261221c"></script><script src="../cizim.js?v=20261221c"></script>
 <script>
+const SURUM = '20261221c'; // her yayında değişir: tarayıcı eski betiği önbellekten getirmesin
 { // ?k=enlem,boylam ile açılınca Cesium haritası yüklenir
   const p = new URLSearchParams(location.search), C = 'https://cdn.jsdelivr.net/npm/cesium@1.146.0/Build/Cesium/', yuk = s => new Promise((r, h) => { const e = document.createElement('script'); e.src = s; e.onload = r; e.onerror = h; document.body.append(e); });
   (async () => {
     if (p.has('k')) { window.CESIUM_BASE_URL = C; document.getElementById('yukM').textContent = 'Harita yükleniyor'; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = C + 'Widgets/widgets.css'; document.head.append(l); await yuk(C + 'Cesium.js'); }
-    await yuk('../harita.js'); if (p.has('k')) window.CesiumCizim = CesiumCizim; await yuk('ag.js'); await yuk('oyun.js');
+    const v = '?v=' + SURUM; await yuk('../harita.js' + v); if (p.has('k')) window.CesiumCizim = CesiumCizim; await yuk('ag.js' + v); await yuk('oyun.js' + v);
   })().catch(() => { document.getElementById('yukM').textContent = 'Oyun yüklenemedi. Bağlantını kontrol edip sayfayı yenile.'; document.getElementById('yukP').hidden = true; });
 }
 </script>
