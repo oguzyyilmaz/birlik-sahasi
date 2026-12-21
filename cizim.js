@@ -55,7 +55,7 @@ r=mix(r,vec3(.043,.27,.32),smoothstep(menzil*.55,menzil,distance(w,C)));o=vec4(r
     this.tampon(g.ARRAY_BUFFER, E); for (const [l, o] of [[1, 0], [2, 12]]) { g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 3, g.FLOAT, false, 24, o); g.vertexAttribDivisor(l, 1); } p.kn = E.length / 6; g.bindVertexArray(null);
   }
   kamera(W, H) {
-    const C = this.cam, cp = Math.cos(C.pitch), sp = Math.sin(C.pitch), cy = Math.cos(C.yaw), sy = Math.sin(C.yaw), t = Math.tan(.36), a = W / H, n = Math.max(.05, C.d * .03), f = C.d + 1400;
+    const C = this.cam, cp = Math.cos(C.pitch), sp = Math.sin(C.pitch), cy = Math.cos(C.yaw), sy = Math.sin(C.yaw), t = Math.tan(.36) / (C.zoom || 1), a = W / H, n = Math.max(.05, C.d * .03), f = C.d + 1400;
     const R = [cy, 0, -sy], F = [-sy * cp, -sp, -cy * cp], U = [-sy * sp, cp, -cy * sp], e = [C.x - F[0] * C.d, (C.y || 0) - F[1] * C.d, C.z - F[2] * C.d]; this.goz = e; this.R = R; this.U = U; this.F = F; this.t = t; this.a = a;
     const nokta = v => -(v[0] * e[0] + v[1] * e[1] + v[2] * e[2]);
     const V = new Float32Array([R[0], U[0], -F[0], 0, R[1], U[1], -F[1], 0, R[2], U[2], -F[2], 0, nokta(R), nokta(U), -nokta(F), 1]);

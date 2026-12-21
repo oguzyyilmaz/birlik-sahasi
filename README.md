@@ -4,7 +4,7 @@ GLB paketindeki 288 unsurla çalışan, tarayıcıda açılan 3B saha.
 
 Aç: https://oguzyyilmaz.github.io/birlik-sahasi/
 
-Oyun: https://oguzyyilmaz.github.io/birlik-sahasi/v3/ (önceki sürüm: `v2/`)
+Oyun: https://oguzyyilmaz.github.io/birlik-sahasi/v4/ (önceki sürümler: `v2/`, `v3/`)
 
 - Birlik ekle menüsü: kategori ve arama. Modeller eklendikçe yüklenir.
 - Harita: `?k=enlem,boylam` ile ya da Harita düğmesinden gerçek uydu görüntüsü ve arazi üzerinde açılır. Örnek: `/?k=39.925018,32.836956`
@@ -60,3 +60,21 @@ v2 ile aynı oyun; bilgisayarda yalnız klavyeyle oynanır. Fare isteğe bağlı
 | Menüde oklar, 1 2 3, Enter | Tank seç, mod seç, oyna |
 
 Çevrimiçi katman (`v3/ag.js`) v2 ile aynıdır.
+
+## Oyun 4 (`v4/`)
+
+Kule gövdeden ayrı yönetilir ve kamera her zaman kulenin nişan aldığı yere bakar. Gövde dönse de nişan dünyada sabit kalır, kule hedefte durur.
+
+| Kumanda | Görev |
+| --- | --- |
+| Oklar, WASD | Gövdeyi sür |
+| Fare | Kuleyi çevir. Sahaya bir kez tıklayınca fare kuleye bağlanır, Esc bırakır |
+| Q E | Kuleyi klavyeyle çevir |
+| Fare yukarı aşağı, R F | Bakışı kaldır, indir; nişan uzağa ya da yakına iner |
+| Tık, Boşluk | Ateş |
+| Sağ tık basılı, Z | Nişan dürbünü (kulenin tepesinden yakın görüş, tekerlekle büyütme) |
+| Tab, X | Düşmana kilitlen, kilidi bırak |
+| V | Kamera nişan yönünde ya da gövdenin arkasında |
+| Telefon | Sol oklar gövdeyi sürer, ekranı sürüklemek kuleyi çevirir; Dürbün, Kilit ve Ateş düğmeleri |
+
+Nişangâhın yanındaki sayı hedefe uzaklıktır. Sarı nokta namlunun şu an baktığı yerdir; kule dönerken nişangâha doğru kayar.
