@@ -67,9 +67,9 @@ dialog#onz{width:min(1100px,96vw);height:min(820px,92vh);max-width:none;max-heig
 <div id="izgara" aria-label="Modeller"></div><p id="bos" hidden>Bu filtreyle model yok.</p>
 </main>
 <dialog id="onz" aria-labelledby="onzA"><form method="dialog" class="onzUst"><h2 id="onzA">Önizleme</h2><button value="kapat" aria-label="Önizlemeyi kapat"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></form>
-<div class="onzAr"><label for="onzK" class="dim">Konum</label><input id="onzK" type="text" inputmode="decimal" placeholder="39.925018, 32.836956 ya da Google Maps bağlantısı" aria-describedby="onzN"><button id="onzGit" class="go">Haritada göster</button><button id="onzDuz">Düz sahada</button>
-<div class="seg" id="onzS" role="group" aria-label="Önizleme sürümü"><button data-v="ayr" aria-pressed="true">Ayrıntılı</button><button data-v="bas" aria-pressed="false">Basit</button></div><a class="btn" id="onzYeni" target="_blank" rel="noopener">Yeni sekmede aç</a></div>
-<p class="dim" id="onzN">Uydu görüntüsü ve arazi yüksekliği üstünde, model seçili gelir. Fareyle ya da parmakla döndür, yanındaki panelden kule ve gövdeyi çevir. Kayıtlı sahnen değişmez.</p>
+<div class="onzAr"><div class="seg" id="onzZ" role="group" aria-label="Zemin"><button data-z="duz" aria-pressed="true">Düz saha</button><button data-z="harita" aria-pressed="false">Harita</button></div><span id="onzKA" hidden style="display:contents"><input id="onzK" type="text" inputmode="decimal" placeholder="39.925018, 32.836956 ya da Google Maps bağlantısı" aria-label="Konum" aria-describedby="onzN"><button id="onzGit">Göster</button></span>
+<div class="seg" id="onzS" role="group" aria-label="Önizleme sürümü"><button data-v="ayr" aria-pressed="true">Ayrıntılı</button><button data-v="bas" aria-pressed="false">Basit</button></div><button class="go" id="onzEkle">Sahama ekle</button><a class="btn" id="onzYeni" target="_blank" rel="noopener">Yeni sekmede aç</a></div>
+<p class="dim" id="onzN">Model seçili gelir. Fareyle ya da parmakla döndür, yanındaki panelden kule ve gövdeyi çevir. Önizleme kayıtlı sahneni değiştirmez; "Sahama ekle" modeli 3B sahadaki sahnene ekleyip orayı açar.</p>
 <iframe id="onzF" title="Model önizlemesi" allow="fullscreen"></iframe></dialog>
 <div id="alt" role="region" aria-label="Seçim"><span class="say" id="say">Seçili model yok</span><progress id="ilerle" max="100" value="0" hidden></progress><button id="bTemiz">Seçimi temizle</button><button class="go" id="bIndir" disabled>Seçilenleri indir</button></div>
 
@@ -154,12 +154,15 @@ document.querySelector('.hizli').onclick = e => { const b = e.target.closest('[d
   if (h === 'tum') indir(L, surum, zipAd('tum_modeller', surum)); if (h === 'tank') indir(L.filter(r => r.tank), surum, zipAd('tanklar', surum)); if (h === 'basit') indir(L.filter(r => r.basit), 'bas', zipAd('tum_modeller', 'bas'));
   if (h === 'gorunen') indir(filtre(), surum, zipAd(kat === 'tank' ? 'tanklar' : kat === 'hepsi' ? 'liste' : kat.replace(/[^\p{L}\p{N}]+/gu, '_'), surum)); };
 /* ---- haritada önizleme: 3B sahayı tek modelle, önizleme kipinde açar ---- */
-let onzR = null, onzS = 'ayr'; const onzKonum = () => { let k = ''; try { k = localStorage.getItem('birlik-indir-konum') || localStorage.getItem('birlik-sahasi-konum') || ''; } catch {} return k || '39.925018, 32.836956'; };
+let onzR = null, onzS = 'ayr', onzZ = 'duz'; const onzKonum = () => { let k = ''; try { k = localStorage.getItem('birlik-indir-konum') || localStorage.getItem('birlik-sahasi-konum') || ''; } catch {} return k || '39.925018, 32.836956'; };
 function onzAdres(duz) { const p = new URLSearchParams(); if (!duz) p.set('k', $('onzK').value.trim() || onzKonum()); p.set('onizle', onzR.k); if (onzS === 'bas') p.set('basit', '1'); return '../?' + p.toString(); }
-function onzAc(duz) { const u = onzAdres(duz); $('onzF').src = u; $('onzYeni').href = u; if (!duz) try { localStorage.setItem('birlik-indir-konum', $('onzK').value.trim()); } catch {} }
-function onizle(r) { onzR = r; onzS = surum === 'bas' && r.basit ? 'bas' : 'ayr'; for (const b of $('onzS').children) { b.setAttribute('aria-pressed', b.dataset.v === onzS); b.disabled = b.dataset.v === 'bas' && !r.basit; } $('onzA').textContent = `Önizleme: ${r.ad}`; $('onzK').value = onzKonum(); $('onz').showModal(); onzAc(false); }
-$('onzGit').onclick = () => onzAc(false); $('onzDuz').onclick = () => onzAc(true); $('onzK').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); onzAc(false); } };
-$('onzS').onclick = e => { const b = e.target.closest('[data-v]'); if (!b || b.disabled) return; onzS = b.dataset.v; for (const x of $('onzS').children) x.setAttribute('aria-pressed', x === b); onzAc(!new URL($('onzF').src, location.href).searchParams.has('k')); };
+function onzAc(duz = onzZ === 'duz') { const u = onzAdres(duz); $('onzF').src = u; $('onzYeni').href = u; if (!duz) try { localStorage.setItem('birlik-indir-konum', $('onzK').value.trim()); } catch {} }
+function onizle(r) { onzR = r; onzS = surum === 'bas' && r.basit ? 'bas' : 'ayr'; for (const b of $('onzS').children) { b.setAttribute('aria-pressed', b.dataset.v === onzS); b.disabled = b.dataset.v === 'bas' && !r.basit; } $('onzA').textContent = `Önizleme: ${r.ad}`; $('onzK').value = onzKonum(); onzZemin('duz'); $('onz').showModal(); onzAc(); }
+function onzZemin(z) { onzZ = z; for (const b of $('onzZ').children) b.setAttribute('aria-pressed', b.dataset.z === z); $('onzKA').hidden = z !== 'harita'; }
+$('onzZ').onclick = e => { const b = e.target.closest('[data-z]'); if (!b) return; onzZemin(b.dataset.z); onzAc(); };
+$('onzEkle').onclick = () => { const p = new URLSearchParams(); if (onzZ === 'harita') p.set('k', $('onzK').value.trim() || onzKonum()); p.set('ekle', onzR.k); if (onzS === 'bas') p.set('basit', '1'); location.href = '../?' + p.toString(); };
+$('onzGit').onclick = () => onzAc(false); $('onzK').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); onzAc(false); } };
+$('onzS').onclick = e => { const b = e.target.closest('[data-v]'); if (!b || b.disabled) return; onzS = b.dataset.v; for (const x of $('onzS').children) x.setAttribute('aria-pressed', x === b); onzAc(); };
 $('onz').addEventListener('close', () => { $('onzF').src = 'about:blank'; });
 const P0 = new URLSearchParams(location.search); if (P0.get('surum') in { ayr: 1, bas: 1, iki: 1 }) { surum = P0.get('surum'); for (const x of $('surum').children) x.setAttribute('aria-pressed', x.dataset.v === surum); } if (P0.get('kat') === 'tank') kat = 'tank';
 

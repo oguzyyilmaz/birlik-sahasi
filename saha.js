@@ -199,6 +199,7 @@ async function basla() {
   const F = [...new Set(S.flatMap(u => Object.values(T(u).f)))]; let n = 0, hata = 0; await Promise.all(F.map(f => model(f).catch(() => hata++).then(() => $('yukP').value = ++n / F.length * 100)));
   $('opak').value = Math.round(opak * 100); $('opakY').textContent = '%' + $('opak').value; $('kilit').checked = kilit; if (dar()) hedef.d = 52;
   const u = bul(); if (u) { V.cam.x = hedef.x = u.x; V.cam.z = hedef.z = u.z; if (yaricap(u) > 9 || yaricap(u) < 1.8) odak(u); } V.cam.d = hedef.d; listele(); panel(); adim(0); if (u) panelYer(u, true); $('yuk').remove(); if (hata) bildir(hata + ' model yüklenemedi');
+  { const p = new URLSearchParams(location.search), e = p.get('ekle'); if (e && !ONIZ) { p.delete('ekle'); history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '')); if (TUR[e]) ekle(e); else bildir('Model bulunamadı: ' + e); } } // indirme sayfasından "Sahama ekle"
   if (ONIZ) { document.body.classList.add('onizle'); if (TUR[ONIZ]) ekle(ONIZ); else bildir('Model bulunamadı: ' + ONIZ); }
   const dongu = t => { if (!window.__dur) adim(t); requestAnimationFrame(dongu); }; requestAnimationFrame(dongu);
 }
