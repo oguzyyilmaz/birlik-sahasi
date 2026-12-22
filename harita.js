@@ -76,8 +76,8 @@ class CesiumCizim {
     for (const p of parcalar) {
       const k = p.id + '|' + p.ust + '|' + p.m.no;
       if (!p.durum) { if (s.termal) this.koy(k, 't' + (p.soguk ? 's' : 'h'), () => p.m.u([-1, 0, 0]), p.M, p.soguk ? new C.Color(.1, .1, .1, 1) : new C.Color(1, 1, .96, 1), p.soguk ? .75 : .85); else this.koy(k, 'd' + p.renk, () => p.m.u(p.renk), p.M); continue; }
-      const i = p.durum === 2, kr = i ? [.015, .008, .005, 1] : [1, .34, .01, 1];
-      this.koy(k, 'b' + p.durum, () => p.m.u([-1, 0, 0]), p.M, i ? new C.Color(.10, .09, .08, Math.max(.02, s.opak * .3)) : new C.Color(1, .72, .36, Math.max(.02, s.opak)), i ? .85 : .45); this.koy(k + '|k', 'k' + p.durum, () => p.m.kenar(kr), p.M);
+      const al = Math.max(.02, p.durum === 2 ? s.opakI ?? .1 : s.opak ?? .6), kr = [.006, .007, .006, 1]; // hasarlı ve imha: kendi rengi, yalnız opaklık farklı, koyu çerçeve
+      this.koy(k, 'b' + p.renk, () => p.m.u(p.renk), p.M, new C.Color(1, 1, 1, al), 0); this.koy(k + '|k', 'k', () => p.m.kenar(kr), p.M);
     }
     if (s.secim) { const [x, z, R, y = 0] = s.secim, M = M4.don('y', 0, x, y + .12 + R * .02, z); for (const i of [0, 1, 2, 8, 9, 10]) M[i] *= R; if (s.egim) M.set(M4.carp(s.egim, new Float32Array([R, 0, 0, 0, 0, 1, 0, 0, 0, 0, R, 0, 0, .12 + R * .02, 0, 1]))); this.koy('halka', 'h', this.halka.u, M); }
     for (const [k, y] of this.yuva) if (y.kare !== this.kare) { for (const m of [y.m, y.yeni]) if (m) v.scene.primitives.remove(m); this.yuva.delete(k); }

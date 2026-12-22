@@ -25,7 +25,7 @@ const DUR = ['Sağlam', 'Hasarlı', 'İmha'], DURP = ['Sağlam', 'Yaralı', 'Etk
 const ROL = (t, ad) => /^Top/.test(ad) ? { p: 'kd', a: 'k' } : /YakinSavunma|RAM/.test(ad) ? { p: 'sd', a: 's' } : /Radar/.test(ad) ? { p: 'gd', e: 'y', v: 1.6 } : /TailRotor/.test(ad) ? { p: 'rd', e: 'z', v: 22 } : /Prop/.test(ad) ? { p: 'rd', e: 'x', v: 20 } : { p: 'rd', e: 'y', v: /Lower|Arka/.test(ad) ? -14 : 14 };
 const RENK = [[-1, 0, 0], [.24, .36, .50], [.52, .24, .20]], CSS = ['#a9ad8a', '#6f8fb8', '#b86e5c']; // mavi: çelik mavisi, kırmızı: kiremit (göz yormayan, askerî tonlar)
 const N = a => ((a % 360) + 360) % 360, RAD = Math.PI / 180, dar = () => innerWidth <= 700, yavas = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let S = [], sec = null, taraf = 0, opak = .35, kilit = true, no = 1, kirli = true, rotor = 0, zaman = 0, geri = null, tutulan = null, panYer = null;
+let S = [], sec = null, taraf = 0, opak = .6, opakI = .1, kilit = true, no = 1, kirli = true, rotor = 0, zaman = 0, geri = null, tutulan = null, panYer = null;
 let V; try { V = HRT ? new CesiumCizim($('gl')) : new Cizim($('gl')); } catch (e) { $('yukM').textContent = 'Bu tarayıcı WebGL2 açamadı. Güncel bir tarayıcıyla dene.'; $('yukP').hidden = true; throw e; }
 const T = u => TUR[u.t], egik = u => HRT && T(u).arac && !hava(u), zem = u => HRT ? V.zemin(u, egik(u), T(u).L, T(u).W) : { y: 0, p: 0, r: 0 }, Yer = u => zem(u).y + T(u).y, hava = u => T(u).y > 0, kap = (u, p) => kilit && u[p] > 0, parcaAd = u => ({ gd: T(u).ana, kd: T(u).kule, sd: T(u).silah, rd: T(u).ustAd || '' }), anaUst = u => T(u).kule ? ['k', 'kd'] : T(u).silah ? ['s', 'sd'] : null;
 const yaricap = u => Math.max(T(u).L, T(u).W) / 2, govdeR = u => Math.max(.5, (T(u).L + T(u).W) / 4);
@@ -33,7 +33,7 @@ const bul = () => S.find(u => u.id === sec);
 
 /* ---- kayıt ---- */
 const ONIZ = new URLSearchParams(location.search).get('onizle'); // indirme sayfasından tek model önizlemesi: kayıtlı sahneye dokunmaz
-let kz; const kaydet = () => { kirli = true; if (ONIZ) return; clearTimeout(kz); kz = setTimeout(() => { try { localStorage.setItem(ANAHTAR, JSON.stringify({ S, sec, opak, kilit })); } catch {} }, 300); };
+let kz; const kaydet = () => { kirli = true; if (ONIZ) return; clearTimeout(kz); kz = setTimeout(() => { try { localStorage.setItem(ANAHTAR, JSON.stringify({ S, sec, opak, opakI, kilit, ok: 2 })); } catch {} }, 300); };
 const ornek = () => [['CGF_ALTAY', 0, 0, 0, 35, 40], ['Leopard 2A4', 0, -16, -3, 20, 60, 0, 1], ['M1A1', 0, 16, 5, 350, 330, 1], ['CGF_M60TM_VOLKAN', 0, -4, 18, 20, 20], ['Kirpi-2', 0, -22, 16, 30, 0], ['MANGA TSK Personeli', 0, 9, 12, 30, 0], ['T14 Armata', 2, -8, -34, 190, 25, 0, 2], ['T-90', 2, 12, -32, 215, 310, 2, 2], ['ZSU-23-4', 2, 33, -30, 200, 0], ['MKE Yavuz T-155', 0, -38, 10, 30, 340], ['T-129 ATAK', 0, 30, -8, 10, 0], ['House Type 2', 0, -38, -40, 0, 0], ['Tree Sidr', 0, -24, -46, 0, 0], ['Tree Sidr', 0, 46, -46, 70, 0], ['Fırkateyn', 0, 40, -160, 80, 0]].filter(x => TUR[x[0]] && !(HRT && /House|Tree|Fırka/.test(x[0]))).map(([t, f, x, z, g, k, gd = 0, kd = 0]) => yeni({ t, f, x, z, g, k, gd, kd }));
 const yeni = u => ({ id: no++, t: '', f: 0, x: 0, z: 0, g: 0, k: 0, s: 0, gd: 0, kd: 0, sd: 0, rd: 0, ...u });
 
@@ -114,7 +114,7 @@ function listele() {
 }
 $('ara').oninput = listele; $('kat').onclick = e => { const b = e.target.closest('[data-kt]'); if (b) { const x = $('kat').scrollLeft; kat = b.dataset.kt; $('ara').value = ''; listele(); $('kat').scrollLeft = x; } };
 $('liste').onclick = e => { const b = e.target.closest('[data-t]'); if (b) ekle(b.dataset.t); };
-$('opak').oninput = e => { opak = e.target.value / 100; $('opakY').textContent = '%' + e.target.value; kaydet(); }; $('kilit').onchange = e => { kilit = e.target.checked; panel(); kaydet(); };
+$('opak').oninput = e => { opak = e.target.value / 100; $('opakY').textContent = '%' + e.target.value; kaydet(); }; $('opakI').oninput = e => { opakI = e.target.value / 100; $('opakIY').textContent = '%' + e.target.value; kaydet(); }; $('kilit').onchange = e => { kilit = e.target.checked; panel(); kaydet(); };
 $('bTemiz').onclick = () => degis([], 'Saha boşaltıldı'); $('bOrnek').onclick = () => degis(ornek(), 'Örnek saha kuruldu');
 
 /* ---- kumanda ---- */
@@ -173,7 +173,7 @@ function parcalari(u, G, L) { // birliğin bütün düğümlerini dünya matrisl
 }
 function cizHepsi() {
   const L = [], u0 = bul(); const G = u => { const z = zem(u), M = M4.donY((90 - u.g) * RAD, u.x, z.y + T(u).y, u.z); return egik(u) ? M4.carp(M, M4.carp(M4.don('z', z.p, 0, 0, 0), M4.don('x', -z.r, 0, 0, 0))) : M; }; for (const u of S) parcalari(u, G(u), L);
-  V.ciz(L, { T: zaman, kiyi: KIYI, opak, dpr: V.dpr, secim: u0 && [u0.x, u0.z, Math.max(.7, yaricap(u0) * (T(u0).arac ? 1.25 : 1.15)), zem(u0).y], egim: u0 && egik(u0) ? G(u0) : null, secimRenk: [.97, 1, .80] });
+  V.ciz(L, { T: zaman, kiyi: KIYI, opak, opakI, dpr: V.dpr, secim: u0 && [u0.x, u0.z, Math.max(.7, yaricap(u0) * (T(u0).arac ? 1.25 : 1.15)), zem(u0).y], egim: u0 && egik(u0) ? G(u0) : null, secimRenk: [.97, 1, .80] });
 }
 let once = 0, sonra = 0;
 function adim(t) {
@@ -195,9 +195,9 @@ async function basla() {
   if (HRT) { let k = HARITA.coz(new URLSearchParams(location.search).get('k') || ''), ilk = !k; if (!k) try { k = HARITA.coz(localStorage.getItem('birlik-sahasi-konum') || ''); ilk = !k; } catch {} konumKur(k || [39.925018, 32.836956], !!k && !ONIZ); if (ilk && !ONIZ) ac('konum'); V.arazi().then(ok => { if (!ok) bildir('Arazi yüksekliği alınamadı, zemin düz gösteriliyor'); kirli = true; }); }
   kare(); try { const r = await fetch(YOL + 'manifest.json'); if (!r.ok) throw new Error(r.status); TUR = katalog(await r.json()); } catch (e) { $('yukM').textContent = 'Model listesi okunamadı. Sayfayı bir web sunucusundan aç.'; $('yukP').hidden = true; return; }
   let k = null; try { k = ONIZ ? { S: [] } : JSON.parse(localStorage.getItem(ANAHTAR)); } catch {}
-  if (Array.isArray(k?.S)) { const i = k.S.findIndex(u => u?.id === k.sec), e = k.S[i]; opak = k.opak >= 0 && k.opak <= .8 ? k.opak : .35; kilit = k.kilit !== false; S = k.S.filter(u => TUR[u?.t] && ['x', 'z', 'g', 'k', 's'].every(a => isFinite(u[a])) && ['f', 'gd', 'kd', 'sd', 'rd'].every(a => [0, 1, 2].includes(u[a]))); S.forEach(u => u.id = no++); sec = S.includes(e) ? e.id : null; } else { S = ornek(); sec = S[0].id; }
+  if (Array.isArray(k?.S)) { const i = k.S.findIndex(u => u?.id === k.sec), e = k.S[i]; opak = k.ok === 2 && k.opak >= 0 && k.opak <= 1 ? k.opak : .6; opakI = k.ok === 2 && k.opakI >= 0 && k.opakI <= 1 ? k.opakI : .1; kilit = k.kilit !== false; S = k.S.filter(u => TUR[u?.t] && ['x', 'z', 'g', 'k', 's'].every(a => isFinite(u[a])) && ['f', 'gd', 'kd', 'sd', 'rd'].every(a => [0, 1, 2].includes(u[a]))); S.forEach(u => u.id = no++); sec = S.includes(e) ? e.id : null; } else { S = ornek(); sec = S[0].id; }
   const F = [...new Set(S.flatMap(u => Object.values(T(u).f)))]; let n = 0, hata = 0; await Promise.all(F.map(f => model(f).catch(() => hata++).then(() => $('yukP').value = ++n / F.length * 100)));
-  $('opak').value = Math.round(opak * 100); $('opakY').textContent = '%' + $('opak').value; $('kilit').checked = kilit; if (dar()) hedef.d = 52;
+  $('opak').value = Math.round(opak * 100); $('opakY').textContent = '%' + $('opak').value; $('opakI').value = Math.round(opakI * 100); $('opakIY').textContent = '%' + $('opakI').value; $('kilit').checked = kilit; if (dar()) hedef.d = 52;
   const u = bul(); if (u) { V.cam.x = hedef.x = u.x; V.cam.z = hedef.z = u.z; if (yaricap(u) > 9 || yaricap(u) < 1.8) odak(u); } V.cam.d = hedef.d; listele(); panel(); adim(0); if (u) panelYer(u, true); $('yuk').remove(); if (hata) bildir(hata + ' model yüklenemedi');
   { const p = new URLSearchParams(location.search), e = p.get('ekle'); if (e && !ONIZ) { p.delete('ekle'); history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '')); if (TUR[e]) ekle(e); else bildir('Model bulunamadı: ' + e); } } // indirme sayfasından "Sahama ekle"
   if (ONIZ) { document.body.classList.add('onizle'); if (TUR[ONIZ]) ekle(ONIZ); else bildir('Model bulunamadı: ' + ONIZ); }

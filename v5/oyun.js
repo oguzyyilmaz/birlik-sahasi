@@ -591,7 +591,7 @@ function adimIc(t) {
   if (D) {
     kamera(dt); const L = []; const me_ = ben(); for (const u of D.birlik) if (!(u.olu && D.zaman - u.oluT > 9) && !(durbun && u.id === D.benId) && !(me_ && !u.olu && u.takim !== me_.takim && !benGorur(me_, u))) parcalar(u, L, TAKIM[u.takim].renk); for (const e of D.engel) { const n0 = L.length; parcalar(e, L, [-1, 0, 0]); for (let i = n0; i < L.length; i++) L[i].soguk = 1; }
     for (const [t, son_] of [[me_?.takim ?? 0, D.iha], [1 - (me_?.takim ?? 0), D.ihaK?.[1 - (me_?.takim ?? 0)]]]) if (son_ > D.zaman && TUR.CGF_IHA) { const a = D.zaman * .45 + t * 3, cx_ = me_ ? me_.x + Math.sin(nisanYon * RAD) * 60 : 0, cz_ = me_ ? me_.z - Math.cos(nisanYon * RAD) * 60 : 0, x = cx_ + Math.cos(a) * 55, z = cz_ + Math.sin(a) * 55; parcalar({ id: 'iha' + t, t: 'CGF_IHA', x, z, g: N(Math.atan2(-Math.sin(a), -Math.cos(a)) / RAD), k: 0, gd: 0, kd: 0, irtifa: 24 }, L, TAKIM[t].renk); }
-    const B = D.bolge; $('gece').style.opacity = termal ? 0 : (karanlik() * .8).toFixed(3); V.ciz(L, { termal, T: D.zaman, kiyi: -1e5, opak: .3, dpr: V.dpr, secim: B && (HRT ? [B.x, B.z, B.r, yer(B.x, B.z)] : [B.x, B.z, B.r]), secimRenk: B && B.sahip >= 0 ? (B.sahip ? [1, .42, .33] : [.36, .61, 1]) : [.97, 1, .8] });
+    const B = D.bolge; $('gece').style.opacity = termal ? 0 : (karanlik() * .8).toFixed(3); V.ciz(L, { termal, T: D.zaman, kiyi: -1e5, opak: .6, opakI: .1, dpr: V.dpr, secim: B && (HRT ? [B.x, B.z, B.r, yer(B.x, B.z)] : [B.x, B.z, B.r]), secimRenk: B && B.sahip >= 0 ? (B.sahip ? [1, .42, .33] : [.36, .61, 1]) : [.97, 1, .8] });
     katman(); hud();
   }
 }

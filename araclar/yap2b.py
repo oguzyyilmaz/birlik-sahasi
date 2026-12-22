@@ -10,7 +10,7 @@ def lin(h):
     return [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c]
 def boyanir(h):
     c = [int(h.lstrip('#')[i:i+2], 16) for i in (0, 2, 4)]; l = sum(c) / 3
-    return l >= 70 and max(c) - min(c) <= 90
+    return l >= 55 and max(c) - min(c) <= 90
 
 def ucgenle(P):  # kulak kesme; P: [(x,y)] basit çokgen
     n = len(P)

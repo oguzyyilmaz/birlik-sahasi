@@ -317,7 +317,7 @@ function adim(t) {
   }
   if (D) {
     kamera(dt); const L = []; for (const u of D.birlik) if (!(u.olu && D.zaman - u.oluT > 9)) parcalar(u, L, TAKIM[u.takim].renk); for (const e of D.engel) parcalar(e, L, [-1, 0, 0]);
-    const B = D.bolge; V.ciz(L, { T: D.zaman, kiyi: -1e5, opak: .3, dpr: V.dpr, secim: B && (HRT ? [B.x, B.z, B.r, yer(B.x, B.z)] : [B.x, B.z, B.r]), secimRenk: B && B.sahip >= 0 ? (B.sahip ? [1, .42, .33] : [.36, .61, 1]) : [.97, 1, .8] });
+    const B = D.bolge; V.ciz(L, { T: D.zaman, kiyi: -1e5, opak: .6, opakI: .1, dpr: V.dpr, secim: B && (HRT ? [B.x, B.z, B.r, yer(B.x, B.z)] : [B.x, B.z, B.r]), secimRenk: B && B.sahip >= 0 ? (B.sahip ? [1, .42, .33] : [.36, .61, 1]) : [.97, 1, .8] });
     katman(); hud();
   }
   requestAnimationFrame(adim);

@@ -1,4 +1,4 @@
-/* WebGL2 çizimi: zemin, katı parçalar, gölgeler ve "içi boş" (saydam dolgu + kenar çizgisi) parçalar */
+/* WebGL2 çizimi: zemin, katı parçalar, gölgeler ve "içi boş" parçalar: hasarlı ve imha olan parça kendi renginde, yarı saydam (hasarlı %60, imha %10) ve koyu çerçeveli */
 const M4 = {
   carp(a, b) { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; },
   don(e, t, x, y, z) { const c = Math.cos(t), s = Math.sin(t); if (e === 'x') return new Float32Array([1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, x, y, z, 1]); if (e === 'z') return new Float32Array([c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, x, y, z, 1]); return M4.donY(t, x, y, z); },
@@ -84,17 +84,17 @@ r=mix(r,vec3(.043,.27,.32),smoothstep(menzil*.55,menzil,distance(w,C)));r=mix(r,
     g.blendFuncSeparate(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA, g.ONE, g.ONE_MINUS_SRC_ALPHA); g.enable(g.POLYGON_OFFSET_FILL); g.polygonOffset(1, 1);
     for (const p of bos) {
       if (!p.m.kati.kvao) this.kenarHazirla(p.m);
-      const c = p.durum === 2 ? [.15, .10, .08] : [1, .62, .10], oran = p.durum === 2 ? .3 : 1, net = Math.max(.25, Math.min(1, H / s.dpr / (2 * this.t) / Math.max(p.uz, 1) / 20)); // uzakta çizgiler incelir
+      const c = [.07, .08, .07], al = p.durum === 2 ? s.opakI ?? .1 : s.opak ?? .6, net = Math.max(.25, Math.min(1, H / s.dpr / (2 * this.t) / Math.max(p.uz, 1) / 20)); // uzakta çizgiler incelir
       const kenar = (al, kal) => { g.useProgram(L.p); g.uniformMatrix4fv(L.u.VP, false, this.VP); g.uniformMatrix4fv(L.u.M, false, p.M); g.uniform2f(L.u.ek, W / 2, H / 2); g.uniform1f(L.u.kal, kal * s.dpr); g.uniform1f(L.u.kes, p.kes ?? -1e6); g.uniform4f(L.u.renk, c[0], c[1], c[2], al); g.bindVertexArray(p.m.kati.kvao); g.depthMask(false); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, p.m.kati.kn); g.depthMask(true); };
       g.enable(g.BLEND); kenar(.16 * net, .35);
       g.useProgram(K.p); g.disable(g.BLEND); g.colorMask(false, false, false, false); dolgu(p); g.colorMask(true, true, true, true);
-      g.enable(g.BLEND); g.uniform3fv(K.u.T, p.renk); g.uniform4f(K.u.boya, p.durum === 2 ? .12 : .9, p.durum === 2 ? .10 : .82, p.durum === 2 ? .09 : .66, p.durum === 2 ? .8 : .25); g.uniform1f(K.u.alfa, s.opak * oran); g.uniform4f(K.u.kabuk, c[0], c[1], c[2], .75); dolgu(p); // kabuk: yuvarlak yüzeylerin siluetini belirginleştirir
+      g.enable(g.BLEND); g.uniform3fv(K.u.T, p.renk); g.uniform4f(K.u.boya, 0, 0, 0, 0); g.uniform1f(K.u.alfa, al); g.uniform4f(K.u.kabuk, 0, 0, 0, 0); dolgu(p); // hasarlı ve imha: kendi rengi, yalnız opaklık farklı
       kenar(.2 + .75 * net, .35 + .3 * net);
     }
     g.disable(g.POLYGON_OFFSET_FILL);
     if (saydam.length) { // sis, duman, alan zeminleri
       g.useProgram(K.p); g.enable(g.BLEND); g.depthMask(false); g.uniform1f(K.u.saydam, 1); g.uniform4f(K.u.kabuk, 0, 0, 0, 0); g.uniform1f(K.u.golge, 0); g.uniform4f(K.u.boya, 0, 0, 0, 0); g.uniform3f(K.u.T, -1, 0, 0); g.uniform1f(K.u.kes, -1e6);
-      for (const p of saydam) { g.uniform1f(K.u.alfa, p.durum === 2 ? .15 : p.durum ? s.opak : 1); g.uniformMatrix4fv(K.u.M, false, p.M); g.bindVertexArray(p.m.saydam.vao); g.drawElements(g.TRIANGLES, p.m.saydam.n, g.UNSIGNED_INT, 0); }
+      for (const p of saydam) { g.uniform1f(K.u.alfa, p.durum === 2 ? s.opakI ?? .1 : p.durum ? s.opak ?? .6 : 1); g.uniformMatrix4fv(K.u.M, false, p.M); g.bindVertexArray(p.m.saydam.vao); g.drawElements(g.TRIANGLES, p.m.saydam.n, g.UNSIGNED_INT, 0); }
       g.depthMask(true);
     }
     g.disable(g.BLEND); g.bindVertexArray(null);
