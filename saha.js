@@ -23,7 +23,7 @@ function katalog(m) { // manifest.json'dan menüdeki bütün unsurları kurar
 const DUR = ['Sağlam', 'Hasarlı', 'İmha'], DURP = ['Sağlam', 'Yaralı', 'Etkisiz'], PAKET = (p => p.get('paket') === '2b' ? '2b' : p.get('paket') === 'basit' || p.get('basit') === '1' ? 'basit' : '')(new URLSearchParams(location.search)), BASIT = PAKET === 'basit', IKI = PAKET === '2b', YOL = IKI ? '2b/' : BASIT ? 'basit/' : 'modeller/';
 // Bir düğümün görevi: hangi hasar alanına bağlı, hangi eksende kendi döner
 const ROL = (t, ad) => /^Top/.test(ad) ? { p: 'kd', a: 'k' } : /YakinSavunma|RAM/.test(ad) ? { p: 'sd', a: 's' } : /Radar/.test(ad) ? { p: 'gd', e: 'y', v: 1.6 } : /TailRotor/.test(ad) ? { p: 'rd', e: 'z', v: 22 } : /Prop/.test(ad) ? { p: 'rd', e: 'x', v: 20 } : { p: 'rd', e: 'y', v: /Lower|Arka/.test(ad) ? -14 : 14 };
-const RENK = [[-1, 0, 0], [.17, .46, .95], [.89, .25, .19]], CSS = ['#a9ad8a', '#4b8cff', '#ff6a55'];
+const RENK = [[-1, 0, 0], [.24, .36, .50], [.52, .24, .20]], CSS = ['#a9ad8a', '#6f8fb8', '#b86e5c']; // mavi: çelik mavisi, kırmızı: kiremit (göz yormayan, askerî tonlar)
 const N = a => ((a % 360) + 360) % 360, RAD = Math.PI / 180, dar = () => innerWidth <= 700, yavas = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let S = [], sec = null, taraf = 0, opak = .35, kilit = true, no = 1, kirli = true, rotor = 0, zaman = 0, geri = null, tutulan = null, panYer = null;
 let V; try { V = HRT ? new CesiumCizim($('gl')) : new Cizim($('gl')); } catch (e) { $('yukM').textContent = 'Bu tarayıcı WebGL2 açamadı. Güncel bir tarayıcıyla dene.'; $('yukP').hidden = true; throw e; }
