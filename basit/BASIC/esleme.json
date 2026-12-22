@@ -414,6 +414,12 @@
    "kaynak": "basit/kara/M60_SarpMono_Gun.glb",
    "esleme": "uretim",
    "not": "Gövde Kirpi 1, silah M60 SarpMono silahı; ayrı parçalar, silahı kendi pivotuna takın"
+  },
+  {
+   "ad": "BASIC_CGF_SU-50.glb",
+   "kaynak": "basit/hava/CGF_SU57.glb",
+   "esleme": "kesin",
+   "not": ""
   }
  ]
 }
