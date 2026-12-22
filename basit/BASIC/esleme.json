@@ -1,0 +1,419 @@
+{
+ "aciklama": "BASIC_ adlı takma ad paketi: eski ve alternatif adlar için basit paketteki karşılık. esleme: kesin = aynı model, tahmini = büyük olasılıkla aynı, uretim = benzer araçların parçalarından derlendi.",
+ "dosyalar": [
+  {
+   "ad": "BASIC_CGF_M60T_Turret.glb",
+   "kaynak": "basit/kara/CGF_M60TM_Turret.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_KOPRUCU-TANK_CV_SKL_M60_AVLB_Bridge.glb",
+   "kaynak": "basit/kara/VehicleBridge.glb",
+   "esleme": "tahmini",
+   "not": "Tank köprüsü (VehicleBridge) olarak eşlendi"
+  },
+  {
+   "ad": "BASIC_CGF_MINIBUS.glb",
+   "kaynak": "basit/kara/Minibus.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_MINI-BUS.glb",
+   "kaynak": "basit/kara/Mini_Bus.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_MOTOSIKLET.glb",
+   "kaynak": "basit/kara/CGF_MOTORBIKE.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_OTOMOBIL.glb",
+   "kaynak": "basit/kara/CGF_CAR-1.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_KAMYON.glb",
+   "kaynak": "basit/kara/CGF_TRUCK.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_AMBULANS.glb",
+   "kaynak": "basit/kara/CGF_AMBULANCE.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_AV8.glb",
+   "kaynak": "basit/kara/CGF_FNSS_AV8.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_AV8_Turret.glb",
+   "kaynak": "basit/kara/CGF_FNSS_AV8_Turret.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_M113-A1.glb",
+   "kaynak": "basit/kara/M113_A1.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_M113-A1_Gun.glb",
+   "kaynak": "basit/kara/M113_A1_Gun.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_AKTAN-ZIRHLI.glb",
+   "kaynak": "basit/kara/CGF_AKTAN_ARMORED.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_AKTAN-ZIRHLI_Gun.glb",
+   "kaynak": "basit/kara/CGF_AKTAN_ARMORED_Gun.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_AKTAN-ZIRHSIZ.glb",
+   "kaynak": "basit/kara/CGF_AKTAN_UNARMORED.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_AKTAN-ZIRHSIZ_Gun.glb",
+   "kaynak": "basit/kara/CGF_AKTAN_UNARMORED_Gun.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_ZIRHLI-AMBULANS.glb",
+   "kaynak": "basit/kara/CGF_ARMORED_AMBULANCE.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_ISTIHKAM-SAVAS-ARACI.glb",
+   "kaynak": "basit/kara/CGF_FORTIFICATION_COMBAT_VEHICLE.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_KAPLAN-SILAH-TASIYICI.glb",
+   "kaynak": "basit/kara/CGF_TIGER_WEAPON_CARRIER.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_KAPLAN-SILAH-TASIYICI_Gun.glb",
+   "kaynak": "basit/kara/CGF_TIGER_WEAPON_CARRIER_Gun.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_PARS-SILAH-TASIYICI.glb",
+   "kaynak": "basit/kara/CGF_PARS_WEAPON_CARRIER.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_PARS-SILAH-TASIYICI_Gun.glb",
+   "kaynak": "basit/kara/CGF_PARS_WEAPON_CARRIER_Gun.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_PULLUKLU-TANK.glb",
+   "kaynak": "basit/kara/CGF_MAYIN_PULLUKLU_TANK.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_TAMAY-KURTARICI.glb",
+   "kaynak": "basit/kara/CGF_TAMAY.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_MKE-YAVUZ-T-155.glb",
+   "kaynak": "basit/kara/CGF_YAVUZ_T155.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_MKE-YAVUZ-T-155_Turret.glb",
+   "kaynak": "basit/kara/CGF_YAVUZ_T155_Turret.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_ARMOURED-VEHICLE-LAUNCHED-BRIDGE.glb",
+   "kaynak": "basit/kara/CGF_MAKAS_KOPRULU_TANK.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_SILAHLI-SIVIL_TC_Male.glb",
+   "kaynak": "basit/personel/Silahli_Sivil.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_SILAHSIZ-TERORIST.glb",
+   "kaynak": "basit/personel/UNARMED_ENEMY.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_PIYADE-TUFEKLI-TERORIST.glb",
+   "kaynak": "basit/personel/ARMED_ENEMY_TYPE_1.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_INSANLI-KESIF-UCAGI.glb",
+   "kaynak": "basit/hava/CGF_RECONNAISSANCE_AIRCRAFT.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_OWNSHIP_LEO1T.glb",
+   "kaynak": "basit/kara/CGF_LEO1T.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_OWNSHIP_LEO1T_Turret.glb",
+   "kaynak": "basit/kara/CGF_LEO1T_Turret.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_OWNSHIP_LEOPARD2A4.glb",
+   "kaynak": "basit/kara/CGF_LEO2A4.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_OWNSHIP_LEOPARD2A4_Turret.glb",
+   "kaynak": "basit/kara/CGF_LEO2A4_Turret.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_OWNSHIP_M48A5T2.glb",
+   "kaynak": "basit/kara/M48A5T2.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_OWNSHIP_M48A5T2_Turret.glb",
+   "kaynak": "basit/kara/M48A5T2_Turret.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_OWNSHIP_M60A3.glb",
+   "kaynak": "basit/kara/M60A3.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_OWNSHIP_M60A3_Turret.glb",
+   "kaynak": "basit/kara/M60A3_Turret.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_OWNSHIP_M60T.glb",
+   "kaynak": "basit/kara/CGF_M60TM.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_OWNSHIP_M60T_Turret.glb",
+   "kaynak": "basit/kara/CGF_M60TM_Turret.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_OWNSHIP_MODM60T.glb",
+   "kaynak": "basit/kara/CGF_M60TM.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_OWNSHIP_MODM60T_Turret.glb",
+   "kaynak": "basit/kara/CGF_M60TM_Turret.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_OWNSHIP_PARS.glb",
+   "kaynak": "basit/kara/PARS.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_OWNSHIP_PARS_Turret.glb",
+   "kaynak": "basit/kara/PARS_Turret.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_Leopard2A4_UKSS.glb",
+   "kaynak": "basit/kara/OWNSHIP_MODLEO2A4.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_Leopard2A4_UKSS_Turret.glb",
+   "kaynak": "basit/kara/OWNSHIP_MODLEO2A4_Turret.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_Leopard2A4_UKSS_Gun.glb",
+   "kaynak": "basit/kara/OWNSHIP_MODLEO2A4_Gun.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_M60_UKSS.glb",
+   "kaynak": "basit/hedef/M60_UKSS.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_M60_UKSS_Turret.glb",
+   "kaynak": "basit/hedef/M60_UKSS_Turret.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_M60_UKSS_Gun.glb",
+   "kaynak": "basit/hedef/M60_UKSS_Gun.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_Vuran_SarpMono.glb",
+   "kaynak": "basit/kara/Vuran.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_Vuran_SarpMono_Gun.glb",
+   "kaynak": "basit/kara/Vuran_Gun.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_ANKA-IHA.glb",
+   "kaynak": "basit/hava/CGF_ANKA_UAV.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_BAYRAKTAR-IHA.glb",
+   "kaynak": "basit/hava/CGF_BAYRAKTAR_UAV.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_HERON-IHA.glb",
+   "kaynak": "basit/hava/CGF_HERON_UAV.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_PREDATOR-IHA.glb",
+   "kaynak": "basit/hava/CGF_PREDATOR_UAV.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_SERCE.glb",
+   "kaynak": "basit/hava/CGF_SERCE_UAV.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_AH-64.glb",
+   "kaynak": "basit/hava/AH-64_Apache.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_KAMOV-K50.glb",
+   "kaynak": "basit/hava/CGF_KAMOV_KA50.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_CORVETE.glb",
+   "kaynak": "basit/deniz/Korvet.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_LANDINGCRAFT.glb",
+   "kaynak": "basit/deniz/Cikartma_Gemisi.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_PASSENGERSHIP.glb",
+   "kaynak": "basit/deniz/Yolcu_Gemisi.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_DITCH.glb",
+   "kaynak": "basit/alan_hat/Ditch.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_CGF_ERKEK_TC_Male.glb",
+   "kaynak": "basit/personel/Erkek.glb",
+   "esleme": "kesin",
+   "not": ""
+  },
+  {
+   "ad": "BASIC_Kirpi_SarpDual.glb",
+   "kaynak": "basit/kara/CGF_KIRPI2.glb",
+   "esleme": "uretim",
+   "not": "Gövde Kirpi-2, silah Vuran SarpDual silahı; ayrı parçalar, silahı kendi pivotuna takın"
+  },
+  {
+   "ad": "BASIC_Kirpi_SarpDual_Gun.glb",
+   "kaynak": "basit/hedef/Vuran_SarpDual_Gun.glb",
+   "esleme": "uretim",
+   "not": "Gövde Kirpi-2, silah Vuran SarpDual silahı; ayrı parçalar, silahı kendi pivotuna takın"
+  },
+  {
+   "ad": "BASIC_Kirpi_SarpMono.glb",
+   "kaynak": "basit/kara/CGF_KIRPI1.glb",
+   "esleme": "uretim",
+   "not": "Gövde Kirpi 1, silah M60 SarpMono silahı; ayrı parçalar, silahı kendi pivotuna takın"
+  },
+  {
+   "ad": "BASIC_Kirpi_SarpMono_Gun.glb",
+   "kaynak": "basit/kara/M60_SarpMono_Gun.glb",
+   "esleme": "uretim",
+   "not": "Gövde Kirpi 1, silah M60 SarpMono silahı; ayrı parçalar, silahı kendi pivotuna takın"
+  }
+ ]
+}
