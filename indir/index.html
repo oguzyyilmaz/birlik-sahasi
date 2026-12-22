@@ -50,13 +50,14 @@ dialog#onz{width:min(1100px,96vw);height:min(820px,92vh);max-width:none;max-heig
 <button class="go" data-hizli="tum"><span>Tümünü indir</span><small id="hTum"></small></button>
 <button data-hizli="tank"><span>Tankların tümü</span><small id="hTank"></small></button>
 <button data-hizli="basit"><span>Basitlerin tümü</span><small id="hBasit"></small></button>
+<button data-hizli="b2"><span>2B'lerin tümü</span><small id="hB2"></small></button>
 <button data-hizli="gorunen"><span>Listede görünenlerin tümü</span><small id="hGor"></small></button>
 <a class="btn" href="../basit/BASIC_takma_ad.zip" download style="flex-direction:column;align-items:flex-start;text-align:left;padding:12px 14px;gap:2px"><span>BASIC_ takma ad paketi</span><small style="font-weight:400;color:var(--dim);font-size:13px">Eski ve alternatif adlar için 70 basit dosya, eşleme tablosuyla · 140 KB</small></a>
 </div>
 <p class="dim">Zip tarayıcında hazırlanır; ayrıntılı paketin tümü 109 MB olduğundan telefonda biraz sürebilir. Hızlı indirme seçimini değiştirmez. Aşağıdan tek tek seçip "Seçilenleri indir" ile de alabilirsin.</p></section>
 
 <section class="kart" aria-labelledby="sH"><h2 id="sH">Sürüm ve filtre</h2>
-<div class="satir"><span class="dim">Sürüm</span><div class="seg" id="surum" role="group" aria-label="Paket sürümü"><button data-v="ayr" aria-pressed="true">Ayrıntılı</button><button data-v="bas" aria-pressed="false">Basit</button><button data-v="iki" aria-pressed="false">İkisi</button></div>
+<div class="satir"><span class="dim">Sürüm</span><div class="seg" id="surum" role="group" aria-label="Paket sürümü"><button data-v="ayr" aria-pressed="true">Ayrıntılı</button><button data-v="bas" aria-pressed="false">Basit</button><button data-v="b2" aria-pressed="false">2B</button><button data-v="hep" aria-pressed="false">Hepsi</button></div>
 <label class="kut"><input type="checkbox" id="ikon" checked><span>Basit pakete ikonları da ekle (PNG ve SVG)</span></label></div>
 <p class="dim" id="surumBil"></p>
 <div class="satir"><input type="search" id="ara" placeholder="Ara: Altay, helikopter, sis…" aria-label="Modellerde ara"><span class="dim" id="sonuc"></span></div>
@@ -68,7 +69,7 @@ dialog#onz{width:min(1100px,96vw);height:min(820px,92vh);max-width:none;max-heig
 </main>
 <dialog id="onz" aria-labelledby="onzA"><form method="dialog" class="onzUst"><h2 id="onzA">Önizleme</h2><button value="kapat" aria-label="Önizlemeyi kapat"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></form>
 <div class="onzAr"><div class="seg" id="onzZ" role="group" aria-label="Zemin"><button data-z="duz" aria-pressed="true">Düz saha</button><button data-z="harita" aria-pressed="false">Harita</button></div><span id="onzKA" hidden style="display:contents"><input id="onzK" type="text" inputmode="decimal" placeholder="39.925018, 32.836956 ya da Google Maps bağlantısı" aria-label="Konum" aria-describedby="onzN"><button id="onzGit">Göster</button></span>
-<div class="seg" id="onzS" role="group" aria-label="Önizleme sürümü"><button data-v="ayr" aria-pressed="true">Ayrıntılı</button><button data-v="bas" aria-pressed="false">Basit</button></div><button class="go" id="onzEkle">Sahama ekle</button><a class="btn" id="onzYeni" target="_blank" rel="noopener">Yeni sekmede aç</a></div>
+<div class="seg" id="onzS" role="group" aria-label="Önizleme sürümü"><button data-v="ayr" aria-pressed="true">Ayrıntılı</button><button data-v="bas" aria-pressed="false">Basit</button><button data-v="b2" aria-pressed="false">2B</button></div><button class="go" id="onzEkle">Sahama ekle</button><a class="btn" id="onzYeni" target="_blank" rel="noopener">Yeni sekmede aç</a></div>
 <p class="dim" id="onzN">Model seçili gelir. Fareyle ya da parmakla döndür, yanındaki panelden kule ve gövdeyi çevir. Önizleme kayıtlı sahneni değiştirmez; "Sahama ekle" modeli 3B sahadaki sahnene ekleyip orayı açar.</p>
 <iframe id="onzF" title="Model önizlemesi" allow="fullscreen"></iframe></dialog>
 <div id="alt" role="region" aria-label="Seçim"><span class="say" id="say">Seçili model yok</span><progress id="ilerle" max="100" value="0" hidden></progress><button id="bTemiz">Seçimi temizle</button><button class="go" id="bIndir" disabled>Seçilenleri indir</button></div>
@@ -80,20 +81,20 @@ const EK = { 'CGF_ALTAY': 'Altay', 'CGF_T-64': 'T-64', 'CGF_LEO1A5': 'Leopard 1A
 // Tanklar: ana muharebe tankları ve tank gövdeli istihkâm araçları
 const TANK = new Set(['M60A3', 'Challenger 2', 'M1A1', 'T-72', 'T-55', 'T-62', 'PT-91', 'M48A5T2', 'M60T', 'T-80', 'T-90', 'Merkava', 'T14 Armata', 'Köprücü Tank', 'Pulluklu Tank', 'TANK WITH SCISSOR BRIDGE', 'MINE PLOUGH TANK', 'Armoured Vehicle Launched Bridge', 'M60 SARP MONO', 'M60 SARP DUAL', 'M60 SHARP-SHOOTER', 'Leopard 2A4', 'Leopard 1T', 'Modernize M60T', 'Leopard2A4 UKSS', 'M60 UKSS', 'CGF_T-64', 'CGF_LEO1A5', 'CGF_LEO2A6', 'CGF_M1A2', 'CGF_ALTAY', 'CGF_M60TM_FIRAT', 'CGF_M60TM_VOLKAN']);
 const KAT_SIRA = ['Araçlar', 'Kara araçları', 'Hava araçları', 'Deniz araçları', 'Piyade / personel', 'Yapılar ve nesneler', 'Alan / hat', 'Hedefler ve OWNSHIP'];
-const PAKET = { ayr: { kok: '../modeller/', ad: 'GLB_Paketi_v2', bas: 'Ayrıntılı' }, bas: { kok: '../basit/', ad: 'GLB_Paketi_v2_basit', bas: 'Basit' } };
-let L = [], MA = null, MB = null, BOY = {}, surum = 'ayr', kat = 'hepsi', secim = new Set(), mesgul = false;
+const PAKET = { ayr: { kok: '../modeller/', ad: 'GLB_Paketi_v2', bas: 'Ayrıntılı', sa: '' }, bas: { kok: '../basit/', ad: 'GLB_Paketi_v2_basit', bas: 'Basit', sa: 'basit' }, b2: { kok: '../2b/', ad: 'GLB_Paketi_v2_2B', bas: '2B', sa: '2b' } };
+let L = [], MA = null, MB = null, M2 = null, BOY = {}, surum = 'ayr', kat = 'hepsi', secim = new Set(), mesgul = false;
 const mb = n => n < 1e6 ? `${Math.max(1, Math.round(n / 1e3))} KB` : `${(n / 1e6).toLocaleString('tr-TR', { maximumFractionDigits: n < 1e7 ? 1 : 0 })} MB`;
 
 /* ---- katalog: 3B sahadaki menüyle aynı liste (adlar ve adı olmayan türler) ---- */
 function katalog(m) { const kul = new Set(Object.values(m.names).map(v => v.files.body)), R = [];
   for (const [k, v] of Object.entries(m.names)) R.push({ k, kay: 'names', ad: k, kat: v.category, v });
   for (const [k, v] of Object.entries(m.types)) if (!kul.has(v.files.body) && !v.sameAs) R.push({ k, kay: 'types', ad: EK[k] || k, kat: v.files.body.startsWith('hava') ? 'Hava araçları' : 'Araçlar', v });
-  for (const r of R) { r.tank = TANK.has(r.k); r.dosya = Object.values(r.v.files); const b = MB?.[r.kay]?.[r.k]; r.ikon = b?.icon; r.basit = !!b; r.ucA = Object.values(r.v.triangles || {}).reduce((a, b) => a + b, 0); r.ucB = b ? Object.values(b.triangles || {}).reduce((a, c) => a + c, 0) : 0; r.olcu = r.v.bodySize_LHW_m || b?.detailedSize_LHW_m; }
+  for (const r of R) { r.tank = TANK.has(r.k); r.dosya = Object.values(r.v.files); const b = MB?.[r.kay]?.[r.k]; r.ikon = b?.icon; r.basit = !!b; r.b2 = !!M2?.[r.kay]?.[r.k]; r.ucA = Object.values(r.v.triangles || {}).reduce((a, b) => a + b, 0); r.ucB = b ? Object.values(b.triangles || {}).reduce((a, c) => a + c, 0) : 0; r.olcu = r.v.bodySize_LHW_m || b?.detailedSize_LHW_m; }
   return R; }
 // bir modelin bir paketteki dosyaları (zip içindeki yol, sunucudaki yol)
 function dosyalar(r, p, ikon) { const P = PAKET[p], o = r.dosya.map(f => [P.ad + '/' + f, P.kok + f]); if (p === 'bas' && ikon && r.ikon) for (const f of [r.ikon.png, r.ikon.svg]) if (f) o.push([P.ad + '/' + f, P.kok + f]); return o; }
 const boyut = yol => BOY[yol.replace('../', '')] || 0;
-function plan(R, sur, ikon) { const P = sur === 'iki' ? ['ayr', 'bas'] : [sur], m = new Map(); for (const p of P) for (const r of R) { if (p === 'bas' && !r.basit) continue; for (const [a, y] of dosyalar(r, p, ikon)) m.set(a, y); } return { P, dos: [...m], top: [...m.values()].reduce((s, y) => s + boyut(y), 0) }; }
+function plan(R, sur, ikon) { const P = sur === 'hep' ? ['ayr', 'bas', 'b2'] : [sur], m = new Map(); for (const p of P) for (const r of R) { if (p === 'bas' && !r.basit || p === 'b2' && !r.b2) continue; for (const [a, y] of dosyalar(r, p, ikon)) m.set(a, y); } return { P, dos: [...m], top: [...m.values()].reduce((s, y) => s + boyut(y), 0) }; }
 
 /* ---- çizim ---- */
 const norm = t => t.toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/[_-]+/g, ' ');
@@ -105,14 +106,14 @@ function izgaraCiz() { const F = filtre(); $('sonuc').textContent = `${F.length}
   $('izgara').replaceChildren(...F.map(r => { const e = document.createElement('div'); e.className = 'm'; e.dataset.k = r.k; e.setAttribute('role', 'checkbox'); e.setAttribute('aria-checked', secim.has(r.k)); e.tabIndex = 0; e.setAttribute('aria-label', `${r.ad} seç`);
     const res = document.createElement('div'); res.className = 'res'; if (r.ikon?.png) { const im = document.createElement('img'); im.loading = 'lazy'; im.alt = ''; im.src = PAKET.bas.kok + r.ikon.png; res.append(im); }
     const ad = document.createElement('div'); ad.className = 'ad'; ad.textContent = r.ad; const bil = document.createElement('div'); bil.className = 'bil';
-    const sA = r.dosya.reduce((s, f) => s + boyut(PAKET.ayr.kok + f), 0), sB = r.dosya.reduce((s, f) => s + boyut(PAKET.bas.kok + f), 0);
-    bil.textContent = `${r.kat}${r.olcu ? ` · ${r.olcu[0]} m` : ''} · ${r.dosya.length > 1 ? r.dosya.length + ' parça · ' : ''}Ayrıntılı ${mb(sA)}${r.basit ? `, basit ${mb(sB)}` : ''}`;
-    const tek = document.createElement('div'); tek.className = 'tek'; for (const p of ['ayr', 'bas']) { if (p === 'bas' && !r.basit) continue; const a = document.createElement('a'); a.className = 'btn'; a.href = '#'; a.dataset.tek = p; a.textContent = PAKET[p].bas; a.setAttribute('aria-label', `${r.ad}, ${PAKET[p].bas.toLocaleLowerCase('tr')} sürümü indir`); tek.append(a); }
+    const sA = r.dosya.reduce((s, f) => s + boyut(PAKET.ayr.kok + f), 0), sB = r.dosya.reduce((s, f) => s + boyut(PAKET.bas.kok + f), 0), s2 = r.dosya.reduce((s, f) => s + boyut(PAKET.b2.kok + f), 0);
+    bil.textContent = `${r.kat}${r.olcu ? ` · ${r.olcu[0]} m` : ''} · ${r.dosya.length > 1 ? r.dosya.length + ' parça · ' : ''}Ayrıntılı ${mb(sA)}${r.basit ? `, basit ${mb(sB)}` : ''}${r.b2 ? `, 2B ${mb(s2)}` : ''}`;
+    const tek = document.createElement('div'); tek.className = 'tek'; for (const p of ['ayr', 'bas', 'b2']) { if (p === 'bas' && !r.basit || p === 'b2' && !r.b2) continue; const a = document.createElement('a'); a.className = 'btn'; a.href = '#'; a.dataset.tek = p; a.textContent = PAKET[p].bas; a.setAttribute('aria-label', `${r.ad}, ${PAKET[p].bas.toLocaleLowerCase('tr')} sürümü indir`); tek.append(a); }
     const on = document.createElement('a'); on.className = 'btn onz'; on.href = '#'; on.dataset.onizle = '1'; on.textContent = 'Haritada önizle'; on.setAttribute('aria-label', `${r.ad} modelini haritada önizle`);
     const s = document.createElement('span'); s.className = 'sec'; s.innerHTML = ONAY; e.append(s); if (r.tank) { const t = document.createElement('span'); t.className = 'etik'; t.textContent = 'Tank'; e.append(t); } e.append(res, ad, bil, tek, on); return e; })); }
 function ozet(R, sur = surum) { const p = plan(R, sur, $('ikon').checked); return `${R.length} model · ${p.dos.length} dosya · ${mb(p.top)}`; }
-function hepsiniCiz() { $('hTum').textContent = ozet(L); $('hTank').textContent = ozet(L.filter(r => r.tank)); $('hBasit').textContent = ozet(L.filter(r => r.basit), 'bas');
-  const pa = plan(L, 'ayr', false).top, pb = plan(L, 'bas', $('ikon').checked).top; $('surumBil').textContent = surum === 'ayr' ? `Ayrıntılı: oyundaki ve 3B sahadaki modeller. Bütün paket ${mb(pa)}.` : surum === 'bas' ? `Basit: aynı dosya adları, eksenler ve pivotlar, çok az üçgen. Telefon ve hafif sahneler için. Bütün paket ${mb(pb)}.` : `İkisi: zip içinde iki ayrı klasör. Bütün paket ${mb(pa + pb)}.`;
+function hepsiniCiz() { $('hTum').textContent = ozet(L); $('hTank').textContent = ozet(L.filter(r => r.tank)); $('hBasit').textContent = ozet(L.filter(r => r.basit), 'bas'); $('hB2').textContent = ozet(L.filter(r => r.b2), 'b2');
+  const pa = plan(L, 'ayr', false).top, pb = plan(L, 'bas', $('ikon').checked).top, p2 = plan(L, 'b2', false).top; $('surumBil').textContent = surum === 'ayr' ? `Ayrıntılı: oyundaki ve 3B sahadaki modeller. Bütün paket ${mb(pa)}.` : surum === 'bas' ? `Basit: aynı dosya adları, eksenler ve pivotlar, çok az üçgen. Telefon ve hafif sahneler için. Bütün paket ${mb(pb)}.` : surum === 'b2' ? `2B: üstten görünüm çizimleri yere yatırılmış düz model olarak; aynı dosya adları, kule ve silah ayrı döner. Haritada sembol gibi durur. Bütün paket ${mb(p2)}.` : `Hepsi: zip içinde üç ayrı klasör. Bütün paket ${mb(pa + pb + p2)}.`;
   izgaraCiz(); altCiz(); }
 function altCiz() { const R = L.filter(r => secim.has(r.k)); $('say').textContent = R.length ? `${R.length} model seçili · ${mb(plan(R, surum, $('ikon').checked).top)}` : 'Seçili model yok'; $('bIndir').disabled = !R.length || mesgul; }
 
@@ -124,7 +125,7 @@ function zip(D) { const te = new TextEncoder(), par = [], mer = [], d = new Date
     par.push(h, a, veri); const m = new DataView(new ArrayBuffer(46)); m.setUint32(0, 0x02014b50, true); m.setUint16(4, 20, true); m.setUint16(6, 20, true); m.setUint16(8, 0x0800, true); m.setUint16(10, 0, true); m.setUint16(12, saat, true); m.setUint16(14, gun, true); m.setUint32(16, c, true); m.setUint32(20, veri.length, true); m.setUint32(24, veri.length, true); m.setUint16(28, a.length, true); m.setUint32(42, ofs, true); mer.push(m, a); ofs += 30 + a.length + veri.length; }
   const mb_ = mer.reduce((s, x) => s + x.byteLength, 0), e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, D.length, true); e.setUint16(10, D.length, true); e.setUint32(12, mb_, true); e.setUint32(16, ofs, true); return new Blob([...par, ...mer, e], { type: 'application/zip' }); }
 // seçilen modellere göre süzülmüş manifest
-function manifest(R, p) { const M = p === 'bas' ? MB : MA, o = { _conventions: M._conventions, types: {}, names: {} }; for (const r of R) { if (p === 'bas' && !r.basit) continue; const kay = M[r.kay][r.k]; if (kay) o[r.kay][r.k] = kay; }
+function manifest(R, p) { const M = p === 'bas' ? MB : p === 'b2' ? M2 : MA, o = { _conventions: M._conventions, types: {}, names: {} }; for (const r of R) { if (p === 'bas' && !r.basit || p === 'b2' && !r.b2) continue; const kay = M[r.kay][r.k]; if (kay) o[r.kay][r.k] = kay; }
   const tur = new Set(Object.values(o.names).map(v => v.files.body)); for (const [k, v] of Object.entries(M.types)) if (!o.types[k] && tur.has(v.files.body)) o.types[k] = v; return new TextEncoder().encode(JSON.stringify(o, null, 1)); }
 function kaydet(blob, ad) { const a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = ad; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
 async function indir(R, sur, ad) { if (mesgul || !R.length) return; mesgul = true; altCiz(); const pl = plan(R, sur, $('ikon').checked), pr = $('ilerle'), D = []; pr.hidden = false; pr.value = 0; let bit = 0, hata = 0;
@@ -134,7 +135,7 @@ async function indir(R, sur, ad) { if (mesgul || !R.length) return; mesgul = tru
     D.unshift(['BENIOKU.txt', new TextEncoder().encode(`Birlik sahası GLB modelleri\n${new Date().toLocaleString('tr-TR')}\n\n${R.length} model, ${D.length - pl.P.length} dosya.\n${pl.P.map(p => `${PAKET[p].ad}/: ${PAKET[p].bas.toLocaleLowerCase('tr')} sürüm`).join('\n')}\n\nmanifest.json: model adları, dosyalar, kule ve silah pivotları, ölçüler.\nBirim metre; ileri +X, yukarı +Y, sağ +Z. Kule dosyası gövdede turretPivot konumuna konur ve +Y ekseninde döner.\n${hata ? `\nUyarı: ${hata} dosya indirilemedi.\n` : ''}`)]);
     pr.value = 100; kaydet(zip(D), ad); $('say').textContent = hata ? `${hata} dosya indirilemedi, kalanlar zipte` : 'Zip hazır, indirildi'; setTimeout(altCiz, 2500);
   } finally { mesgul = false; pr.hidden = true; $('bIndir').disabled = !secim.size; } }
-const zipAd = (on, sur) => `Birlik_${on}_${sur === 'ayr' ? 'ayrintili' : sur === 'bas' ? 'basit' : 'ayrintili_ve_basit'}.zip`;
+const zipAd = (on, sur) => `Birlik_${on}_${{ ayr: 'ayrintili', bas: 'basit', b2: '2b', hep: 'tum_surumler' }[sur]}.zip`;
 
 /* ---- olaylar ---- */
 $('surum').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; surum = b.dataset.v; for (const x of $('surum').children) x.setAttribute('aria-pressed', x === b); hepsiniCiz(); };
@@ -143,7 +144,7 @@ $('kat').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return
 const degis = k => { secim.has(k) ? secim.delete(k) : secim.add(k); const e = $('izgara').querySelector(`[data-k="${CSS.escape(k)}"]`); if (e) e.setAttribute('aria-checked', secim.has(k)); altCiz(); };
 $('izgara').onclick = e => { const t = e.target.closest('[data-tek]'), m = e.target.closest('.m'); if (!m) return; const r = L.find(x => x.k === m.dataset.k);
   if (e.target.closest('[data-onizle]')) { e.preventDefault(); onizle(r); return; }
-  if (t) { e.preventDefault(); const p = t.dataset.tek, D = dosyalar(r, p, $('ikon').checked); if (D.length === 1) { const a = document.createElement('a'); a.href = D[0][1]; a.download = D[0][1].split('/').pop(); document.body.append(a); a.click(); a.remove(); } else indir([r], p, `${r.ad.replace(/[^\p{L}\p{N} ._-]+/gu, '').replace(/\s+/g, '_')}_${p === 'ayr' ? 'ayrintili' : 'basit'}.zip`); return; }
+  if (t) { e.preventDefault(); const p = t.dataset.tek, D = dosyalar(r, p, $('ikon').checked); if (D.length === 1) { const a = document.createElement('a'); a.href = D[0][1]; a.download = D[0][1].split('/').pop(); document.body.append(a); a.click(); a.remove(); } else indir([r], p, `${r.ad.replace(/[^\p{L}\p{N} ._-]+/gu, '').replace(/\s+/g, '_')}_${{ ayr: 'ayrintili', bas: 'basit', b2: '2b' }[p]}.zip`); return; }
   degis(r.k); };
 $('izgara').onkeydown = e => { const m = e.target.closest('.m'); if (m && e.target === m && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); degis(m.dataset.k); } };
 $('bGorSec').onclick = () => { for (const r of filtre()) secim.add(r.k); izgaraCiz(); altCiz(); };
@@ -151,22 +152,22 @@ $('bGorBirak').onclick = () => { for (const r of filtre()) secim.delete(r.k); iz
 $('bTemiz').onclick = () => { secim.clear(); izgaraCiz(); altCiz(); };
 $('bIndir').onclick = () => indir(L.filter(r => secim.has(r.k)), surum, zipAd(`secilen_${secim.size}`, surum));
 document.querySelector('.hizli').onclick = e => { const b = e.target.closest('[data-hizli]'); if (!b) return; const h = b.dataset.hizli;
-  if (h === 'tum') indir(L, surum, zipAd('tum_modeller', surum)); if (h === 'tank') indir(L.filter(r => r.tank), surum, zipAd('tanklar', surum)); if (h === 'basit') indir(L.filter(r => r.basit), 'bas', zipAd('tum_modeller', 'bas'));
+  if (h === 'tum') indir(L, surum, zipAd('tum_modeller', surum)); if (h === 'tank') indir(L.filter(r => r.tank), surum, zipAd('tanklar', surum)); if (h === 'basit') indir(L.filter(r => r.basit), 'bas', zipAd('tum_modeller', 'bas')); if (h === 'b2') indir(L.filter(r => r.b2), 'b2', zipAd('tum_modeller', 'b2'));
   if (h === 'gorunen') indir(filtre(), surum, zipAd(kat === 'tank' ? 'tanklar' : kat === 'hepsi' ? 'liste' : kat.replace(/[^\p{L}\p{N}]+/gu, '_'), surum)); };
 /* ---- haritada önizleme: 3B sahayı tek modelle, önizleme kipinde açar ---- */
 let onzR = null, onzS = 'ayr', onzZ = 'duz'; const onzKonum = () => { let k = ''; try { k = localStorage.getItem('birlik-indir-konum') || localStorage.getItem('birlik-sahasi-konum') || ''; } catch {} return k || '39.925018, 32.836956'; };
-function onzAdres(duz) { const p = new URLSearchParams(); if (!duz) p.set('k', $('onzK').value.trim() || onzKonum()); p.set('onizle', onzR.k); if (onzS === 'bas') p.set('basit', '1'); return '../?' + p.toString(); }
+function onzAdres(duz) { const p = new URLSearchParams(); if (!duz) p.set('k', $('onzK').value.trim() || onzKonum()); p.set('onizle', onzR.k); if (PAKET[onzS].sa) p.set('paket', PAKET[onzS].sa); return '../?' + p.toString(); }
 function onzAc(duz = onzZ === 'duz') { const u = onzAdres(duz); $('onzF').src = u; $('onzYeni').href = u; if (!duz) try { localStorage.setItem('birlik-indir-konum', $('onzK').value.trim()); } catch {} }
-function onizle(r) { onzR = r; onzS = surum === 'bas' && r.basit ? 'bas' : 'ayr'; for (const b of $('onzS').children) { b.setAttribute('aria-pressed', b.dataset.v === onzS); b.disabled = b.dataset.v === 'bas' && !r.basit; } $('onzA').textContent = `Önizleme: ${r.ad}`; $('onzK').value = onzKonum(); onzZemin('duz'); $('onz').showModal(); onzAc(); }
+function onizle(r) { onzR = r; onzS = surum === 'bas' && r.basit ? 'bas' : surum === 'b2' && r.b2 ? 'b2' : 'ayr'; for (const b of $('onzS').children) { b.setAttribute('aria-pressed', b.dataset.v === onzS); b.disabled = b.dataset.v === 'bas' && !r.basit || b.dataset.v === 'b2' && !r.b2; } $('onzA').textContent = `Önizleme: ${r.ad}`; $('onzK').value = onzKonum(); onzZemin('duz'); $('onz').showModal(); onzAc(); }
 function onzZemin(z) { onzZ = z; for (const b of $('onzZ').children) b.setAttribute('aria-pressed', b.dataset.z === z); $('onzKA').hidden = z !== 'harita'; }
 $('onzZ').onclick = e => { const b = e.target.closest('[data-z]'); if (!b) return; onzZemin(b.dataset.z); onzAc(); };
-$('onzEkle').onclick = () => { const p = new URLSearchParams(); if (onzZ === 'harita') p.set('k', $('onzK').value.trim() || onzKonum()); p.set('ekle', onzR.k); if (onzS === 'bas') p.set('basit', '1'); location.href = '../?' + p.toString(); };
+$('onzEkle').onclick = () => { const p = new URLSearchParams(); if (onzZ === 'harita') p.set('k', $('onzK').value.trim() || onzKonum()); p.set('ekle', onzR.k); if (PAKET[onzS].sa) p.set('paket', PAKET[onzS].sa); location.href = '../?' + p.toString(); };
 $('onzGit').onclick = () => onzAc(false); $('onzK').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); onzAc(false); } };
 $('onzS').onclick = e => { const b = e.target.closest('[data-v]'); if (!b || b.disabled) return; onzS = b.dataset.v; for (const x of $('onzS').children) x.setAttribute('aria-pressed', x === b); onzAc(); };
 $('onz').addEventListener('close', () => { $('onzF').src = 'about:blank'; });
-const P0 = new URLSearchParams(location.search); if (P0.get('surum') in { ayr: 1, bas: 1, iki: 1 }) { surum = P0.get('surum'); for (const x of $('surum').children) x.setAttribute('aria-pressed', x.dataset.v === surum); } if (P0.get('kat') === 'tank') kat = 'tank';
+const P0 = new URLSearchParams(location.search); if (P0.get('surum') in { ayr: 1, bas: 1, b2: 1, hep: 1 }) { surum = P0.get('surum'); for (const x of $('surum').children) x.setAttribute('aria-pressed', x.dataset.v === surum); } if (P0.get('kat') === 'tank') kat = 'tank';
 
-(async () => { try { const [a, b, c] = await Promise.all(['../modeller/manifest.json', '../basit/manifest.json', 'boyut.json'].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); }))); MA = a; MB = b; BOY = c; L = katalog(MA); cipsCiz(); hepsiniCiz(); }
+(async () => { try { const [a, b, c, d] = await Promise.all(['../modeller/manifest.json', '../basit/manifest.json', 'boyut.json', '../2b/manifest.json'].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); }))); MA = a; MB = b; BOY = c; M2 = d; L = katalog(MA); cipsCiz(); hepsiniCiz(); }
   catch (e) { $('izgara').textContent = 'Model listesi okunamadı. Sayfayı yenile.'; } })();
 </script>
 </body></html>

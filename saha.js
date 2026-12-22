@@ -12,7 +12,7 @@ function katalog(m) { // manifest.json'dan menüdeki bütün unsurları kurar
   const C = {};
   for (const [k, v] of L) {
     const [bL, bH, bW] = v.bodySize_LHW_m || v.detailedSize_LHW_m, kat = v.category, don = v.spinNodes || [], t = { ad: EK[k] || k, kat, f: v.files, kuleP: v.turretPivot, silahP: v.gunPivot, silahUst: v.gunParent, don, L: bL, H: bH, W: bW, hiz: 8, donus: 60, y: 0 };
-    if (kat === 'Hava araçları') { const rotor = don.some(x => x.includes('Rotor')); t.y = bL < 3 ? 4 : rotor ? 12 : don.length ? 16 : 20; if (k === 'Paramotor') t.y = 8; t.hiz = bL < 3 ? 10 : rotor ? 28 : don.length ? 25 : 45; t.donus = 75; t.ustAd = rotor ? 'Rotor' : don.length ? 'Pervane' : ''; }
+    if (kat === 'Hava araçları' && IKI) { t.hiz = 30; t.donus = 75; } else if (kat === 'Hava araçları') { const rotor = don.some(x => x.includes('Rotor')); t.y = bL < 3 ? 4 : rotor ? 12 : don.length ? 16 : 20; if (k === 'Paramotor') t.y = 8; t.hiz = bL < 3 ? 10 : rotor ? 28 : don.length ? 25 : 45; t.donus = 75; t.ustAd = rotor ? 'Rotor' : don.length ? 'Pervane' : ''; }
     else if (kat === 'Deniz araçları') { t.hiz = 14; t.donus = 18; } else if (kat === 'Piyade / personel') { t.hiz = 4; t.donus = 120; } else if (kat === 'Araçlar' || kat === 'Kara araçları' || v.kind !== 'body') { t.hiz = 13; t.arac = 1; }
     t.kati = t.arac || kat === 'Piyade / personel' || kat === 'Yapılar ve nesneler' && !/köprü|bridge|tunnel|sisi|bush/i.test(k);
     t.kule = v.files.turret || don.some(x => /^Top/.test(x)) ? 'Kule' : ''; t.silah = v.files.gun || don.some(x => /YakinSavunma|RAM/.test(x)) ? 'Silah' : '';
@@ -20,7 +20,7 @@ function katalog(m) { // manifest.json'dan menüdeki bütün unsurları kurar
   }
   return C;
 }
-const DUR = ['Sağlam', 'Hasarlı', 'İmha'], DURP = ['Sağlam', 'Yaralı', 'Etkisiz'], BASIT = new URLSearchParams(location.search).get('basit') === '1', YOL = BASIT ? 'basit/' : 'modeller/';
+const DUR = ['Sağlam', 'Hasarlı', 'İmha'], DURP = ['Sağlam', 'Yaralı', 'Etkisiz'], PAKET = (p => p.get('paket') === '2b' ? '2b' : p.get('paket') === 'basit' || p.get('basit') === '1' ? 'basit' : '')(new URLSearchParams(location.search)), BASIT = PAKET === 'basit', IKI = PAKET === '2b', YOL = IKI ? '2b/' : BASIT ? 'basit/' : 'modeller/';
 // Bir düğümün görevi: hangi hasar alanına bağlı, hangi eksende kendi döner
 const ROL = (t, ad) => /^Top/.test(ad) ? { p: 'kd', a: 'k' } : /YakinSavunma|RAM/.test(ad) ? { p: 'sd', a: 's' } : /Radar/.test(ad) ? { p: 'gd', e: 'y', v: 1.6 } : /TailRotor/.test(ad) ? { p: 'rd', e: 'z', v: 22 } : /Prop/.test(ad) ? { p: 'rd', e: 'x', v: 20 } : { p: 'rd', e: 'y', v: /Lower|Arka/.test(ad) ? -14 : 14 };
 const RENK = [[-1, 0, 0], [.17, .46, .95], [.89, .25, .19]], CSS = ['#a9ad8a', '#4b8cff', '#ff6a55'];
@@ -188,9 +188,9 @@ function konumKur(k, kayit = true) { V.konum(k[0], k[1]); const m = k.map(x => x
 $('kF').onsubmit = e => {
   e.preventDefault(); const m = $('kIn').value.trim(), k = HARITA_COZ(m); $('kH').hidden = !!k;
   if (!k) { $('kH').textContent = /goo\.gl/.test(m) ? "Kısa bağlantının içinde koordinat yok. Google Haritalar'da yere uzun bas, çıkan koordinatı kopyalayıp buraya yapıştır." : 'Koordinat anlaşılamadı. Örnek: 39.925018, 32.836956'; return; }
-  if (!HRT) { location.search = '?k=' + k.join(',') + (ONIZ ? '&onizle=' + encodeURIComponent(ONIZ) + location.search.match(/&?basit=1/)?.[0].replace(/^(?!&)/, '&') : ''); return; } konumKur(k, !ONIZ); ac(null);
+  if (!HRT) { location.search = '?k=' + k.join(',') + (ONIZ ? '&onizle=' + encodeURIComponent(ONIZ) : '') + (PAKET ? '&paket=' + PAKET : ''); return; } konumKur(k, !ONIZ); ac(null);
 };
-const HARITA_COZ = m => HARITA.coz(m); $('bKonum').onclick = () => ac('konum'); $('bDuz').hidden = !HRT; $('bDuz').onclick = () => location.href = location.pathname + (ONIZ ? '?onizle=' + encodeURIComponent(ONIZ) + (BASIT ? '&basit=1' : '') : '');
+const HARITA_COZ = m => HARITA.coz(m); $('bKonum').onclick = () => ac('konum'); $('bDuz').hidden = !HRT; $('bDuz').onclick = () => location.href = location.pathname + (ONIZ ? '?onizle=' + encodeURIComponent(ONIZ) + (PAKET ? '&paket=' + PAKET : '') : '');
 async function basla() {
   if (HRT) { let k = HARITA.coz(new URLSearchParams(location.search).get('k') || ''), ilk = !k; if (!k) try { k = HARITA.coz(localStorage.getItem('birlik-sahasi-konum') || ''); ilk = !k; } catch {} konumKur(k || [39.925018, 32.836956], !!k && !ONIZ); if (ilk && !ONIZ) ac('konum'); V.arazi().then(ok => { if (!ok) bildir('Arazi yüksekliği alınamadı, zemin düz gösteriliyor'); kirli = true; }); }
   kare(); try { const r = await fetch(YOL + 'manifest.json'); if (!r.ok) throw new Error(r.status); TUR = katalog(await r.json()); } catch (e) { $('yukM').textContent = 'Model listesi okunamadı. Sayfayı bir web sunucusundan aç.'; $('yukP').hidden = true; return; }
@@ -209,6 +209,5 @@ basla();
 }
 
 { // model sürümü: ayrıntılı ya da basit paket (aynı dosya adları ve pivotlar)
-  const BASIT = new URLSearchParams(location.search).get('basit') === '1', b = document.getElementById('bAyr'), c = document.getElementById('bBas'); if (b && c) { b.setAttribute('aria-pressed', !BASIT); c.setAttribute('aria-pressed', BASIT); const git = v => { const p = new URLSearchParams(location.search); v ? p.set('basit', '1') : p.delete('basit'); location.search = p.toString(); }; b.onclick = () => BASIT && git(0); c.onclick = () => !BASIT && git(1); } }
-
-{ const b = document.getElementById('b2b'), k = new URLSearchParams(location.search).get('k'); if (b && (k || window.CesiumCizim)) b.href = '2b/?zemin=harita' + (k ? '&k=' + encodeURIComponent(k) : ''); } // 2B görünüm aynı sahneyi açar
+  const p0 = new URLSearchParams(location.search), su = p0.get('paket') === '2b' ? '2b' : p0.get('paket') === 'basit' || p0.get('basit') === '1' ? 'basit' : '', B = { '': document.getElementById('bAyr'), basit: document.getElementById('bBas'), '2b': document.getElementById('b2B') };
+  for (const [k, b] of Object.entries(B)) if (b) { b.setAttribute('aria-pressed', k === su); b.onclick = () => { if (k === su) return; const p = new URLSearchParams(location.search); p.delete('basit'); k ? p.set('paket', k) : p.delete('paket'); location.search = p.toString(); }; } }
