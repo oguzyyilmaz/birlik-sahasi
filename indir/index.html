@@ -36,6 +36,9 @@ input[type=search]{font:16px Saira,sans-serif;color:var(--ink);background:#072a3
 .etik{position:absolute;top:14px;right:14px;background:#bf3022;color:#fff;font:700 11px Saira,sans-serif;border-radius:4px;padding:1px 6px}
 #alt{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--pan);border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:flex-end}
 #alt .say{margin-right:auto;font-weight:600}#alt progress{width:min(240px,40vw);height:10px;accent-color:var(--acc)}
+dialog#onz{width:min(1100px,96vw);height:min(820px,92vh);max-width:none;max-height:none;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--pan);color:var(--ink);display:none;flex-direction:column}dialog#onz[open]{display:flex}dialog#onz::backdrop{background:#000a}
+.onzUst{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;margin:0}.onzUst h2{font-size:22px}.onzAr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 14px}.onzAr input{flex:1 1 260px;font:15px Saira,sans-serif;color:var(--ink);background:#072a32;border:1px solid var(--line);border-radius:6px;padding:9px 12px;min-height:44px}#onzN{padding:6px 14px 10px}#onzF{flex:1;width:100%;border:0;border-top:1px solid var(--line);border-radius:0 0 12px 12px;background:#0b4552}
+.m .onz{min-height:36px;padding:6px 8px;font-size:13px;background:#0b4552;border:1px solid var(--line)}
 #bos{padding:30px;text-align:center;color:var(--dim)}
 @media(max-width:560px){header.ust{padding:10px 12px;gap:8px}header.ust .btn{min-height:38px;padding:6px 10px;font-size:14px}header.ust h1{font-size:23px}#izgara{grid-template-columns:repeat(2,1fr)}main{padding:12px 12px 140px}.m .tek a{font-size:12px;padding:6px 4px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -63,6 +66,11 @@ input[type=search]{font:16px Saira,sans-serif;color:var(--ink);background:#072a3
 
 <div id="izgara" aria-label="Modeller"></div><p id="bos" hidden>Bu filtreyle model yok.</p>
 </main>
+<dialog id="onz" aria-labelledby="onzA"><form method="dialog" class="onzUst"><h2 id="onzA">Önizleme</h2><button value="kapat" aria-label="Önizlemeyi kapat"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></form>
+<div class="onzAr"><label for="onzK" class="dim">Konum</label><input id="onzK" type="text" inputmode="decimal" placeholder="39.925018, 32.836956 ya da Google Maps bağlantısı" aria-describedby="onzN"><button id="onzGit" class="go">Haritada göster</button><button id="onzDuz">Düz sahada</button>
+<div class="seg" id="onzS" role="group" aria-label="Önizleme sürümü"><button data-v="ayr" aria-pressed="true">Ayrıntılı</button><button data-v="bas" aria-pressed="false">Basit</button></div><a class="btn" id="onzYeni" target="_blank" rel="noopener">Yeni sekmede aç</a></div>
+<p class="dim" id="onzN">Uydu görüntüsü ve arazi yüksekliği üstünde, model seçili gelir. Fareyle ya da parmakla döndür, yanındaki panelden kule ve gövdeyi çevir. Kayıtlı sahnen değişmez.</p>
+<iframe id="onzF" title="Model önizlemesi" allow="fullscreen"></iframe></dialog>
 <div id="alt" role="region" aria-label="Seçim"><span class="say" id="say">Seçili model yok</span><progress id="ilerle" max="100" value="0" hidden></progress><button id="bTemiz">Seçimi temizle</button><button class="go" id="bIndir" disabled>Seçilenleri indir</button></div>
 
 <script>
@@ -100,7 +108,8 @@ function izgaraCiz() { const F = filtre(); $('sonuc').textContent = `${F.length}
     const sA = r.dosya.reduce((s, f) => s + boyut(PAKET.ayr.kok + f), 0), sB = r.dosya.reduce((s, f) => s + boyut(PAKET.bas.kok + f), 0);
     bil.textContent = `${r.kat}${r.olcu ? ` · ${r.olcu[0]} m` : ''} · ${r.dosya.length > 1 ? r.dosya.length + ' parça · ' : ''}Ayrıntılı ${mb(sA)}${r.basit ? `, basit ${mb(sB)}` : ''}`;
     const tek = document.createElement('div'); tek.className = 'tek'; for (const p of ['ayr', 'bas']) { if (p === 'bas' && !r.basit) continue; const a = document.createElement('a'); a.className = 'btn'; a.href = '#'; a.dataset.tek = p; a.textContent = PAKET[p].bas; a.setAttribute('aria-label', `${r.ad}, ${PAKET[p].bas.toLocaleLowerCase('tr')} sürümü indir`); tek.append(a); }
-    const s = document.createElement('span'); s.className = 'sec'; s.innerHTML = ONAY; e.append(s); if (r.tank) { const t = document.createElement('span'); t.className = 'etik'; t.textContent = 'Tank'; e.append(t); } e.append(res, ad, bil, tek); return e; })); }
+    const on = document.createElement('a'); on.className = 'btn onz'; on.href = '#'; on.dataset.onizle = '1'; on.textContent = 'Haritada önizle'; on.setAttribute('aria-label', `${r.ad} modelini haritada önizle`);
+    const s = document.createElement('span'); s.className = 'sec'; s.innerHTML = ONAY; e.append(s); if (r.tank) { const t = document.createElement('span'); t.className = 'etik'; t.textContent = 'Tank'; e.append(t); } e.append(res, ad, bil, tek, on); return e; })); }
 function ozet(R, sur = surum) { const p = plan(R, sur, $('ikon').checked); return `${R.length} model · ${p.dos.length} dosya · ${mb(p.top)}`; }
 function hepsiniCiz() { $('hTum').textContent = ozet(L); $('hTank').textContent = ozet(L.filter(r => r.tank)); $('hBasit').textContent = ozet(L.filter(r => r.basit), 'bas');
   const pa = plan(L, 'ayr', false).top, pb = plan(L, 'bas', $('ikon').checked).top; $('surumBil').textContent = surum === 'ayr' ? `Ayrıntılı: oyundaki ve 3B sahadaki modeller. Bütün paket ${mb(pa)}.` : surum === 'bas' ? `Basit: aynı dosya adları, eksenler ve pivotlar, çok az üçgen. Telefon ve hafif sahneler için. Bütün paket ${mb(pb)}.` : `İkisi: zip içinde iki ayrı klasör. Bütün paket ${mb(pa + pb)}.`;
@@ -133,6 +142,7 @@ $('ikon').onchange = hepsiniCiz; $('ara').oninput = izgaraCiz;
 $('kat').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; kat = b.dataset.k; for (const x of $('kat').children) x.setAttribute('aria-pressed', x === b); izgaraCiz(); };
 const degis = k => { secim.has(k) ? secim.delete(k) : secim.add(k); const e = $('izgara').querySelector(`[data-k="${CSS.escape(k)}"]`); if (e) e.setAttribute('aria-checked', secim.has(k)); altCiz(); };
 $('izgara').onclick = e => { const t = e.target.closest('[data-tek]'), m = e.target.closest('.m'); if (!m) return; const r = L.find(x => x.k === m.dataset.k);
+  if (e.target.closest('[data-onizle]')) { e.preventDefault(); onizle(r); return; }
   if (t) { e.preventDefault(); const p = t.dataset.tek, D = dosyalar(r, p, $('ikon').checked); if (D.length === 1) { const a = document.createElement('a'); a.href = D[0][1]; a.download = D[0][1].split('/').pop(); document.body.append(a); a.click(); a.remove(); } else indir([r], p, `${r.ad.replace(/[^\p{L}\p{N} ._-]+/gu, '').replace(/\s+/g, '_')}_${p === 'ayr' ? 'ayrintili' : 'basit'}.zip`); return; }
   degis(r.k); };
 $('izgara').onkeydown = e => { const m = e.target.closest('.m'); if (m && e.target === m && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); degis(m.dataset.k); } };
@@ -143,6 +153,14 @@ $('bIndir').onclick = () => indir(L.filter(r => secim.has(r.k)), surum, zipAd(`s
 document.querySelector('.hizli').onclick = e => { const b = e.target.closest('[data-hizli]'); if (!b) return; const h = b.dataset.hizli;
   if (h === 'tum') indir(L, surum, zipAd('tum_modeller', surum)); if (h === 'tank') indir(L.filter(r => r.tank), surum, zipAd('tanklar', surum)); if (h === 'basit') indir(L.filter(r => r.basit), 'bas', zipAd('tum_modeller', 'bas'));
   if (h === 'gorunen') indir(filtre(), surum, zipAd(kat === 'tank' ? 'tanklar' : kat === 'hepsi' ? 'liste' : kat.replace(/[^\p{L}\p{N}]+/gu, '_'), surum)); };
+/* ---- haritada önizleme: 3B sahayı tek modelle, önizleme kipinde açar ---- */
+let onzR = null, onzS = 'ayr'; const onzKonum = () => { let k = ''; try { k = localStorage.getItem('birlik-indir-konum') || localStorage.getItem('birlik-sahasi-konum') || ''; } catch {} return k || '39.925018, 32.836956'; };
+function onzAdres(duz) { const p = new URLSearchParams(); if (!duz) p.set('k', $('onzK').value.trim() || onzKonum()); p.set('onizle', onzR.k); if (onzS === 'bas') p.set('basit', '1'); return '../?' + p.toString(); }
+function onzAc(duz) { const u = onzAdres(duz); $('onzF').src = u; $('onzYeni').href = u; if (!duz) try { localStorage.setItem('birlik-indir-konum', $('onzK').value.trim()); } catch {} }
+function onizle(r) { onzR = r; onzS = surum === 'bas' && r.basit ? 'bas' : 'ayr'; for (const b of $('onzS').children) { b.setAttribute('aria-pressed', b.dataset.v === onzS); b.disabled = b.dataset.v === 'bas' && !r.basit; } $('onzA').textContent = `Önizleme: ${r.ad}`; $('onzK').value = onzKonum(); $('onz').showModal(); onzAc(false); }
+$('onzGit').onclick = () => onzAc(false); $('onzDuz').onclick = () => onzAc(true); $('onzK').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); onzAc(false); } };
+$('onzS').onclick = e => { const b = e.target.closest('[data-v]'); if (!b || b.disabled) return; onzS = b.dataset.v; for (const x of $('onzS').children) x.setAttribute('aria-pressed', x === b); onzAc(!new URL($('onzF').src, location.href).searchParams.has('k')); };
+$('onz').addEventListener('close', () => { $('onzF').src = 'about:blank'; });
 const P0 = new URLSearchParams(location.search); if (P0.get('surum') in { ayr: 1, bas: 1, iki: 1 }) { surum = P0.get('surum'); for (const x of $('surum').children) x.setAttribute('aria-pressed', x.dataset.v === surum); } if (P0.get('kat') === 'tank') kat = 'tank';
 
 (async () => { try { const [a, b, c] = await Promise.all(['../modeller/manifest.json', '../basit/manifest.json', 'boyut.json'].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); }))); MA = a; MB = b; BOY = c; L = katalog(MA); cipsCiz(); hepsiniCiz(); }

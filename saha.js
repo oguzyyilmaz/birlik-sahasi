@@ -32,7 +32,8 @@ const yaricap = u => Math.max(T(u).L, T(u).W) / 2, govdeR = u => Math.max(.5, (T
 const bul = () => S.find(u => u.id === sec);
 
 /* ---- kayıt ---- */
-let kz; const kaydet = () => { kirli = true; clearTimeout(kz); kz = setTimeout(() => { try { localStorage.setItem(ANAHTAR, JSON.stringify({ S, sec, opak, kilit })); } catch {} }, 300); };
+const ONIZ = new URLSearchParams(location.search).get('onizle'); // indirme sayfasından tek model önizlemesi: kayıtlı sahneye dokunmaz
+let kz; const kaydet = () => { kirli = true; if (ONIZ) return; clearTimeout(kz); kz = setTimeout(() => { try { localStorage.setItem(ANAHTAR, JSON.stringify({ S, sec, opak, kilit })); } catch {} }, 300); };
 const ornek = () => [['CGF_ALTAY', 0, 0, 0, 35, 40], ['Leopard 2A4', 0, -16, -3, 20, 60, 0, 1], ['M1A1', 0, 16, 5, 350, 330, 1], ['CGF_M60TM_VOLKAN', 0, -4, 18, 20, 20], ['Kirpi-2', 0, -22, 16, 30, 0], ['MANGA TSK Personeli', 0, 9, 12, 30, 0], ['T14 Armata', 2, -8, -34, 190, 25, 0, 2], ['T-90', 2, 12, -32, 215, 310, 2, 2], ['ZSU-23-4', 2, 33, -30, 200, 0], ['MKE Yavuz T-155', 0, -38, 10, 30, 340], ['T-129 ATAK', 0, 30, -8, 10, 0], ['House Type 2', 0, -38, -40, 0, 0], ['Tree Sidr', 0, -24, -46, 0, 0], ['Tree Sidr', 0, 46, -46, 70, 0], ['Fırkateyn', 0, 40, -160, 80, 0]].filter(x => TUR[x[0]] && !(HRT && /House|Tree|Fırka/.test(x[0]))).map(([t, f, x, z, g, k, gd = 0, kd = 0]) => yeni({ t, f, x, z, g, k, gd, kd }));
 const yeni = u => ({ id: no++, t: '', f: 0, x: 0, z: 0, g: 0, k: 0, s: 0, gd: 0, kd: 0, sd: 0, rd: 0, ...u });
 
@@ -187,17 +188,18 @@ function konumKur(k, kayit = true) { V.konum(k[0], k[1]); const m = k.map(x => x
 $('kF').onsubmit = e => {
   e.preventDefault(); const m = $('kIn').value.trim(), k = HARITA_COZ(m); $('kH').hidden = !!k;
   if (!k) { $('kH').textContent = /goo\.gl/.test(m) ? "Kısa bağlantının içinde koordinat yok. Google Haritalar'da yere uzun bas, çıkan koordinatı kopyalayıp buraya yapıştır." : 'Koordinat anlaşılamadı. Örnek: 39.925018, 32.836956'; return; }
-  if (!HRT) { location.search = '?k=' + k.join(','); return; } konumKur(k); ac(null);
+  if (!HRT) { location.search = '?k=' + k.join(',') + (ONIZ ? '&onizle=' + encodeURIComponent(ONIZ) + location.search.match(/&?basit=1/)?.[0].replace(/^(?!&)/, '&') : ''); return; } konumKur(k, !ONIZ); ac(null);
 };
-const HARITA_COZ = m => HARITA.coz(m); $('bKonum').onclick = () => ac('konum'); $('bDuz').hidden = !HRT; $('bDuz').onclick = () => location.href = location.pathname;
+const HARITA_COZ = m => HARITA.coz(m); $('bKonum').onclick = () => ac('konum'); $('bDuz').hidden = !HRT; $('bDuz').onclick = () => location.href = location.pathname + (ONIZ ? '?onizle=' + encodeURIComponent(ONIZ) + (BASIT ? '&basit=1' : '') : '');
 async function basla() {
-  if (HRT) { let k = HARITA.coz(new URLSearchParams(location.search).get('k') || ''), ilk = !k; if (!k) try { k = HARITA.coz(localStorage.getItem('birlik-sahasi-konum') || ''); ilk = !k; } catch {} konumKur(k || [39.925018, 32.836956], !!k); if (ilk) ac('konum'); V.arazi().then(ok => { if (!ok) bildir('Arazi yüksekliği alınamadı, zemin düz gösteriliyor'); kirli = true; }); }
+  if (HRT) { let k = HARITA.coz(new URLSearchParams(location.search).get('k') || ''), ilk = !k; if (!k) try { k = HARITA.coz(localStorage.getItem('birlik-sahasi-konum') || ''); ilk = !k; } catch {} konumKur(k || [39.925018, 32.836956], !!k && !ONIZ); if (ilk && !ONIZ) ac('konum'); V.arazi().then(ok => { if (!ok) bildir('Arazi yüksekliği alınamadı, zemin düz gösteriliyor'); kirli = true; }); }
   kare(); try { const r = await fetch(YOL + 'manifest.json'); if (!r.ok) throw new Error(r.status); TUR = katalog(await r.json()); } catch (e) { $('yukM').textContent = 'Model listesi okunamadı. Sayfayı bir web sunucusundan aç.'; $('yukP').hidden = true; return; }
-  let k = null; try { k = JSON.parse(localStorage.getItem(ANAHTAR)); } catch {}
+  let k = null; try { k = ONIZ ? { S: [] } : JSON.parse(localStorage.getItem(ANAHTAR)); } catch {}
   if (Array.isArray(k?.S)) { const i = k.S.findIndex(u => u?.id === k.sec), e = k.S[i]; opak = k.opak >= 0 && k.opak <= .8 ? k.opak : .35; kilit = k.kilit !== false; S = k.S.filter(u => TUR[u?.t] && ['x', 'z', 'g', 'k', 's'].every(a => isFinite(u[a])) && ['f', 'gd', 'kd', 'sd', 'rd'].every(a => [0, 1, 2].includes(u[a]))); S.forEach(u => u.id = no++); sec = S.includes(e) ? e.id : null; } else { S = ornek(); sec = S[0].id; }
   const F = [...new Set(S.flatMap(u => Object.values(T(u).f)))]; let n = 0, hata = 0; await Promise.all(F.map(f => model(f).catch(() => hata++).then(() => $('yukP').value = ++n / F.length * 100)));
   $('opak').value = Math.round(opak * 100); $('opakY').textContent = '%' + $('opak').value; $('kilit').checked = kilit; if (dar()) hedef.d = 52;
   const u = bul(); if (u) { V.cam.x = hedef.x = u.x; V.cam.z = hedef.z = u.z; if (yaricap(u) > 9 || yaricap(u) < 1.8) odak(u); } V.cam.d = hedef.d; listele(); panel(); adim(0); if (u) panelYer(u, true); $('yuk').remove(); if (hata) bildir(hata + ' model yüklenemedi');
+  if (ONIZ) { document.body.classList.add('onizle'); if (TUR[ONIZ]) ekle(ONIZ); else bildir('Model bulunamadı: ' + ONIZ); }
   const dongu = t => { if (!window.__dur) adim(t); requestAnimationFrame(dongu); }; requestAnimationFrame(dongu);
 }
 window.__saha = { // tarayıcı konsolundan denemek için
