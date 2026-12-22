@@ -210,3 +210,5 @@ basla();
 
 { // model sürümü: ayrıntılı ya da basit paket (aynı dosya adları ve pivotlar)
   const BASIT = new URLSearchParams(location.search).get('basit') === '1', b = document.getElementById('bAyr'), c = document.getElementById('bBas'); if (b && c) { b.setAttribute('aria-pressed', !BASIT); c.setAttribute('aria-pressed', BASIT); const git = v => { const p = new URLSearchParams(location.search); v ? p.set('basit', '1') : p.delete('basit'); location.search = p.toString(); }; b.onclick = () => BASIT && git(0); c.onclick = () => !BASIT && git(1); } }
+
+{ const b = document.getElementById('b2b'), k = new URLSearchParams(location.search).get('k'); if (b && (k || window.CesiumCizim)) b.href = '2b/?zemin=harita' + (k ? '&k=' + encodeURIComponent(k) : ''); } // 2B görünüm aynı sahneyi açar

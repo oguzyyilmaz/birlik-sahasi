@@ -11,6 +11,7 @@ Oyun: https://oguzyyilmaz.github.io/birlik-sahasi/v5/ (önceki sürümler: `v2/`
 - Hareket: klavye okları ya da ekrandaki oklar. Kule: Q ve E.
 - Seçili birliğin yanındaki yüzen panel gövde, kule ve silah yönünü ve hasarını ayrı ayrı değiştirir.
 - Hasarlı ya da imha olan parça içi boş ve saydam çizilir, çalışmaz. Opaklık ve kilit, görünüm ayarlarından değişir.
+- **2B görünüm** (`2b/`): aynı sahne üstten, basit paketin SVG ikonlarıyla. Gövde, kule ve silah ayrı döner; hasarlı parça turuncu, imha olan koyu kesik çizgiyle içi boş çizilir; taraf rengi boyaya karışır. Birliği sürükleyerek taşı, seçince çıkan G ve K tutamaklarıyla gövdeyi ve kuleyi çevir; oklar, Q E ve Del de çalışır. Zemin: düz saha (10 m ızgara, kuzeyde deniz) ya da verilen koordinatta uydu görüntüsü (`2b/?zemin=harita&k=enlem,boylam`). 3B sahayla aynı kaydı kullanır: düz saha düz sahneyi, uydu harita sahnesini açar; bir görünümde yapılan değişiklik ötekinde de görünür.
 - **Model indir** (`indir/`): ayrıntılı ve basit paketten modelleri tek tek seç ya da hızlı indir: tümü, tankların tümü, basitlerin tümü, listede görünenler (kategori ve arama filtresiyle). Sürüm: ayrıntılı, basit ya da ikisi; basit pakete PNG ve SVG ikonlar eklenebilir. Zip tarayıcıda hazırlanır, içinde seçilen modellere göre süzülmüş `manifest.json` bulunur. Doğrudan bağlantı: `indir/?kat=tank&surum=bas`. Her kartta "Haritada önizle": model düz sahada açılır, istenirse verilen koordinatta uydu görüntüsü ve arazi üstünde; ayrıntılı ve basit arasında geçilir. "Sahama ekle" modeli 3B sahadaki kayıtlı sahneye ekleyip sahayı açar (`?ekle=<model>`). Önizleme 3B sahanın `?onizle=<model>` kipidir, kayıtlı sahneye dokunmaz. Örnek: `?k=39.925,32.837&onizle=CGF_ALTAY&basit=1`.
 - **BASIC_ takma ad paketi** (`basit/BASIC/`, zip: `basit/BASIC_takma_ad.zip`): eski ve alternatif adlarla (CGF_MINIBUS, OWNSHIP_M60A3 gibi) arayan sistemler için `BASIC_<ad>.glb` kopyaları. `esleme.json` ve `esleme.csv` her dosyanın kaynağını ve eşleme türünü (kesin, tahmini, derleme) yazar.
 - **Basit modeller** (`basit/`): aynı 288 modelin az üçgenli sürümü, aynı dosya adları, eksenler ve pivotlar; her model için üstten görünüm ikonu (`ikon_png/`, `ikon_svg/`). 3B sahada görünüm ayarlarından ya da `?basit=1` ile açılır.
@@ -20,6 +21,7 @@ Oyun: https://oguzyyilmaz.github.io/birlik-sahasi/v5/ (önceki sürümler: `v2/`
 | `modeller/` | GLB paketi ve `manifest.json`. Menü, kule ve silah montaj noktaları bu dosyadan kurulur. |
 | `basit/` | Basit GLB paketi, ikonlar ve `manifest.json` |
 | `indir/` | Model indirme sayfası; `boyut.json` dosya boyutlarını tutar |
+| `2b/` | 2B üstten görünüm (tek dosya) |
 | `glb.js` | GLB okuyucu ve kenar çizgileri |
 | `cizim.js` | WebGL2 çizimi |
 | `harita.js` | Cesium haritası kipi: uydu görüntüsü, arazi yüksekliği, koordinat okuma |
