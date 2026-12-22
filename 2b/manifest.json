@@ -14,7 +14,7 @@
   "alpha": "sis, duman ve alan zeminleri yari saydam (alphaMode BLEND)",
   "simple": "basit mod: ayrintili paketle ayni dosya adlari, eksenler ve pivotlar",
   "icon": "ustten gorunum, ileri = yukari; gorselin merkezi modelin orijini; viewSize_m = karenin kenari (metre). Hedefler onden gorunumdur. SVG icinde govde/kule/silah ayri gruplardir, data-pivot donus noktasidir",
-  "flat2d": "2B paket: basit paketin ustten gorunum cizimleri duz model olarak; ayni dosya adlari, kule ve silah donus noktalari; yuzeyler +Y bakar, govde zeminden 0.32 m yukarida"
+  "flat2d": "2B paket: harita yuzeyine yatirilmis duz semboller (TNK dikdortgen, TTZA elips, ZMA baklava, ZPT ev, tekerlekli elips; askerler silah isaretiyle). Ayni dosya adlari, kule ve silah donus noktalari; yuzeyler +Y bakar."
  },
  "types": {
   "CGF_T-55": {
@@ -39,7 +39,8 @@
     1.59,
     3.27
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_T-62": {
    "kind": "turret",
@@ -63,7 +64,8 @@
     1.59,
     3.3
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_T-64": {
    "kind": "turret",
@@ -87,7 +89,8 @@
     1.49,
     3.48
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "CGF_T80": {
    "kind": "turret",
@@ -111,7 +114,8 @@
     1.65,
     3.71
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_T14ARMATA": {
    "kind": "turret",
@@ -135,7 +139,8 @@
     1.74,
     3.83
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_PT-91": {
    "kind": "turret",
@@ -159,7 +164,8 @@
     1.59,
     3.62
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_CHALLENGER-2": {
    "kind": "turret",
@@ -183,7 +189,8 @@
     1.67,
     3.58
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_LEO1A5": {
    "kind": "turret",
@@ -207,7 +214,8 @@
     1.58,
     3.4
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "CGF_LEO1T": {
    "kind": "turret",
@@ -231,7 +239,8 @@
     1.58,
     3.4
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_LEO2A4": {
    "kind": "turret",
@@ -255,7 +264,8 @@
     1.74,
     3.85
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_LEO2A6": {
    "kind": "turret",
@@ -279,7 +289,8 @@
     1.74,
     3.85
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "CGF_LEONIDAS2": {
    "kind": "turret",
@@ -303,7 +314,8 @@
     3.32,
     2.86
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_M1A1": {
    "kind": "turret",
@@ -327,7 +339,8 @@
     1.64,
     3.79
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_M1A2": {
    "kind": "turret",
@@ -351,7 +364,8 @@
     1.64,
     3.79
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "CGF_ALTAY": {
    "kind": "turret",
@@ -375,7 +389,8 @@
     1.78,
     3.98
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "CGF_M60TM": {
    "kind": "turret",
@@ -399,7 +414,8 @@
     1.72,
     3.66
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_YAVUZ_T155": {
    "kind": "turret",
@@ -423,7 +439,8 @@
     3.45,
     3.15
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_BMP-3": {
    "kind": "turret",
@@ -447,7 +464,8 @@
     3.42,
     3.35
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_BTR80": {
    "kind": "turret",
@@ -471,7 +489,8 @@
     3.68,
     3.08
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_BTR90": {
    "kind": "turret",
@@ -495,7 +514,8 @@
     3.78,
     3.38
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_MARDER_1A3": {
    "kind": "turret",
@@ -519,7 +539,8 @@
     3.6,
     3.58
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_ACV-300": {
    "kind": "turret",
@@ -543,7 +564,8 @@
     3.56,
     3.02
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_VAB": {
    "kind": "turret",
@@ -567,7 +589,8 @@
     3.76,
     2.67
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_MOWAG-PIRANHA-II": {
    "kind": "turret",
@@ -591,7 +614,8 @@
     3.55,
     2.68
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_PARS III 8X8": {
    "kind": "turret",
@@ -615,7 +639,8 @@
     3.95,
     3.18
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_PARS-III-8X8-RUAG": {
    "kind": "turret",
@@ -639,7 +664,8 @@
     3.95,
     3.18
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_PARS III 8x8 (RUAG)": {
    "kind": "turret",
@@ -664,7 +690,8 @@
     3.95,
     3.18
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_RUAG": {
    "kind": "turret",
@@ -689,7 +716,8 @@
     3.95,
     3.18
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_FNSS_AV8": {
    "kind": "turret",
@@ -713,7 +741,8 @@
     4.0,
     3.18
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_ZSU234": {
    "kind": "turret",
@@ -737,7 +766,8 @@
     1.42,
     3.13
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_M60TM_FIRAT": {
    "kind": "turret+gun",
@@ -769,7 +799,8 @@
     1.72,
     3.86
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "CGF_M60TM_VOLKAN": {
    "kind": "turret+gun",
@@ -801,7 +832,8 @@
     1.95,
     3.86
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "OWNSHIP_MODLEO2A4": {
    "kind": "turret+gun",
@@ -833,7 +865,8 @@
     1.74,
     3.85
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "OWNSHIP_ZPTZMA": {
    "kind": "turret+gun",
@@ -865,7 +898,8 @@
     3.56,
     3.02
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "zma"
   },
   "CGF_ZPTZMA": {
    "kind": "turret+gun",
@@ -898,7 +932,8 @@
     3.56,
     3.02
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_KIRPI1": {
    "kind": "gun",
@@ -923,7 +958,8 @@
     4.65,
     3.03
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_KIRPI2": {
    "kind": "gun",
@@ -948,7 +984,8 @@
     4.75,
     3.03
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_EJDER_YALCIN": {
    "kind": "gun",
@@ -973,7 +1010,8 @@
     4.1,
     3.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_KOBRA2": {
    "kind": "gun",
@@ -998,7 +1036,8 @@
     4.05,
     3.07
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_COBRA1": {
    "kind": "gun",
@@ -1023,7 +1062,8 @@
     3.9,
     2.74
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_HUMVEE": {
    "kind": "gun",
@@ -1048,7 +1088,8 @@
     3.63,
     2.68
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_HUMWEE": {
    "kind": "gun",
@@ -1074,7 +1115,8 @@
     3.63,
     2.68
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_JEEP-COMANCHE": {
    "kind": "gun",
@@ -1099,7 +1141,8 @@
     1.72,
     2.07
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_AKTAN_ARMORED": {
    "kind": "gun",
@@ -1124,7 +1167,8 @@
     3.5,
     3.15
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_AKTAN_UNARMORED": {
    "kind": "gun",
@@ -1149,7 +1193,8 @@
     3.35,
     3.1
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_M1126_STRYKER": {
    "kind": "gun",
@@ -1174,7 +1219,8 @@
     3.72,
     2.9
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_M113_A2": {
    "kind": "gun",
@@ -1199,7 +1245,8 @@
     3.53,
     2.89
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "zpt"
   },
   "CGF_PANHARD-VBL": {
    "kind": "gun",
@@ -1224,7 +1271,8 @@
     3.5,
     2.54
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_TTZA": {
    "kind": "gun",
@@ -1249,7 +1297,8 @@
     4.25,
     3.02
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "CGF_ADVANCED ARMORED PERSONNEL CARRIER": {
    "kind": "gun",
@@ -1274,7 +1323,8 @@
     3.95,
     2.98
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "zpt"
   },
   "CGF_ASKERI_TEKERLEKLI": {
    "kind": "gun",
@@ -1299,7 +1349,8 @@
     4.45,
     3.02
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "CGF_ARMORED_COMBAT_VEHICLE": {
    "kind": "gun",
@@ -1324,7 +1375,8 @@
     3.8,
     2.93
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "zma"
   },
   "CGF_PARS_WEAPON_CARRIER": {
    "kind": "gun",
@@ -1349,7 +1401,8 @@
     3.45,
     2.68
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_TIGER_WEAPON_CARRIER": {
    "kind": "gun",
@@ -1374,7 +1427,8 @@
     3.25,
     3.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_SABER-25": {
    "kind": "gun",
@@ -1399,7 +1453,8 @@
     3.56,
     3.02
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_90": {
    "kind": "gun",
@@ -1424,7 +1479,8 @@
     3.6,
     2.78
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "M60_SarpMono": {
    "kind": "gun",
@@ -1449,7 +1505,8 @@
     4.23,
     3.85
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_F16": {
    "kind": "body",
@@ -1466,7 +1523,8 @@
     4.41,
     10.08
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_F4": {
    "kind": "body",
@@ -1483,7 +1541,8 @@
     4.37,
     11.72
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_MIG29": {
    "kind": "body",
@@ -1500,7 +1559,8 @@
     3.97,
     11.3
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_MIG35": {
    "kind": "body",
@@ -1517,7 +1577,8 @@
     3.97,
     11.3
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_SU35": {
    "kind": "body",
@@ -1534,7 +1595,8 @@
     4.85,
     15.02
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_SU57": {
    "kind": "body",
@@ -1551,7 +1613,8 @@
     3.55,
     14.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_JET": {
    "kind": "body",
@@ -1568,7 +1631,8 @@
     3.35,
     10.12
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_T129_ATAK": {
    "kind": "body",
@@ -1589,7 +1653,8 @@
     4.31,
     11.22
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_TAARRUZ_HELIKOPTERI": {
    "kind": "body",
@@ -1610,7 +1675,8 @@
     4.31,
     11.22
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_GENEL_MAKSATLI_HELIKOPTER": {
    "kind": "body",
@@ -1631,7 +1697,8 @@
     5.89,
     16.19
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_AH1W_SUPER_COBRA": {
    "kind": "body",
@@ -1652,7 +1719,8 @@
     4.19,
     3.75
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_KAMOV_KA50": {
    "kind": "body",
@@ -1673,7 +1741,8 @@
     5.29,
     12.63
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_Mİ24_HIND": {
    "kind": "body",
@@ -1694,7 +1763,8 @@
     6.09,
     16.3
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_Mİ28": {
    "kind": "body",
@@ -1715,7 +1785,8 @@
     6.24,
     16.24
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_NH-INDUSTRIES-NH-90": {
    "kind": "body",
@@ -1736,7 +1807,8 @@
     5.99,
     16.01
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_WESTLAND-LYNX": {
    "kind": "body",
@@ -1757,7 +1829,8 @@
     4.96,
     12.66
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_ANKA_UAV": {
    "kind": "body",
@@ -1777,7 +1850,8 @@
     2.96,
     17.56
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_BAYRAKTAR_UAV": {
    "kind": "body",
@@ -1797,7 +1871,8 @@
     2.77,
     12.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_HERON_UAV": {
    "kind": "body",
@@ -1817,7 +1892,8 @@
     2.72,
     16.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_PREDATOR_UAV": {
    "kind": "body",
@@ -1837,7 +1913,8 @@
     2.17,
     14.8
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_PARAMOTOR_UAV": {
    "kind": "body",
@@ -1857,7 +1934,8 @@
     6.3,
     9.17
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_SERCE_UAV": {
    "kind": "body",
@@ -1880,7 +1958,8 @@
     0.27,
     0.86
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_IHA": {
    "kind": "body",
@@ -1900,7 +1979,8 @@
     1.23,
     4.4
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_RECONNAISSANCE_AIRCRAFT": {
    "kind": "body",
@@ -1921,7 +2001,8 @@
     4.18,
     16.82
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CGF_MILITARY_TRUCK": {
    "kind": "body",
@@ -1938,7 +2019,8 @@
     3.35,
     3.1
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_TRUCK": {
    "kind": "body",
@@ -1955,7 +2037,8 @@
     3.2,
     3.05
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_PICKUP TRUCK": {
    "kind": "body",
@@ -1972,7 +2055,8 @@
     1.88,
     2.17
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_MOTORBIKE": {
    "kind": "body",
@@ -1989,7 +2073,8 @@
     1.0,
     0.81
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_SIVIL_ARAC": {
    "kind": "body",
@@ -2006,7 +2091,8 @@
     1.65,
     2.17
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_CAR-1": {
    "kind": "body",
@@ -2023,7 +2109,8 @@
     1.45,
     2.12
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_CAR-2": {
    "kind": "body",
@@ -2040,7 +2127,8 @@
     1.5,
     2.07
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_AMBULANCE": {
    "kind": "body",
@@ -2057,7 +2145,8 @@
     2.66,
     2.32
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_ARMORED_AMBULANCE": {
    "kind": "body",
@@ -2074,7 +2163,8 @@
     3.3,
     3.1
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_KURTARICI": {
    "kind": "body",
@@ -2091,7 +2181,8 @@
     3.96,
     3.15
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_TAMAY": {
    "kind": "body",
@@ -2108,7 +2199,8 @@
     3.46,
     3.63
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_MAKAS_KOPRULU_TANK": {
    "kind": "body",
@@ -2125,7 +2217,8 @@
     2.79,
     3.63
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_MAYIN_PULLUKLU_TANK": {
    "kind": "body",
@@ -2142,7 +2235,8 @@
     4.23,
     3.85
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "VehicleBridge": {
    "kind": "body",
@@ -2159,7 +2253,8 @@
     0.97,
     3.8
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_TANK_CARRIER": {
    "kind": "body",
@@ -2176,7 +2271,8 @@
     3.5,
     3.35
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_TANK_CARRIER_2": {
    "kind": "body",
@@ -2193,7 +2289,8 @@
     3.65,
     3.35
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_TANK_CARRIER_3": {
    "kind": "body",
@@ -2210,7 +2307,8 @@
     3.55,
     3.35
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_BMC-TANK-TASIYICI": {
    "kind": "body",
@@ -2227,7 +2325,8 @@
     3.7,
     3.35
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "CGF_FORTIFICATION_COMBAT_VEHICLE": {
    "kind": "body",
@@ -2244,7 +2343,8 @@
     3.75,
     3.49
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   }
  },
  "names": {
@@ -2271,7 +2371,8 @@
     3.9,
     3.08
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "M60A3": {
    "category": "Araçlar",
@@ -2296,7 +2397,8 @@
     1.72,
     3.63
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "Challenger 2": {
    "category": "Araçlar",
@@ -2322,7 +2424,8 @@
     1.67,
     3.58
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "M1A1": {
    "category": "Araçlar",
@@ -2348,7 +2451,8 @@
     1.64,
     3.79
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "T-72": {
    "category": "Araçlar",
@@ -2373,7 +2477,8 @@
     1.59,
     3.62
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "T-55": {
    "category": "Araçlar",
@@ -2399,7 +2504,8 @@
     1.59,
     3.27
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "T-62": {
    "category": "Araçlar",
@@ -2425,7 +2531,8 @@
     1.59,
     3.3
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "BTR 60": {
    "category": "Araçlar",
@@ -2450,7 +2557,8 @@
     3.62,
     3.01
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "VAB": {
    "category": "Araçlar",
@@ -2476,7 +2584,8 @@
     3.76,
     2.67
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "Mowag Piranha II": {
    "category": "Araçlar",
@@ -2502,7 +2611,8 @@
     3.55,
     2.68
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "PARS III 8X8": {
    "category": "Araçlar",
@@ -2528,7 +2638,8 @@
     3.95,
     3.18
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "SABER-25": {
    "category": "Araçlar",
@@ -2555,7 +2666,8 @@
     3.56,
     3.02
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "zma"
   },
   "PARS III 8X8 (RUAG)": {
    "category": "Araçlar",
@@ -2581,7 +2693,8 @@
     3.95,
     3.18
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "RUAG": {
    "category": "Araçlar",
@@ -2607,7 +2720,8 @@
     3.95,
     3.18
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "BMP-1": {
    "category": "Araçlar",
@@ -2632,7 +2746,8 @@
     3.18,
     3.14
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "BMP-2": {
    "category": "Araçlar",
@@ -2657,7 +2772,8 @@
     3.18,
     3.14
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "BMP-3": {
    "category": "Araçlar",
@@ -2683,7 +2799,8 @@
     3.42,
     3.35
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "M113 A1": {
    "category": "Araçlar",
@@ -2709,7 +2826,8 @@
     3.53,
     2.89
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "zpt"
   },
   "BRDM": {
    "category": "Araçlar",
@@ -2734,7 +2852,8 @@
     3.55,
     2.53
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "ACV300": {
    "category": "Araçlar",
@@ -2760,7 +2879,8 @@
     3.56,
     3.02
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "zma"
   },
   "PT-91": {
    "category": "Araçlar",
@@ -2786,7 +2906,8 @@
     1.59,
     3.62
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "TANK WITH SCISSOR BRIDGE": {
    "category": "Araçlar",
@@ -2805,7 +2926,8 @@
     2.79,
     3.63
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "kopru"
   },
   "MINE PLOUGH TANK": {
    "category": "Araçlar",
@@ -2824,7 +2946,8 @@
     4.23,
     3.85
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "pulluk"
   },
   "M48A5T2": {
    "category": "Araçlar",
@@ -2849,7 +2972,8 @@
     1.67,
     3.63
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "M60T": {
    "category": "Araçlar",
@@ -2875,7 +2999,8 @@
     1.72,
     3.66
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "T-80": {
    "category": "Araçlar",
@@ -2901,7 +3026,8 @@
     1.65,
     3.71
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "T-90": {
    "category": "Araçlar",
@@ -2926,7 +3052,8 @@
     1.59,
     3.62
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "Merkava": {
    "category": "Araçlar",
@@ -2951,7 +3078,8 @@
     1.74,
     3.85
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "T14 Armata": {
    "category": "Araçlar",
@@ -2977,7 +3105,8 @@
     1.74,
     3.83
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "Kobra-1 Keskin": {
    "category": "Araçlar",
@@ -3003,7 +3132,8 @@
     3.9,
     2.74
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "Kobra-2": {
    "category": "Araçlar",
@@ -3030,7 +3160,8 @@
     4.05,
     3.07
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "Kirpi-2": {
    "category": "Araçlar",
@@ -3057,7 +3188,8 @@
     4.75,
     3.03
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "Kirpi 1": {
    "category": "Araçlar",
@@ -3084,7 +3216,8 @@
     4.65,
     3.03
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "Cobra 1": {
    "category": "Araçlar",
@@ -3111,7 +3244,8 @@
     3.9,
     2.74
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "Vuran": {
    "category": "Araçlar",
@@ -3137,7 +3271,8 @@
     4.35,
     3.02
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "Ejder Yalçın": {
    "category": "Araçlar",
@@ -3164,7 +3299,8 @@
     4.1,
     3.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "AV8": {
    "category": "Araçlar",
@@ -3190,7 +3326,8 @@
     4.0,
     3.18
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "BTR-80": {
    "category": "Araçlar",
@@ -3216,7 +3353,8 @@
     3.68,
     3.08
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "BTR-90": {
    "category": "Araçlar",
@@ -3242,7 +3380,8 @@
     3.78,
     3.38
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "M1126 Stryker": {
    "category": "Araçlar",
@@ -3269,7 +3408,8 @@
     3.72,
     2.9
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "Pars Silah Taşıyıcı": {
    "category": "Araçlar",
@@ -3296,7 +3436,8 @@
     3.45,
     2.68
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "HIZIR": {
    "category": "Araçlar",
@@ -3322,7 +3463,8 @@
     4.25,
     3.02
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "Amazon": {
    "category": "Araçlar",
@@ -3348,7 +3490,8 @@
     4.1,
     2.87
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "Aktan (Zırhlı)": {
    "category": "Araçlar",
@@ -3375,7 +3518,8 @@
     3.5,
     3.15
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "Aktan (Zırhsız)": {
    "category": "Araçlar",
@@ -3402,7 +3546,8 @@
     3.35,
     3.1
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "ZSU-23-4": {
    "category": "Araçlar",
@@ -3428,7 +3573,8 @@
     1.42,
     3.13
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "usv"
   },
   "ZMA-FNSS": {
    "category": "Araçlar",
@@ -3453,7 +3599,8 @@
     3.56,
     3.02
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "zma"
   },
   "Leonidas-2": {
    "category": "Araçlar",
@@ -3479,7 +3626,8 @@
     3.32,
     2.86
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "zma"
   },
   "BMP-1P": {
    "category": "Araçlar",
@@ -3504,7 +3652,8 @@
     3.18,
     3.14
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "GZPT-FNSS": {
    "category": "Araçlar",
@@ -3530,7 +3679,8 @@
     3.56,
     3.02
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "zpt"
   },
   "MARDER-1A3": {
    "category": "Araçlar",
@@ -3556,7 +3706,8 @@
     3.6,
     3.58
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "zma"
   },
   "Kaplan Silah Taşıyıcı": {
    "category": "Araçlar",
@@ -3583,7 +3734,8 @@
     3.25,
     3.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "zma"
   },
   "Köprücü Tank": {
    "category": "Araçlar",
@@ -3601,7 +3753,8 @@
     2.7,
     3.4
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "kopru"
   },
   "Pulluklu Tank": {
    "category": "Araçlar",
@@ -3620,7 +3773,8 @@
     4.23,
     3.85
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "pulluk"
   },
   "Armoured Vehicle Launched Bridge": {
    "category": "Araçlar",
@@ -3639,7 +3793,8 @@
     2.79,
     3.63
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "kopru"
   },
   "M60 SARP MONO": {
    "category": "Araçlar",
@@ -3666,7 +3821,8 @@
     4.23,
     3.85
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "M60 SARP DUAL": {
    "category": "Araçlar",
@@ -3692,7 +3848,8 @@
     4.05,
     3.63
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "M60 SHARP-SHOOTER": {
    "category": "Araçlar",
@@ -3718,7 +3875,8 @@
     4.05,
     3.63
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "DRONE": {
    "category": "Hava araçları",
@@ -3744,7 +3902,8 @@
     0.41,
     1.33
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "JET": {
    "category": "Hava araçları",
@@ -3763,7 +3922,8 @@
     3.35,
     10.12
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "F-16": {
    "category": "Hava araçları",
@@ -3782,7 +3942,8 @@
     4.41,
     10.08
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "F-4": {
    "category": "Hava araçları",
@@ -3801,7 +3962,8 @@
     4.37,
     11.72
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "F-35": {
    "category": "Hava araçları",
@@ -3819,7 +3981,8 @@
     3.42,
     10.7
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "Su-50": {
    "category": "Hava araçları",
@@ -3838,7 +4001,8 @@
     3.55,
     14.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "Su-39": {
    "category": "Hava araçları",
@@ -3856,7 +4020,8 @@
     3.73,
     14.72
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "MIG-29": {
    "category": "Hava araçları",
@@ -3875,7 +4040,8 @@
     3.97,
     11.3
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "MIG-35": {
    "category": "Hava araçları",
@@ -3894,7 +4060,8 @@
     3.97,
     11.3
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "Eurofighter": {
    "category": "Hava araçları",
@@ -3912,7 +4079,8 @@
     4.62,
     11.52
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "Paramotor": {
    "category": "Hava araçları",
@@ -3934,7 +4102,8 @@
     6.3,
     9.17
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "FPV-İHA": {
    "category": "Hava araçları",
@@ -3958,7 +4127,8 @@
     0.22,
     0.34
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "Bombalı-İHA": {
    "category": "Hava araçları",
@@ -3982,7 +4152,8 @@
     0.41,
     1.17
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "Predator-IHA": {
    "category": "Hava araçları",
@@ -4004,7 +4175,8 @@
     2.17,
     14.8
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "Heron-IHA": {
    "category": "Hava araçları",
@@ -4026,7 +4198,8 @@
     2.72,
     16.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "Bayraktar-IHA": {
    "category": "Hava araçları",
@@ -4048,7 +4221,8 @@
     2.77,
     12.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "Anka-IHA": {
    "category": "Hava araçları",
@@ -4070,7 +4244,8 @@
     2.96,
     17.56
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "Serçe": {
    "category": "Hava araçları",
@@ -4095,7 +4270,8 @@
     0.27,
     0.86
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "İnsanlı Keşif Uçağı (İKU)": {
    "category": "Hava araçları",
@@ -4118,7 +4294,8 @@
     4.18,
     16.82
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "Westland Lynx": {
    "category": "Hava araçları",
@@ -4141,7 +4318,8 @@
     4.96,
     12.66
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "NHIndustries NH90": {
    "category": "Hava araçları",
@@ -4164,7 +4342,8 @@
     5.99,
     16.01
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "AH64": {
    "category": "Hava araçları",
@@ -4187,7 +4366,8 @@
     5.63,
     14.43
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "MI 17": {
    "category": "Hava araçları",
@@ -4209,7 +4389,8 @@
     6.2,
     20.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "ATTACK HELICOPTER": {
    "category": "Hava araçları",
@@ -4232,7 +4413,8 @@
     4.31,
     11.22
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "GENERAL PURPOSE HELICOPTER": {
    "category": "Hava araçları",
@@ -4255,7 +4437,8 @@
     5.89,
     16.19
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "AH-64 Apache": {
    "category": "Hava araçları",
@@ -4277,7 +4460,8 @@
     5.63,
     14.43
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "MI-28": {
    "category": "Hava araçları",
@@ -4300,7 +4484,8 @@
     6.24,
     16.24
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "T-129 ATAK": {
    "category": "Hava araçları",
@@ -4323,7 +4508,8 @@
     4.31,
     11.22
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "Kamov K-50": {
    "category": "Hava araçları",
@@ -4346,7 +4532,8 @@
     5.29,
     12.63
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "AH-1W Super Cobra": {
    "category": "Hava araçları",
@@ -4369,7 +4556,8 @@
     4.19,
     3.75
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "MI-24 Hind": {
    "category": "Hava araçları",
@@ -4392,7 +4580,8 @@
     6.09,
     16.3
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "UH-60 Blackhawk": {
    "category": "Hava araçları",
@@ -4414,7 +4603,8 @@
     5.89,
     16.19
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "CH-47 Chinook": {
    "category": "Hava araçları",
@@ -4436,7 +4626,8 @@
     5.61,
     15.93
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "hava"
   },
   "Fırkateyn": {
    "category": "Deniz araçları",
@@ -4460,7 +4651,8 @@
     33.0,
     14.8
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "deniz"
   },
   "Çıkartma Gemisi": {
    "category": "Deniz araçları",
@@ -4482,7 +4674,8 @@
     22.2,
     13.5
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "deniz"
   },
   "Yolcu Gemisi": {
    "category": "Deniz araçları",
@@ -4503,7 +4696,8 @@
     46.6,
     29.8
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "deniz"
   },
   "Korvet": {
    "category": "Deniz araçları",
@@ -4526,7 +4720,8 @@
     29.9,
     14.4
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "deniz"
   },
   "MILITARY WHEELED": {
    "category": "Kara araçları",
@@ -4544,7 +4739,8 @@
     3.3,
     3.1
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "Unimog": {
    "category": "Kara araçları",
@@ -4562,7 +4758,8 @@
     3.1,
     2.9
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "Ural": {
    "category": "Kara araçları",
@@ -4580,7 +4777,8 @@
     3.25,
     3.1
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "Humvee": {
    "category": "Kara araçları",
@@ -4607,7 +4805,8 @@
     3.63,
     2.68
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "BMC Kamyon": {
    "category": "Kara araçları",
@@ -4625,7 +4824,8 @@
     3.35,
     3.1
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "BMC Tank Taşıyıcı": {
    "category": "Kara araçları",
@@ -4644,7 +4844,8 @@
     3.7,
     3.35
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "Mercedes Tank Taşıyıcı": {
    "category": "Kara araçları",
@@ -4662,7 +4863,8 @@
     3.85,
     3.35
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "Scania Tank Taşıyıcı": {
    "category": "Kara araçları",
@@ -4680,7 +4882,8 @@
     4.0,
     3.35
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "Zırhlı Tank Taşıyıcı": {
    "category": "Kara araçları",
@@ -4698,7 +4901,8 @@
     3.65,
     3.35
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "Zırhlı Ambulans": {
    "category": "Kara araçları",
@@ -4717,7 +4921,8 @@
     3.3,
     3.1
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "amb"
   },
   "MKE Yavuz T-155": {
    "category": "Kara araçları",
@@ -4743,7 +4948,8 @@
     3.45,
     3.15
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "obus"
   },
   "M-88 Tank Kurtarıcı": {
    "category": "Kara araçları",
@@ -4761,7 +4967,8 @@
     4.3,
     3.43
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "kurtar"
   },
   "Tamay Kurtarıcı": {
    "category": "Kara araçları",
@@ -4780,7 +4987,8 @@
     3.46,
     3.63
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "İstihkam Savaş Aracı": {
    "category": "Kara araçları",
@@ -4799,7 +5007,8 @@
     3.75,
     3.49
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "istihkam"
   },
   "Bombalı Kamikaze Araç": {
    "category": "Kara araçları",
@@ -4817,7 +5026,8 @@
     1.88,
     2.17
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "Jeep Comanche": {
    "category": "Kara araçları",
@@ -4844,7 +5054,8 @@
     1.72,
     2.07
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "Panhard VBL": {
    "category": "Kara araçları",
@@ -4871,7 +5082,8 @@
     3.5,
     2.54
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "Bus": {
    "category": "Kara araçları",
@@ -4889,7 +5101,8 @@
     3.32,
     2.94
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "Mini Bus": {
    "category": "Kara araçları",
@@ -4907,7 +5120,8 @@
     2.65,
     2.49
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "Kamyon": {
    "category": "Kara araçları",
@@ -4926,7 +5140,8 @@
     3.2,
     3.05
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "Otomobil": {
    "category": "Kara araçları",
@@ -4945,7 +5160,8 @@
     1.45,
     2.12
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "Motosiklet": {
    "category": "Kara araçları",
@@ -4964,7 +5180,8 @@
     1.0,
     0.81
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "Ambulans": {
    "category": "Kara araçları",
@@ -4983,7 +5200,8 @@
     2.66,
     2.32
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "amb"
   },
   "Otobüs": {
    "category": "Kara araçları",
@@ -5001,7 +5219,8 @@
     3.5,
     2.94
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "Minibüs": {
    "category": "Kara araçları",
@@ -5019,7 +5238,8 @@
     2.55,
     2.32
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "Toyota Pikap": {
    "category": "Kara araçları",
@@ -5037,7 +5257,8 @@
     1.88,
     2.17
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "teker"
   },
   "Unarmed Foreign Soldier": {
    "category": "Piyade / personel",
@@ -5055,7 +5276,8 @@
     1.78,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Unarmed Oman Soldier": {
    "category": "Piyade / personel",
@@ -5073,7 +5295,8 @@
     1.77,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Foreign Soldier With Riffle": {
    "category": "Piyade / personel",
@@ -5091,7 +5314,8 @@
     1.8,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Foreign Soldier With Machine Gun": {
    "category": "Piyade / personel",
@@ -5109,7 +5333,8 @@
     1.8,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Oman Soldier With Riffle": {
    "category": "Piyade / personel",
@@ -5127,7 +5352,8 @@
     1.8,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Oman Soldier With Machine Gun": {
    "category": "Piyade / personel",
@@ -5145,7 +5371,8 @@
     1.8,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Male Civilian Pedestrian": {
    "category": "Piyade / personel",
@@ -5163,7 +5390,8 @@
     1.79,
     0.62
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Female Civilian Pedestrian": {
    "category": "Piyade / personel",
@@ -5181,7 +5409,8 @@
     1.68,
     0.55
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "ARMED ENEMY TYPE 1": {
    "category": "Piyade / personel",
@@ -5199,7 +5428,8 @@
     1.76,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "ARMED ENEMY TYPE 2": {
    "category": "Piyade / personel",
@@ -5217,7 +5447,8 @@
     1.76,
     0.54
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "UNARMED ENEMY": {
    "category": "Piyade / personel",
@@ -5235,7 +5466,8 @@
     1.76,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "KISIM TSK Personeli": {
    "category": "Piyade / personel",
@@ -5254,7 +5486,8 @@
     1.8,
     11.78
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "MANGA TSK Personeli": {
    "category": "Piyade / personel",
@@ -5273,7 +5506,8 @@
     1.8,
     5.41
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "TAKIM TSK Personeli": {
    "category": "Piyade / personel",
@@ -5292,7 +5526,8 @@
     1.8,
     20.14
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "TİM TSK Personeli": {
    "category": "Piyade / personel",
@@ -5311,7 +5546,8 @@
     1.8,
     3.05
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "KISIM Yabancı Asker": {
    "category": "Piyade / personel",
@@ -5330,7 +5566,8 @@
     1.8,
     11.78
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "MANGA Yabancı Asker": {
    "category": "Piyade / personel",
@@ -5349,7 +5586,8 @@
     1.8,
     5.41
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "TAKIM Yabancı Asker": {
    "category": "Piyade / personel",
@@ -5368,7 +5606,8 @@
     1.8,
     20.14
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "TİM Yabancı Asker": {
    "category": "Piyade / personel",
@@ -5387,7 +5626,8 @@
     1.8,
     3.05
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "KISIM Terörist": {
    "category": "Piyade / personel",
@@ -5406,7 +5646,8 @@
     1.76,
     11.78
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "MANGA Terörist": {
    "category": "Piyade / personel",
@@ -5425,7 +5666,8 @@
     1.76,
     5.41
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "TAKIM Terörist": {
    "category": "Piyade / personel",
@@ -5444,7 +5686,8 @@
     1.76,
     20.14
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "TİM Terörist": {
    "category": "Piyade / personel",
@@ -5463,7 +5706,8 @@
     1.76,
     3.05
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Tabancalı Yabancı Asker": {
    "category": "Piyade / personel",
@@ -5481,7 +5725,8 @@
     1.8,
     0.5
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Tabancalı Terörist": {
    "category": "Piyade / personel",
@@ -5499,7 +5744,8 @@
     1.76,
     0.5
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Piyade Tüfekli TSK Personeli": {
    "category": "Piyade / personel",
@@ -5517,7 +5763,8 @@
     1.8,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Piyade Tüfekli Yabancı Asker": {
    "category": "Piyade / personel",
@@ -5535,7 +5782,8 @@
     1.8,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Piyade Tüfekli Terörist": {
    "category": "Piyade / personel",
@@ -5554,7 +5802,8 @@
     1.76,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Makineli Tüfekli TSK Personeli": {
    "category": "Piyade / personel",
@@ -5572,7 +5821,8 @@
     1.8,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Makineli Tüfekli Yabancı Asker": {
    "category": "Piyade / personel",
@@ -5590,7 +5840,8 @@
     1.8,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Makineli Tüfekli Terörist": {
    "category": "Piyade / personel",
@@ -5608,7 +5859,8 @@
     1.76,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "TAS TSK Personeli": {
    "category": "Piyade / personel",
@@ -5626,7 +5878,8 @@
     1.8,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "TAS Yabancı Asker": {
    "category": "Piyade / personel",
@@ -5644,7 +5897,8 @@
     1.8,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "TAS Terörist": {
    "category": "Piyade / personel",
@@ -5662,7 +5916,8 @@
     1.76,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "TAS Timi Yabancı Asker": {
    "category": "Piyade / personel",
@@ -5681,7 +5936,8 @@
     1.8,
     3.65
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "TAS Timi Terörist": {
    "category": "Piyade / personel",
@@ -5700,7 +5956,8 @@
     1.76,
     3.65
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Silahlı Sivil": {
    "category": "Piyade / personel",
@@ -5718,7 +5975,8 @@
     1.78,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Canlı Bomba Terörist": {
    "category": "Piyade / personel",
@@ -5736,7 +5994,8 @@
     1.76,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Silahsız TSK Personeli": {
    "category": "Piyade / personel",
@@ -5754,7 +6013,8 @@
     1.78,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Silahsız Yabancı Asker": {
    "category": "Piyade / personel",
@@ -5772,7 +6032,8 @@
     1.77,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Silahsız Terörist": {
    "category": "Piyade / personel",
@@ -5791,7 +6052,8 @@
     1.76,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Erkek": {
    "category": "Piyade / personel",
@@ -5809,7 +6071,8 @@
     1.78,
     0.59
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Kadın": {
    "category": "Piyade / personel",
@@ -5827,7 +6090,8 @@
     1.66,
     0.55
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Çocuk": {
    "category": "Piyade / personel",
@@ -5845,7 +6109,8 @@
     1.29,
     0.41
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "asker"
   },
   "Sokak Lambası Tip 1": {
    "category": "Yapılar ve nesneler",
@@ -5863,7 +6128,8 @@
     8.32,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Sokak Lambası Tip 2": {
    "category": "Yapılar ve nesneler",
@@ -5881,7 +6147,8 @@
     9.1,
     4.4
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Sokak Lambası Tip 3": {
    "category": "Yapılar ve nesneler",
@@ -5899,7 +6166,8 @@
     4.35,
     0.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Labut": {
    "category": "Yapılar ve nesneler",
@@ -5917,7 +6185,8 @@
     0.84,
     0.23
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Guide": {
    "category": "Yapılar ve nesneler",
@@ -5935,7 +6204,8 @@
     1.76,
     0.64
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Camel": {
    "category": "Yapılar ve nesneler",
@@ -5953,7 +6223,8 @@
     2.44,
     0.86
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "House Type 1": {
    "category": "Yapılar ve nesneler",
@@ -5971,7 +6242,8 @@
     6.54,
     10.87
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "House Type 2": {
    "category": "Yapılar ve nesneler",
@@ -5989,7 +6261,8 @@
     8.76,
     11.9
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "House Type 3": {
    "category": "Yapılar ve nesneler",
@@ -6007,7 +6280,8 @@
     6.36,
     9.32
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "House Type 4": {
    "category": "Yapılar ve nesneler",
@@ -6025,7 +6299,8 @@
     7.56,
     13.47
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "House Type 5": {
    "category": "Yapılar ve nesneler",
@@ -6043,7 +6318,8 @@
     5.98,
     8.87
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Build Type 1": {
    "category": "Yapılar ve nesneler",
@@ -6061,7 +6337,8 @@
     22.2,
     21.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Build Type 2": {
    "category": "Yapılar ve nesneler",
@@ -6079,7 +6356,8 @@
     31.8,
     25.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Build Type 3": {
    "category": "Yapılar ve nesneler",
@@ -6097,7 +6375,8 @@
     56.6,
     21.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Build Type 4": {
    "category": "Yapılar ve nesneler",
@@ -6115,7 +6394,8 @@
     8.52,
     14.64
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Build Type 5": {
    "category": "Yapılar ve nesneler",
@@ -6133,7 +6413,8 @@
     8.9,
     16.47
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Bina Tip 6": {
    "category": "Yapılar ve nesneler",
@@ -6151,7 +6432,8 @@
     16.4,
     37.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Bina Tip 7": {
    "category": "Yapılar ve nesneler",
@@ -6169,7 +6451,8 @@
     23.2,
     35.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Bina Tip 8": {
    "category": "Yapılar ve nesneler",
@@ -6187,7 +6470,8 @@
     15.5,
     24.5
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Bina Tip 9": {
    "category": "Yapılar ve nesneler",
@@ -6205,7 +6489,8 @@
     8.31,
     18.6
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Bina Tip 10": {
    "category": "Yapılar ve nesneler",
@@ -6223,7 +6508,8 @@
     41.4,
     19.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Ev-Yapı Tip 1": {
    "category": "Yapılar ve nesneler",
@@ -6241,7 +6527,8 @@
     5.1,
     12.47
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Ev-Yapı Tip 2": {
    "category": "Yapılar ve nesneler",
@@ -6259,7 +6546,8 @@
     11.1,
     9.47
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Ev-Yapı Tip 3": {
    "category": "Yapılar ve nesneler",
@@ -6277,7 +6565,8 @@
     4.66,
     6.35
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Ev-Yapı Tip 4": {
    "category": "Yapılar ve nesneler",
@@ -6295,7 +6584,8 @@
     10.1,
     14.87
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Ev-Yapı Tip 5": {
    "category": "Yapılar ve nesneler",
@@ -6313,7 +6603,8 @@
     3.3,
     10.4
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Ev-Yapı Tip 6": {
    "category": "Yapılar ve nesneler",
@@ -6331,7 +6622,8 @@
     8.53,
     4.3
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Ev-Yapı Tip 7": {
    "category": "Yapılar ve nesneler",
@@ -6349,7 +6641,8 @@
     17.01,
     7.2
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Ev-Yapı Tip 8": {
    "category": "Yapılar ve nesneler",
@@ -6367,7 +6660,8 @@
     4.96,
     8.64
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Ev-Yapı Tip 9": {
    "category": "Yapılar ve nesneler",
@@ -6385,7 +6679,8 @@
     8.98,
     7.87
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Ev-Yapı Tip 10": {
    "category": "Yapılar ve nesneler",
@@ -6403,7 +6698,8 @@
     19.0,
     31.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Bridge Type 1": {
    "category": "Yapılar ve nesneler",
@@ -6421,7 +6717,8 @@
     6.31,
     9.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Bridge Type 2": {
    "category": "Yapılar ve nesneler",
@@ -6439,7 +6736,8 @@
     6.31,
     8.1
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Bridge Type 3": {
    "category": "Yapılar ve nesneler",
@@ -6457,7 +6755,8 @@
     10.67,
     8.8
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Bush Type 1": {
    "category": "Yapılar ve nesneler",
@@ -6475,7 +6774,8 @@
     1.09,
     2.16
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Bush Type 2": {
    "category": "Yapılar ve nesneler",
@@ -6493,7 +6793,8 @@
     1.21,
     1.72
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Bush Type 3": {
    "category": "Yapılar ve nesneler",
@@ -6511,7 +6812,8 @@
     1.03,
     2.11
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Sandbags": {
    "category": "Yapılar ve nesneler",
@@ -6529,7 +6831,8 @@
     0.83,
     3.71
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Stone Type 1": {
    "category": "Yapılar ve nesneler",
@@ -6547,7 +6850,8 @@
     0.4,
     0.51
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Stone Type 2": {
    "category": "Yapılar ve nesneler",
@@ -6565,7 +6869,8 @@
     0.7,
     0.99
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Stone Type 3": {
    "category": "Yapılar ve nesneler",
@@ -6583,7 +6888,8 @@
     0.93,
     1.45
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Stone Type 4": {
    "category": "Yapılar ve nesneler",
@@ -6601,7 +6907,8 @@
     1.61,
     2.01
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Stone Type 5": {
    "category": "Yapılar ve nesneler",
@@ -6619,7 +6926,8 @@
     1.77,
     4.01
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Stone Type 6": {
    "category": "Yapılar ve nesneler",
@@ -6637,7 +6945,8 @@
     2.61,
     1.3
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Stone Type 7": {
    "category": "Yapılar ve nesneler",
@@ -6655,7 +6964,8 @@
     2.47,
     5.53
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Stone Type 8": {
    "category": "Yapılar ve nesneler",
@@ -6673,7 +6983,8 @@
     0.79,
     2.65
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Stone Type 9": {
    "category": "Yapılar ve nesneler",
@@ -6691,7 +7002,8 @@
     3.72,
     7.26
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Stone Type 10": {
    "category": "Yapılar ve nesneler",
@@ -6709,7 +7021,8 @@
     0.57,
     1.35
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Tank Bridge": {
    "category": "Yapılar ve nesneler",
@@ -6728,7 +7041,8 @@
     0.97,
     3.8
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Tree Baboa": {
    "category": "Yapılar ve nesneler",
@@ -6746,7 +7060,8 @@
     11.84,
     11.57
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Tree Frankincense": {
    "category": "Yapılar ve nesneler",
@@ -6764,7 +7079,8 @@
     3.07,
     4.32
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Tree Palm": {
    "category": "Yapılar ve nesneler",
@@ -6782,7 +7098,8 @@
     9.79,
     6.87
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Tree Papaya": {
    "category": "Yapılar ve nesneler",
@@ -6800,7 +7117,8 @@
     4.32,
     3.21
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Tree Mango": {
    "category": "Yapılar ve nesneler",
@@ -6818,7 +7136,8 @@
     7.31,
     7.11
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Tree Sidr": {
    "category": "Yapılar ve nesneler",
@@ -6836,7 +7155,8 @@
     4.85,
     4.27
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Tunnel": {
    "category": "Yapılar ve nesneler",
@@ -6854,7 +7174,8 @@
     10.55,
     26.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Hasarsız Köprü": {
    "category": "Yapılar ve nesneler",
@@ -6872,7 +7193,8 @@
     6.31,
     9.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Hasarlı Köprü": {
    "category": "Yapılar ve nesneler",
@@ -6890,7 +7212,8 @@
     12.33,
     9.07
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Dikenli Tel": {
    "category": "Yapılar ve nesneler",
@@ -6908,7 +7231,8 @@
     1.7,
     6.06
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Zemin Sisi": {
    "category": "Yapılar ve nesneler",
@@ -6926,7 +7250,8 @@
     1.4,
     8.86
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Kar Seti": {
    "category": "Yapılar ve nesneler",
@@ -6944,7 +7269,8 @@
     1.81,
     10.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Toprak Seti": {
    "category": "Yapılar ve nesneler",
@@ -6962,7 +7288,8 @@
     1.72,
     10.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Ateş Alanı": {
    "category": "Alan / hat",
@@ -6980,7 +7307,8 @@
     2.07,
     10.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "İşaret Fişeği Alanı": {
    "category": "Alan / hat",
@@ -6998,7 +7326,8 @@
     4.66,
     10.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Sis Alanı": {
    "category": "Alan / hat",
@@ -7016,7 +7345,8 @@
     1.88,
     10.35
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Aydınlatma Alanı": {
    "category": "Alan / hat",
@@ -7034,7 +7364,8 @@
     6.55,
     10.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Anti Personel Mayın Alanı": {
    "category": "Alan / hat",
@@ -7052,7 +7383,8 @@
     1.88,
     10.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Anti Tank Mayın Alanı": {
    "category": "Alan / hat",
@@ -7070,7 +7402,8 @@
     1.88,
     10.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Ateş Hattı": {
    "category": "Alan / hat",
@@ -7088,7 +7421,8 @@
     1.88,
     0.69
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "İşaret Fişeği Hattı": {
    "category": "Alan / hat",
@@ -7106,7 +7440,8 @@
     4.36,
     0.9
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Sis Hattı": {
    "category": "Alan / hat",
@@ -7124,7 +7459,8 @@
     1.94,
     1.76
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Aydınlatma Hattı": {
    "category": "Alan / hat",
@@ -7142,7 +7478,8 @@
     5.65,
     1.7
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Anti Personel Mayın Hattı": {
    "category": "Alan / hat",
@@ -7160,7 +7497,8 @@
     1.88,
     1.01
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Anti Tank Mayın Hattı": {
    "category": "Alan / hat",
@@ -7178,7 +7516,8 @@
     1.88,
     1.53
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "El Yapımı Patlayıcı": {
    "category": "Alan / hat",
@@ -7196,7 +7535,8 @@
     0.26,
     0.93
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Obstacle": {
    "category": "Alan / hat",
@@ -7214,7 +7554,8 @@
     1.1,
     7.35
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Ditch": {
    "category": "Alan / hat",
@@ -7232,7 +7573,8 @@
     2.2,
     10.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Engel": {
    "category": "Alan / hat",
@@ -7250,7 +7592,8 @@
     1.0,
     9.9
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Hendek": {
    "category": "Alan / hat",
@@ -7269,7 +7612,8 @@
     2.2,
     10.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Driving Line": {
    "category": "Alan / hat",
@@ -7287,7 +7631,8 @@
     0.03,
     0.7
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Driving Road": {
    "category": "Alan / hat",
@@ -7305,7 +7650,8 @@
     0.04,
     8.8
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Start Point": {
    "category": "Alan / hat",
@@ -7323,7 +7669,8 @@
     4.2,
     6.7
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "End Point": {
    "category": "Alan / hat",
@@ -7341,7 +7688,8 @@
     4.2,
     6.7
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "KBRN Uyarı Alanı": {
    "category": "Alan / hat",
@@ -7359,7 +7707,8 @@
     1.93,
     10.0
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Hat Başlatıcı": {
    "category": "Alan / hat",
@@ -7377,7 +7726,8 @@
     1.99,
     1.8
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Bölge Başlatıcı": {
    "category": "Alan / hat",
@@ -7395,7 +7745,8 @@
     2.0,
     1.91
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Helikopter Hedefi": {
    "category": "Hedefler ve OWNSHIP",
@@ -7413,7 +7764,8 @@
     3.97,
     9.4
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Sütre Gerisindeki Tank Cephe Hedefi": {
    "category": "Hedefler ve OWNSHIP",
@@ -7431,7 +7783,8 @@
     1.95,
     6.5
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Tank Cephe Hedefi": {
    "category": "Hedefler ve OWNSHIP",
@@ -7449,7 +7802,8 @@
     2.32,
     2.3
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Tank Geniş Cephe Hedefi": {
    "category": "Hedefler ve OWNSHIP",
@@ -7467,7 +7821,8 @@
     2.32,
     7.3
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Tank Kule Hedefi": {
    "category": "Hedefler ve OWNSHIP",
@@ -7485,7 +7840,8 @@
     1.23,
     1.9
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ustten"
   },
   "Leopard2A4 UKSS": {
    "category": "Hedefler ve OWNSHIP",
@@ -7519,7 +7875,8 @@
     1.74,
     3.85
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "M60 UKSS": {
    "category": "Hedefler ve OWNSHIP",
@@ -7552,7 +7909,8 @@
     1.72,
     3.66
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "Vuran SarpDual": {
    "category": "Hedefler ve OWNSHIP",
@@ -7578,7 +7936,8 @@
     4.35,
     3.02
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "Vuran SarpMono": {
    "category": "Hedefler ve OWNSHIP",
@@ -7605,7 +7964,8 @@
     4.35,
     3.02
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "ttza"
   },
   "LEO2T": {
    "category": "Hedefler ve OWNSHIP",
@@ -7630,7 +7990,8 @@
     1.74,
     4.08
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "Leopard 2A4": {
    "category": "Hedefler ve OWNSHIP",
@@ -7656,7 +8017,8 @@
     1.74,
     3.85
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "Leopard 1T": {
    "category": "Hedefler ve OWNSHIP",
@@ -7682,7 +8044,8 @@
     1.58,
     3.4
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   },
   "Modernize M60T": {
    "category": "Hedefler ve OWNSHIP",
@@ -7708,7 +8071,8 @@
     1.72,
     3.66
    ],
-   "flat2d": true
+   "flat2d": true,
+   "symbol2d": "tnk"
   }
  }
 }

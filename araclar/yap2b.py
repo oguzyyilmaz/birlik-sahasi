@@ -1,123 +1,166 @@
-"""Basit paketin üstten görünüm SVG'lerinden düz (2B) GLB modeller üretir.
-Her SVG'de govde / kule / silah grupları ayrı dosyaya gider; kule ve silah kendi dönüş noktasına göre yerel koordinatta.
-SVG x -> model +Z (sağ), SVG y -> model -X (ileri yukarıda). Yüzeyler +Y'ye bakar, katmanlar milimetrik yükselir."""
-import json, re, struct, os, math, shutil, sys
+"""2B paket: modelleri harita yüzeyine yatırılmış düz sembollere çevirir (askerî işaret diliyle).
+Araçlar şekil sınıfına göre: TNK dikdörtgen, taktik tekerlekli zırhlı (BTR, BMP) elips + kule, tekerlekli araç düz elips, ZMA baklava, ZPT ev biçimi;
+pulluklu ve köprücü tank, kurtarıcı, istihkam ve uçaksavar için araç işaretlerinden esinlenen ekler. Kule siyah kare, namlu siyah çizgi.
+Askerler: silahına göre "hafif" silah işaretleri (tüfek, makinalı tüfek, tabanca, tanksavar roketatar); silahsız Y figürü. Gruplar birden çok işaret.
+Hava ve deniz araçları sade siluet; yapılar, alanlar ve hedefler basit paketin üstten görünümünden.
+Kullanım: python3 araclar/yap2b.py basit 2b"""
+import json, os, re, sys, math
+sys.path.insert(0, os.path.dirname(__file__))
+from yap2b_ortak import ucgenle, glb_yaz, parca_yap, yollar, boyanir
 KAY, HED = sys.argv[1], sys.argv[2]
 m = json.load(open(os.path.join(KAY, 'manifest.json')))
+BOYA, SIYAH, BEYAZ = '#8b8f73', '#121518', '#f2f2ee'
 
-def lin(h):
-    h = h.lstrip('#'); c = [int(h[i:i+2], 16) / 255 for i in (0, 2, 4)]
-    return [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c]
-def boyanir(h):
-    c = [int(h.lstrip('#')[i:i+2], 16) for i in (0, 2, 4)]; l = sum(c) / 3
-    return l >= 55 and max(c) - min(c) <= 90
+# ---- sınıflar ----
+TNK = set('M60A3,Challenger 2,M1A1,T-72,T-55,T-62,PT-91,M48A5T2,M60T,T-80,T-90,Merkava,T14 Armata,M60 SARP MONO,M60 SARP DUAL,M60 SHARP-SHOOTER,Leopard2A4 UKSS,M60 UKSS,LEO2T,Leopard 2A4,Leopard 1T,Modernize M60T,CGF_T-64,CGF_LEO1A5,CGF_LEO2A6,CGF_M1A2,CGF_ALTAY,CGF_M60TM_FIRAT,CGF_M60TM_VOLKAN'.split(','))
+PULLUK = {'MINE PLOUGH TANK', 'Pulluklu Tank'}; KOPRU = {'TANK WITH SCISSOR BRIDGE', 'Köprücü Tank', 'Armoured Vehicle Launched Bridge'}
+ZMA = set('ZMA-FNSS,ACV300,MARDER-1A3,SABER-25,CGF_ARMORED_COMBAT_VEHICLE,Leonidas-2,OWNSHIP_ZPTZMA,Kaplan Silah Taşıyıcı'.split(','))
+UCAKSAVAR = {'ZSU-23-4'}
+ZPT = set('M113 A1,CGF_M113_A2,GZPT-FNSS,CGF_ADVANCED ARMORED PERSONNEL CARRIER'.split(','))
+TTZA = set('BTR 60,BTR-80,BTR-90,VAB,Mowag Piranha II,PARS,PARS III 8X8,PARS III 8X8 (RUAG),RUAG,BMP-1,BMP-2,BMP-3,BMP-1P,BRDM,AV8,M1126 Stryker,Kobra-1 Keskin,Kobra-2,Cobra 1,Kirpi-2,Kirpi 1,Vuran,Ejder Yalçın,HIZIR,Amazon,Aktan (Zırhlı),Aktan (Zırhsız),Pars Silah Taşıyıcı,CGF_TTZA,CGF_ASKERI_TEKERLEKLI,CGF_90,Humvee,Jeep Comanche,Panhard VBL,Vuran SarpDual,Vuran SarpMono'.split(','))
+OBUS = {'MKE Yavuz T-155'}; KURTAR = {'M-88 Tank Kurtarıcı'}; ISTIHKAM = {'İstihkam Savaş Aracı'}
+AMBUL = {'Ambulans', 'Zırhlı Ambulans'}
 
-def ucgenle(P):  # kulak kesme; P: [(x,y)] basit çokgen
-    n = len(P)
-    if n < 3: return []
-    alan = sum(P[i][0] * P[(i+1) % n][1] - P[(i+1) % n][0] * P[i][1] for i in range(n)) / 2
-    idx = list(range(n)) if alan > 0 else list(range(n))[::-1]
-    def cr(a, b, c): return (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0])
-    def icinde(p, a, b, c): return cr(a, b, p) >= -1e-12 and cr(b, c, p) >= -1e-12 and cr(c, a, p) >= -1e-12
-    T = []; g = 0
-    while len(idx) > 3 and g < 10000:
-        g += 1; k = len(idx); kesildi = False
-        for i in range(k):
-            a, b, c = idx[i-1], idx[i], idx[(i+1) % k]
-            if cr(P[a], P[b], P[c]) <= 1e-12: continue
-            if any(icinde(P[j], P[a], P[b], P[c]) for j in idx if j not in (a, b, c)): continue
-            T.append((a, b, c)); idx.pop(i); kesildi = True; break
-        if not kesildi: break
-    if len(idx) == 3: T.append(tuple(idx))
-    elif len(idx) > 3: T += [(idx[0], idx[i], idx[i+1]) for i in range(1, len(idx) - 1)]
-    return T
+def sinif(ad, v, kat):
+    for k, S in (('pulluk', PULLUK), ('kopru', KOPRU), ('tnk', TNK), ('zma', ZMA), ('usv', UCAKSAVAR), ('zpt', ZPT), ('ttza', TTZA), ('obus', OBUS), ('kurtar', KURTAR), ('istihkam', ISTIHKAM)):
+        if ad in S: return k
+    if kat in ('Kara araçları', 'Araçlar') or ad.startswith('CGF_') and kat == 'Araçlar': return 'amb' if ad in AMBUL else 'teker'
+    if kat == 'Piyade / personel': return 'asker'
+    if kat == 'Hava araçları': return 'hava'
+    if kat == 'Deniz araçları': return 'deniz'
+    return None
 
-def yollar(g):  # [(renk, saydamlık, [(x,y)])]
-    o = []
-    for p in re.finditer(r'<path([^>]*)/?>', g):
-        a = p.group(1); f = re.search(r'fill="([^"]+)"', a); d = re.search(r' d="([^"]+)"', a); op = re.search(r'fill-opacity="([^"]+)"', a) or re.search(r' opacity="([^"]+)"', a)
-        if not f or not d or f.group(1) == 'none': continue
-        nk = [tuple(map(float, x)) for x in re.findall(r'[ML]\s*(-?[\d.]+)[ ,](-?[\d.]+)', d.group(1))]
-        if len(nk) > 1 and abs(nk[0][0] - nk[-1][0]) < 1e-6 and abs(nk[0][1] - nk[-1][1]) < 1e-6: nk.pop()
-        o.append((f.group(1).lower(), float(op.group(1)) if op else 1.0, nk))
-    return o
+# ---- çizim yardımcıları (SVG koordinatı: x sağ, y geri; ileri -y; birim metre) ----
+def dik(x0, y0, x1, y1): return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+def elips(cx, cy, rx, ry, n=40): return [(cx + rx * math.sin(2 * math.pi * i / n), cy - ry * math.cos(2 * math.pi * i / n)) for i in range(n)]
+def serit(a, b, w):
+    dx, dy = b[0] - a[0], b[1] - a[1]; L = math.hypot(dx, dy) or 1; ox, oy = -dy / L * w / 2, dx / L * w / 2
+    return [(a[0] + ox, a[1] + oy), (b[0] + ox, b[1] + oy), (b[0] - ox, b[1] - oy), (a[0] - ox, a[1] - oy)]
+def ucgen(a, b, c): return [a, b, c]
+def svg_grup(P): return ''.join(f'<path fill="{r}"{f" fill-opacity=\"{al}\"" if al < 1 else ""} d="M ' + ' L '.join(f'{x:.4f} {y:.4f}' for x, y in nk) + ' Z"/>' for r, al, nk in P)
 
-def glb_yaz(ad, parcalar, dosya):
-    """parcalar: [(malzeme_adi, renk_lin, alfa, [pos...], [idx...])] -> tek düğümlü GLB"""
-    bin_ = bytearray(); acc = []; bv = []; prims = []; mats = []
-    def ekle(veri, tip, hedef):
-        while len(bin_) % 4: bin_.append(0)
-        o = len(bin_); bin_.extend(veri); bv.append({'buffer': 0, 'byteOffset': o, 'byteLength': len(veri), 'target': hedef}); return len(bv) - 1
-    for mi, (mad, c, al, P, I) in enumerate(parcalar):
-        if not I: continue
-        xs, ys, zs = P[0::3], P[1::3], P[2::3]
-        pv = ekle(struct.pack('<%df' % len(P), *P), 0, 34962); nv = ekle(struct.pack('<%df' % len(P), *([0, 1, 0] * (len(P) // 3))), 0, 34962); iv = ekle(struct.pack('<%dI' % len(I), *I), 0, 34963)
-        acc += [{'bufferView': pv, 'componentType': 5126, 'count': len(P) // 3, 'type': 'VEC3', 'min': [min(xs), min(ys), min(zs)], 'max': [max(xs), max(ys), max(zs)]},
-                {'bufferView': nv, 'componentType': 5126, 'count': len(P) // 3, 'type': 'VEC3'}, {'bufferView': iv, 'componentType': 5125, 'count': len(I), 'type': 'SCALAR'}]
-        mt = {'name': mad, 'pbrMetallicRoughness': {'baseColorFactor': c + [al], 'metallicFactor': 0, 'roughnessFactor': .95}, 'doubleSided': True}
-        if al < .999: mt['alphaMode'] = 'BLEND'
-        mats.append(mt); prims.append({'attributes': {'POSITION': len(acc) - 3, 'NORMAL': len(acc) - 2}, 'indices': len(acc) - 1, 'material': len(mats) - 1})
-    if not prims:  # boş parça: görünmez tek üçgen
-        return glb_yaz(ad, [('bos', [0, 0, 0], .0, [0, 0, 0, .001, 0, 0, 0, 0, .001], [0, 2, 1])], dosya)
-    j = {'asset': {'version': '2.0', 'generator': 'birlik-sahasi yap2b'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'name': ad, 'mesh': 0}], 'meshes': [{'primitives': prims}],
-         'materials': mats, 'accessors': acc, 'bufferViews': bv, 'buffers': [{'byteLength': len(bin_)}]}
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4); bin_ += b'\0' * (-len(bin_) % 4)
-    out = struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(bin_)) + struct.pack('<II', len(js), 0x4E4F534A) + js + struct.pack('<II', len(bin_), 0x004E4942) + bytes(bin_)
-    os.makedirs(os.path.dirname(dosya), exist_ok=True); open(dosya, 'wb').write(out); return len(out)
+def kule_namlu(px, py, kare, nl, nw, cift=False):
+    """kule merkezi (px,py); kare kenarı; namlu kule merkezinden nl metre ileri"""
+    P = [(SIYAH, 1, dik(px - kare / 2, py - kare / 2, px + kare / 2, py + kare / 2))]
+    for dx in ((-nw * .9, nw * .9) if cift else (0,)): P.append((SIYAH, 1, dik(px + dx - nw / 2, py - nl, px + dx + nw / 2, py)))
+    return P
 
-def parca_yap(grup, pivot, taban, cizgi_w, boya_rengi):
-    """SVG grubunu düz katmanlara çevirir: dolgu çokgenleri ve ince koyu kenar şeritleri"""
-    kova = {}; y = taban; adim = .004
-    def kv(mad, c, al): return kova.setdefault((mad, round(al, 3)), (mad, c, al, [], []))
-    for renk, al, nk in yollar(grup):
-        if len(nk) < 3: continue
-        mad = 'boya' if renk == boya_rengi else 'renk_' + renk.lstrip('#'); k = kv(mad, lin(renk), al)
-        P2 = [(x - pivot[0], yy - pivot[1]) for x, yy in nk]
-        b0 = len(k[3]) // 3
-        for x, yy in P2: k[3].extend([-yy, y, x])  # model X = -svg y, Z = svg x
-        for a, b, c in ucgenle(P2):  # +Y'ye bakan yön: XZ'de saat yönü (yukarıdan bakınca)
-            A, B, C = [(-P2[i][1], P2[i][0]) for i in (a, b, c)]
-            cr = (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0])
-            k[4].extend([b0 + a, b0 + c, b0 + b] if cr > 0 else [b0 + a, b0 + b, b0 + c])
-        # kenar şeridi
-        if cizgi_w > 0:
-            kc = kv('cizgi', lin('#15181a'), 1.0); n = len(P2)
-            for i in range(n):
-                (x1, y1), (x2, y2) = P2[i], P2[(i + 1) % n]; dx, dy = x2 - x1, y2 - y1; L = math.hypot(dx, dy)
-                if L < 1e-9: continue
-                ox, oy = -dy / L * cizgi_w / 2, dx / L * cizgi_w / 2; b1 = len(kc[3]) // 3
-                for px, py in ((x1 + ox, y1 + oy), (x2 + ox, y2 + oy), (x2 - ox, y2 - oy), (x1 - ox, y1 - oy)): kc[3].extend([-py, y + adim / 2, px])
-                kc[4].extend([b1, b1 + 1, b1 + 2, b1, b1 + 2, b1 + 3, b1, b1 + 2, b1 + 1, b1, b1 + 3, b1 + 2])
-        y += adim
-    return list(kova.values()), y
+def arac(ad, v, k):
+    """gövde, kule ve silah dosyalarına giden çokgenler: {'body':[...], 'turret':[...], 'gun':[...]} ve dönüş noktaları"""
+    Ls, _, Ws = v.get('detailedSize_LHW_m') or v.get('bodySize_LHW_m') or [6, 2, 3]; L, W = Ls, Ws
+    f = v['files']; tp = v.get('turretPivot') or [0, 0, 0]; gp = v.get('gunPivot') or [0, 0, 0]
+    kp = (tp[2], -tp[0])                                    # kule dönüş noktası (svg)
+    gpa = (kp[0] + gp[2], kp[1] - gp[0]) if v.get('gunParent') == 'turret' else (gp[2], -gp[0])  # silah dönüş noktası (svg, mutlak)
+    kare = min(W, L) * .6; nw = max(.14, W * .1); onu = -L / 2
+    G = []; Tt = []; Gn = []
+    if k in ('tnk', 'pulluk', 'kopru', 'kurtar', 'istihkam'): G.append((BOYA, 1, dik(-W / 2, -L / 2, W / 2, L / 2)))
+    elif k in ('ttza', 'teker', 'amb', 'obus'): G.append((BOYA, 1, elips(0, 0, W / 2, L / 2)))
+    elif k in ('zma', 'usv'): G.append((BOYA, 1, [(0, -L / 2), (W * .62, 0), (0, L / 2), (-W * .62, 0)]))
+    elif k == 'zpt': G.append((BOYA, 1, [(0, -L / 2), (W / 2, -L * .1), (W / 2, L / 2), (-W / 2, L / 2), (-W / 2, -L * .1)]))
+    # kule ve namlu: kule dosyası varsa ona, yoksa silah dosyasına, o da yoksa gövdeye
+    silahli = k in ('tnk', 'pulluk', 'zma', 'usv', 'ttza', 'obus') and (f.get('turret') or f.get('gun') or k in ('pulluk',))
+    if silahli:
+        nl_ek = L * (.55 if k == 'obus' else .32); cift = k == 'usv'
+        if f.get('turret'):
+            c = kp; nl = (c[1] - onu) + nl_ek
+            if f.get('gun'):  # kule kare, namlu silah dosyasında
+                Tt += kule_namlu(c[0], c[1], kare, 0, nw)[:1]; Gn += kule_namlu(gpa[0], gpa[1], 0, (gpa[1] - onu) + nl_ek, nw, cift)[1:]
+            else: Tt += kule_namlu(c[0], c[1], kare, nl, nw, cift)
+        elif f.get('gun'):
+            c = gpa; Gn += kule_namlu(c[0], c[1], kare * (.8 if k == 'ttza' else 1), (c[1] - onu) + nl_ek, nw, cift)
+        else:
+            G += kule_namlu(0, L * .05, kare, (L * .05 - onu) + nl_ek, nw, cift)
+    if k == 'pulluk':  # öne iki pulluk çubuğu, ortada namlu boşluğu
+        t = L * .07; y0 = onu - t * 1.6
+        G += [(SIYAH, 1, dik(-W * .66, y0, -W * .2, y0 + t)), (SIYAH, 1, dik(W * .2, y0, W * .66, y0 + t))]
+    if k == 'kopru':  # önde köprü çubuğu ve makaslı köprü işareti
+        t = L * .07; G.append((SIYAH, 1, dik(-W * .25, onu - t * .5, W * .25, onu + t * .5))); w = W * .07
+        for s in (-1, 1):
+            a, b, c, d = (s * W * .32, -L * .3), (s * W * .1, -L * .08), (s * W * .1, L * .08), (s * W * .32, L * .3)
+            G += [(SIYAH, 1, serit(a, b, w)), (SIYAH, 1, serit(b, c, w)), (SIYAH, 1, serit(c, d, w))]
+    if k == 'istihkam':  # ön dozer bıçağı
+        t = L * .08; G.append((SIYAH, 1, dik(-W * .6, onu - t * 1.5, W * .6, onu - t * .5)))
+    if k == 'kurtar':  # kurtarma vinci: ortadan öne kol ve kanca
+        w = W * .08; G += [(SIYAH, 1, serit((0, L * .15), (0, -L * .42), w)), (SIYAH, 1, serit((-W * .18, -L * .42), (W * .18, -L * .42), w))]
+    if k == 'amb':
+        a = min(W, L) * .32; G += [(BEYAZ, 1, dik(-a * .22, -a, a * .22, a)), (BEYAZ, 1, dik(-a, -a * .22, a, a * .22))]
+    return {'body': G, 'turret': Tt, 'gun': Gn}, kp, gpa
 
-TAB = {'body': .32, 'turret': .14, 'gun': .1}   # gövde zeminden, kule gövdenin, silah ebeveyninin üstünde
-yazilan = {}; m2 = json.loads(json.dumps(m)); topl = 0
-for bol in ('types', 'names'):
+# ---- askerler: silah işaretleri, 2 m boyunda, ileri yukarı ----
+def isaret(tur, cx, cy, h=2.0):
+    w = h * .09; tepe = cy - h / 2; dip = cy + h / 2; ok = h * .18; P = []
+    def ok_ucu(y): return (BOYA, 1, ucgen((cx, y - ok * .1), (cx + ok * .55, y + ok), (cx - ok * .55, y + ok)))
+    if tur == 'silahsiz':  # Y figürü: gövde çizgisi, iki bacak
+        orta = cy + h * .12; P += [(BOYA, 1, serit((cx, tepe), (cx, orta), w * 1.2)), (BOYA, 1, serit((cx, orta), (cx - h * .3, dip), w * 1.2)), (BOYA, 1, serit((cx, orta), (cx + h * .3, dip), w * 1.2)), (BOYA, 1, elips(cx, tepe, w * 1.4, w * 1.4, 16))]
+        return P
+    if tur == 'tabanca': tepe = cy - h * .25
+    P += [(BOYA, 1, serit((cx, tepe + ok * .8), (cx, dip), w * 1.2)), ok_ucu(tepe)]
+    if tur == 'mt': P.append((BOYA, 1, serit((cx - h * .2, cy + h * .05), (cx + h * .2, cy + h * .05), w)))
+    if tur == 'tas':  # tanksavar roketatar: ok ucunun altında geniş bir şapka (^) ve altta kısa çizgi
+        y = cy - h * .02; P += [(BOYA, 1, serit((cx - h * .26, y + h * .2), (cx, y), w)), (BOYA, 1, serit((cx, y), (cx + h * .26, y + h * .2), w)), (BOYA, 1, serit((cx - h * .16, dip - h * .12), (cx + h * .16, dip - h * .12), w))]
+    if tur == 'bomba': P.append((SIYAH, 1, elips(cx, cy + h * .1, h * .17, h * .17, 20)))
+    return P
+def asker(ad):
+    a = ad.lower(); n = 5 if a.startswith('kisim') or a.startswith('kısım') else 4 if a.startswith('takim') or a.startswith('takım') else 3 if a.startswith('manga') else 2 if a.startswith('ti̇m') or a.startswith('tim') or 'timi' in a else 1
+    tur = ('silahsiz' if any(s in a for s in ('silahsız', 'unarmed', 'civilian', 'erkek', 'kadın', 'çocuk')) else 'bomba' if 'bomba' in a else 'tas' if 'tas' in a.split() or 'tas timi' in a else
+           'mt' if 'makineli' in a or 'machine' in a or 'type 2' in a else 'tabanca' if 'tabanca' in a else 'tufek')
+    h = 1.3 if 'çocuk' in a else 2.0; ara = h * (.75 if tur == 'tas' else .55); P = []
+    for i in range(n): P += isaret(tur, (i - (n - 1) / 2) * ara, 0, h)
+    return P, tur, n
+
+# ---- hava ve deniz: sade siluetler ----
+def hava(ad, v):
+    L, _, W = v.get('detailedSize_LHW_m') or [10, 3, 10]; a = ad.lower(); P = []
+    if any(s in a for s in ('heli', 'mi ', 'mi-', 'ah', 'lynx', 'nh90', 'atak', 'kamov', 'cobra', 'blackhawk', 'chinook', 'k-50')):
+        r = max(L, W) * .5; P += [(BOYA, 1, elips(0, -L * .12, W * .12 + .5, L * .3)), (BOYA, 1, serit((0, 0), (0, L * .5), max(.25, L * .05))), (BOYA, .28, elips(0, -L * .12, r, r, 48))]
+        P += [(SIYAH, 1, serit((-r * .95, -L * .12), (r * .95, -L * .12), max(.12, r * .03))), (SIYAH, 1, serit((0, -L * .12 - r * .95), (0, -L * .12 + r * .95), max(.12, r * .03)))]
+    elif any(s in a for s in ('drone', 'fpv', 'bombalı', 'serçe')):
+        r = max(L, W) * .5; w = max(.04, r * .12)
+        for s1 in (-1, 1):
+            for s2 in (-1, 1): P += [(BOYA, 1, serit((0, 0), (s1 * r * .7, s2 * r * .7), w)), (SIYAH, 1, elips(s1 * r * .7, s2 * r * .7, r * .28, r * .28, 18))]
+        P.append((BOYA, 1, elips(0, 0, r * .25, r * .25, 18)))
+    elif 'paramotor' in a:
+        P += [(BOYA, 1, elips(0, 0, W / 2, L * .2)), (SIYAH, 1, elips(0, L * .2, .3, .3, 16))]
+    else:  # uçak: gövde, kanat, kuyruk
+        fw = max(.5, W * .1); uav = any(s in a for s in ('iha', 'uav', 'predator', 'heron', 'anka', 'bayraktar', 'keşif'))
+        P += [(BOYA, 1, [(0, -L / 2), (fw / 2, -L * .36), (fw / 2, L / 2), (-fw / 2, L / 2), (-fw / 2, -L * .36)])]
+        if uav: P += [(BOYA, 1, dik(-W / 2, -L * .08, W / 2, L * .06)), (BOYA, 1, dik(-W * .16, L * .38, W * .16, L * .46))]
+        else: P += [(BOYA, 1, [(0, -L * .2), (W / 2, L * .18), (W / 2, L * .26), (0, L * .14), (-W / 2, L * .26), (-W / 2, L * .18)]), (BOYA, 1, [(0, L * .32), (W * .2, L * .47), (-W * .2, L * .47)])]
+    return P
+def deniz(ad, v):
+    L, _, W = v.get('detailedSize_LHW_m') or [60, 10, 10]
+    return [(BOYA, 1, [(0, -L / 2), (W / 2, -L * .25), (W / 2, L / 2), (-W / 2, L / 2), (-W / 2, -L * .25)]), (SIYAH, 1, dik(-W * .22, -L * .1, W * .22, L * .2))]
+
+# ---- yazım ----
+TAB = .32; yazilan = {}; m2 = json.loads(json.dumps(m)); topl = 0; say = {}
+kul = {v['files']['body'] for v in m['names'].values()}
+for bol in ('names', 'types'):
     for ad, v in m[bol].items():
-        ik = v.get('icon')
-        if not ik: continue
-        svg = open(os.path.join(KAY, ik['svg'])).read()
-        G = {g.group(1): (g.group(3), tuple(map(float, g.group(2).split()))) for g in re.finditer(r'<g id="(\w+)" data-pivot="([^"]+)"[^>]*>(.*?)</g>', svg, re.S)}
-        sw = float((re.search(r'stroke-width="([\d.]+)"', svg) or [0, '.05'])[1]) * .9
-        # gövdedeki en geniş boyanabilir renk takım rengine boyanır
-        def boya_bul(gid):
-            alanlar = {}
-            for renk, al, nk in yollar(G.get(gid, ('', ()))[0]):
-                if boyanir(renk) and len(nk) > 2: alanlar[renk] = alanlar.get(renk, 0) + abs(sum(nk[i][0] * nk[(i+1) % len(nk)][1] - nk[(i+1) % len(nk)][0] * nk[i][1] for i in range(len(nk)))) / 2
-            return max(alanlar, key=alanlar.get) if alanlar else None
-        e = m2[bol][ad]
-        for parca, gid in (('body', 'govde'), ('turret', 'kule'), ('gun', 'silah')):
-            f = v['files'].get(parca)
-            if not f or f in yazilan: continue
-            grup, piv = G.get(gid, ('', (0, 0)))
-            if parca == 'body': piv = (0, 0)
-            k, _ = parca_yap(grup, piv, TAB['body'] if parca == 'body' else 0.0, sw, boya_bul(gid))
-            topl += glb_yaz(os.path.splitext(os.path.basename(f))[0], k, os.path.join(HED, f)); yazilan[f] = 1
-        # dönüş noktaları düz modele göre: yükseklikler katman katman
-        if v.get('turretPivot'): e['turretPivot'] = [v['turretPivot'][0], TAB['body'] + .07, v['turretPivot'][2]]
-        if v.get('gunPivot'): e['gunPivot'] = [v['gunPivot'][0], (TAB['turret'] if v.get('gunParent') == 'turret' else TAB['body'] + .1), v['gunPivot'][2]]
-        e.pop('icon', None); e['flat2d'] = True
-m2['_conventions']['flat2d'] = '2B paket: basit paketin ustten gorunum cizimleri duz model olarak; ayni dosya adlari, kule ve silah donus noktalari; yuzeyler +Y bakar, govde zeminden 0.32 m yukarida'
+        kat = v.get('category') or ('Hava araçları' if v['files']['body'].startswith('hava') else 'Araçlar')
+        k = sinif(ad, v, kat); e = m2[bol][ad]; f = v['files']; say[k or 'resim'] = say.get(k or 'resim', 0) + 1
+        sw = .05
+        if k in ('tnk', 'pulluk', 'kopru', 'zma', 'usv', 'zpt', 'ttza', 'teker', 'amb', 'obus', 'kurtar', 'istihkam'):
+            P, kp, gpa = arac(ad, v, k)
+            for parca, piv in (('body', (0, 0)), ('turret', kp), ('gun', gpa)):
+                if f.get(parca) and f[parca] not in yazilan:
+                    kk, _ = parca_yap(svg_grup(P[parca]), piv, TAB if parca == 'body' else 0, sw, BOYA); topl += glb_yaz(os.path.splitext(os.path.basename(f[parca]))[0], kk, os.path.join(HED, f[parca])); yazilan[f[parca]] = 1
+        elif k in ('asker', 'hava', 'deniz'):
+            P = asker(ad)[0] if k == 'asker' else hava(ad, v) if k == 'hava' else deniz(ad, v)
+            for parca in ('body', 'turret', 'gun'):
+                if f.get(parca) and f[parca] not in yazilan:
+                    kk, _ = parca_yap(svg_grup(P if parca == 'body' else []), (0, 0), TAB if k != 'hava' else TAB + .1, sw * (.5 if k == 'asker' else 1), BOYA); topl += glb_yaz(os.path.splitext(os.path.basename(f[parca]))[0], kk, os.path.join(HED, f[parca])); yazilan[f[parca]] = 1
+        else:  # yapı, alan, hedef: basit paketin üstten görünümü
+            ik = v.get('icon')
+            if ik:
+                svg = open(os.path.join(KAY, ik['svg'])).read()
+                G = {g.group(1): (g.group(3), tuple(map(float, g.group(2).split()))) for g in re.finditer(r'<g id="(\w+)" data-pivot="([^"]+)"[^>]*>(.*?)</g>', svg, re.S)}
+                for parca, gid in (('body', 'govde'), ('turret', 'kule'), ('gun', 'silah')):
+                    if f.get(parca) and f[parca] not in yazilan:
+                        grup, piv = G.get(gid, ('', (0, 0)))
+                        kk, _ = parca_yap(grup, (0, 0) if parca == 'body' else piv, TAB if parca == 'body' else 0, .045, None); topl += glb_yaz(os.path.splitext(os.path.basename(f[parca]))[0], kk, os.path.join(HED, f[parca])); yazilan[f[parca]] = 1
+        if v.get('turretPivot'): e['turretPivot'] = [v['turretPivot'][0], TAB + .07, v['turretPivot'][2]]
+        if v.get('gunPivot'): e['gunPivot'] = [v['gunPivot'][0], (.14 if v.get('gunParent') == 'turret' else TAB + .1), v['gunPivot'][2]]
+        e.pop('icon', None); e['flat2d'] = True; e['symbol2d'] = k or 'ustten'
+m2['_conventions']['flat2d'] = '2B paket: harita yuzeyine yatirilmis duz semboller (TNK dikdortgen, TTZA elips, ZMA baklava, ZPT ev, tekerlekli elips; askerler silah isaretiyle). Ayni dosya adlari, kule ve silah donus noktalari; yuzeyler +Y bakar.'
 json.dump(m2, open(os.path.join(HED, 'manifest.json'), 'w'), ensure_ascii=False, indent=1)
-print(len(yazilan), 'dosya', topl // 1000, 'KB')
+print(len(yazilan), 'dosya', topl // 1000, 'KB', say)
