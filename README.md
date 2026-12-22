@@ -11,10 +11,14 @@ Oyun: https://oguzyyilmaz.github.io/birlik-sahasi/v5/ (önceki sürümler: `v2/`
 - Hareket: klavye okları ya da ekrandaki oklar. Kule: Q ve E.
 - Seçili birliğin yanındaki yüzen panel gövde, kule ve silah yönünü ve hasarını ayrı ayrı değiştirir.
 - Hasarlı ya da imha olan parça içi boş ve saydam çizilir, çalışmaz. Opaklık ve kilit, görünüm ayarlarından değişir.
+- **Model indir** (`indir/`): ayrıntılı ve basit paketten modelleri tek tek seç ya da hızlı indir: tümü, tankların tümü, basitlerin tümü, listede görünenler (kategori ve arama filtresiyle). Sürüm: ayrıntılı, basit ya da ikisi; basit pakete PNG ve SVG ikonlar eklenebilir. Zip tarayıcıda hazırlanır, içinde seçilen modellere göre süzülmüş `manifest.json` bulunur. Doğrudan bağlantı: `indir/?kat=tank&surum=bas`.
+- **Basit modeller** (`basit/`): aynı 288 modelin az üçgenli sürümü, aynı dosya adları, eksenler ve pivotlar; her model için üstten görünüm ikonu (`ikon_png/`, `ikon_svg/`). 3B sahada görünüm ayarlarından ya da `?basit=1` ile açılır.
 
 | Dosya | Görev |
 | --- | --- |
 | `modeller/` | GLB paketi ve `manifest.json`. Menü, kule ve silah montaj noktaları bu dosyadan kurulur. |
+| `basit/` | Basit GLB paketi, ikonlar ve `manifest.json` |
+| `indir/` | Model indirme sayfası; `boyut.json` dosya boyutlarını tutar |
 | `glb.js` | GLB okuyucu ve kenar çizgileri |
 | `cizim.js` | WebGL2 çizimi |
 | `harita.js` | Cesium haritası kipi: uydu görüntüsü, arazi yüksekliği, koordinat okuma |
