@@ -1151,7 +1151,7 @@
     "gun": "kara/CGF_AKTAN_ARMORED_Gun.glb"
    },
    "gunPivot": [
-    3.18,
+    1.2,
     0.42000000000000004,
     0.0
    ],
@@ -1168,8 +1168,7 @@
     3.15
    ],
    "flat2d": true,
-   "symbol2d": "teker",
-   "symbol2d_alt": "zırhlı"
+   "symbol2d": "teker"
   },
   "CGF_AKTAN_UNARMORED": {
    "kind": "gun",
@@ -2189,8 +2188,7 @@
     3.1
    ],
    "flat2d": true,
-   "symbol2d": "teker",
-   "symbol2d_alt": "zırhlı"
+   "symbol2d": "teker"
   },
   "CGF_KURTARICI": {
    "kind": "body",
@@ -3527,7 +3525,7 @@
     "gun": "kara/CGF_AKTAN_ARMORED_Gun.glb"
    },
    "gunPivot": [
-    3.18,
+    1.2,
     0.42000000000000004,
     0.0
    ],
@@ -4962,8 +4960,7 @@
     3.35
    ],
    "flat2d": true,
-   "symbol2d": "teker",
-   "symbol2d_alt": "zırhlı"
+   "symbol2d": "teker"
   },
   "Zırhlı Ambulans": {
    "category": "Kara araçları",

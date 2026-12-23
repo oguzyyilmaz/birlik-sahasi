@@ -23,7 +23,7 @@ function katalog(m) { // manifest.json'dan menüdeki bütün unsurları kurar
 const DUR = ['Sağlam', 'Hasarlı', 'İmha'], DURP = ['Sağlam', 'Yaralı', 'Etkisiz'], PAKET = (p => p.get('paket') === '2b' ? '2b' : p.get('paket') === 'basit' || p.get('basit') === '1' ? 'basit' : '')(new URLSearchParams(location.search)), BASIT = PAKET === 'basit', IKI = PAKET === '2b', YOL = IKI ? '2b/' : BASIT ? 'basit/' : 'modeller/';
 // Bir düğümün görevi: hangi hasar alanına bağlı, hangi eksende kendi döner
 const ROL = (t, ad) => /^Top/.test(ad) ? { p: 'kd', a: 'k' } : /YakinSavunma|RAM/.test(ad) ? { p: 'sd', a: 's' } : /Radar/.test(ad) ? { p: 'gd', e: 'y', v: 1.6 } : /TailRotor/.test(ad) ? { p: 'rd', e: 'z', v: 22 } : /Prop/.test(ad) ? { p: 'rd', e: 'x', v: 20 } : { p: 'rd', e: 'y', v: /Lower|Arka/.test(ad) ? -14 : 14 };
-const RENK = [[-1, 0, 0], [.24, .36, .50], [.52, .24, .20], [.24, .44, .25]], CSS = ['#a9ad8a', '#6f8fb8', '#b86e5c', '#6fa56f']; // mavi dost: çelik mavisi, kırmızı düşman: kiremit, yeşil tarafsız (göz yormayan, askerî tonlar)
+const RENK = [[-1, 0, 0], [0, .66, .86], [.91, .19, .16], [.12, .69, .23]], CSS = ['#a9ad8a', '#00a8dc', '#e8302a', '#1faf3a']; // dost mavi, düşman kırmızı, tarafsız yeşil: net ve opak (NATO sembol renklerine yakın)
 const N = a => ((a % 360) + 360) % 360, RAD = Math.PI / 180, dar = () => innerWidth <= 700, yavas = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let S = [], sec = null, taraf = 0, opak = .6, opakI = .1, kilit = true, no = 1, kirli = true, rotor = 0, zaman = 0, geri = null, tutulan = null, panYer = null;
 let V; try { V = HRT ? new CesiumCizim($('gl')) : new Cizim($('gl')); } catch (e) { $('yukM').textContent = 'Bu tarayıcı WebGL2 açamadı. Güncel bir tarayıcıyla dene.'; $('yukP').hidden = true; throw e; }
@@ -34,7 +34,7 @@ const bul = () => S.find(u => u.id === sec);
 /* ---- kayıt ---- */
 const ONIZ = new URLSearchParams(location.search).get('onizle'); // indirme sayfasından tek model önizlemesi: kayıtlı sahneye dokunmaz
 let kz; const kaydet = () => { kirli = true; if (ONIZ) return; clearTimeout(kz); kz = setTimeout(() => { try { localStorage.setItem(ANAHTAR, JSON.stringify({ S, sec, opak, opakI, kilit, ok: 2 })); } catch {} }, 300); };
-const ornek = () => [['CGF_ALTAY', 0, 0, 0, 35, 40], ['Leopard 2A4', 0, -16, -3, 20, 60, 0, 1], ['M1A1', 0, 16, 5, 350, 330, 1], ['CGF_M60TM_VOLKAN', 0, -4, 18, 20, 20], ['Kirpi-2', 0, -22, 16, 30, 0], ['MANGA TSK Personeli', 0, 9, 12, 30, 0], ['T14 Armata', 2, -8, -34, 190, 25, 0, 2], ['T-90', 2, 12, -32, 215, 310, 2, 2], ['ZSU-23-4', 2, 33, -30, 200, 0], ['MKE Yavuz T-155', 0, -38, 10, 30, 340], ['T-129 ATAK', 0, 30, -8, 10, 0], ['House Type 2', 0, -38, -40, 0, 0], ['Tree Sidr', 0, -24, -46, 0, 0], ['Tree Sidr', 0, 46, -46, 70, 0], ['Fırkateyn', 0, 40, -160, 80, 0]].filter(x => TUR[x[0]] && !(HRT && /House|Tree|Fırka/.test(x[0]))).map(([t, f, x, z, g, k, gd = 0, kd = 0]) => yeni({ t, f, x, z, g, k, gd, kd }));
+const ornek = () => [['CGF_ALTAY', 0, 0, 0, 35, 40], ['Leopard 2A4', 0, -16, -3, 20, 60, 0, 1], ['M1A1', 0, 16, 5, 350, 330, 1], ['CGF_M60TM_VOLKAN', 0, -4, 18, 20, 20], ['Kirpi-2', 0, -22, 16, 30, 0], ['MANGA TSK Personeli', 0, 9, 12, 30, 0], ['T14 Armata', 2, -8, -34, 190, 25, 0, 1], ['T-90', 2, 12, -32, 215, 310, 2, 1], ['ZSU-23-4', 2, 33, -30, 200, 0], ['MKE Yavuz T-155', 0, -38, 10, 30, 340], ['T-129 ATAK', 0, 30, -8, 10, 0], ['House Type 2', 0, -38, -40, 0, 0], ['Tree Sidr', 0, -24, -46, 0, 0], ['Tree Sidr', 0, 46, -46, 70, 0], ['Fırkateyn', 0, 40, -160, 80, 0]].filter(x => TUR[x[0]] && !(HRT && /House|Tree|Fırka/.test(x[0]))).map(([t, f, x, z, g, k, gd = 0, kd = 0]) => yeni({ t, f, x, z, g, k, gd, kd }));
 const yeni = u => ({ id: no++, t: '', f: 0, x: 0, z: 0, g: 0, k: 0, s: 0, gd: 0, kd: 0, sd: 0, rd: 0, ...u });
 
 /* ---- modelleri gerektikçe yükleme ---- */
@@ -63,7 +63,7 @@ function seci(id) { sec = id; panel(); kirli = true; }
 
 /* ---- panel ---- */
 const OK = { sol: 'M4 3v6h6M4.5 9a8 8 0 1 1-1 5', sag: 'M18 3v6h-6M17.5 9a8 8 0 1 0 1 5' }, svg = (d, n = 22) => `<svg width="${n}" height="${n}" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-const SATIR = [['g', 'gd'], ['k', 'kd'], ['s', 'sd'], ['r', 'rd']];
+const SATIR = [['g', 'gd'], ['k', 'kd'], ['s', 'sd'], ['r', 'rd']], IKIDUR = ['kd', 'sd']; // kule ve silahın imha durumu yok
 $('pR').innerHTML = SATIR.map(([a, d]) => `<div class="par" id="par-${a}" data-a="${a}" data-p="${d}"><div class="s"><b></b><button data-y="-15">${svg(OK.sol)}</button><output></output><button data-y="15">${svg(OK.sag)}</button></div><div class="hs" role="group">${[0, 1, 2].map(i => `<button data-d="${i}"></button>`).join('')}</div></div>`).join('');
 $('kN').innerHTML = Array.from({ length: 24 }, (_, i) => `<path d="M0-78V${i % 6 ? -74 : -70}" stroke="#b4d0d0" stroke-width="${i % 6 ? 1 : 2}" transform="rotate(${i * 15})"/>`).join('') + '<path d="M-5-64L0-76 5-64Z" fill="#ff6a55"/>';
 $('pR').onclick = e => {
@@ -76,7 +76,7 @@ function panel() {
   $('pA').textContent = t.ad; $('pT').style.background = CSS[u.f]; $('kK').style.display = ust ? '' : 'none';
   for (const [a, d] of SATIR) {
     const e = $('par-' + a), off = kap(u, d), n = A[d]; e.hidden = !n; if (!n) continue; e.classList.toggle('off', off); e.querySelector('b').textContent = n; e.querySelector('.hs').setAttribute('aria-label', n + ' durumu');
-    e.querySelectorAll('.s button').forEach((b, i) => { b.disabled = off; b.style.visibility = a === 'r' ? 'hidden' : ''; b.setAttribute('aria-label', `${n} 15 derece ${i ? 'sağa' : 'sola'}`); }); e.querySelectorAll('.hs button').forEach((b, i) => { b.textContent = D[i]; b.setAttribute('aria-pressed', u[d] === i); });
+    e.querySelectorAll('.s button').forEach((b, i) => { b.disabled = off; b.style.visibility = a === 'r' ? 'hidden' : ''; b.setAttribute('aria-label', `${n} 15 derece ${i ? 'sağa' : 'sola'}`); }); e.querySelectorAll('.hs button').forEach((b, i) => { b.textContent = D[i]; b.hidden = i === 2 && IKIDUR.includes(d); b.setAttribute('aria-pressed', u[d] === i); });
     e.querySelector('output').textContent = off ? (a === 'r' ? '' : 'devre dışı') : a === 'r' ? '' : String(Math.round(yon(u, a)) % 360).padStart(3, '0') + '°';
   }
   $('kG').classList.toggle('kap', kap(u, 'gd')); $('kK').classList.toggle('kap', !!ust && kap(u, ust[1])); for (const b of document.querySelectorAll('#pad [data-k]')) { const ku = b.dataset.k.startsWith('kule'); b.disabled = ku ? !ust || kap(u, ust[1]) : kap(u, 'gd'); }
@@ -165,7 +165,7 @@ function kaydir(dx, dy) { takip = false; const k = V.cam.d * .75 / innerHeight, 
 function kare() { const r = Math.min(devicePixelRatio || 1, 2), w = Math.round(innerWidth * r), h = Math.round(innerHeight * r); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } V.cw = innerWidth; V.ch = innerHeight; V.dpr = r; kirli = true; }
 addEventListener('resize', kare);
 function parcalari(u, G, L) { // birliğin bütün düğümlerini dünya matrisleriyle listeler
-  const t = T(u), kes = t.kat === 'Deniz araçları' ? 0 : undefined, at = (m, M, p, ust) => L.push({ m, M, id: u.id, ust, renk: RENK[u.f], durum: u[p], kes });
+  const t = T(u), kes = t.kat === 'Deniz araçları' ? 0 : undefined, bos = p => p === 'kd' ? u.kd > 0 : p === 'sd' && (u.sd > 0 || t.silahUst === 'turret' && u.kd > 0), at = (m, M, p, ust) => L.push({ m, M, id: u.id, ust, renk: RENK[u.f], durum: IKIDUR.includes(p) ? (bos(p) ? 3 : 0) : u[p], kes }); // kule ve silah: sağlam ya da hasarlı (içi boş çerçeve); kuleye bağlı silah kuleyle birlikte boşalır
   const don = (M, o, e, a) => M4.carp(M, M4.don(e, a, o[0], o[1], o[2])), B = V.mod[t.f.body]; if (!hazir(u)) return;
   B.forEach((n, i) => { if (!i) return at(n, G, 'gd', 0); const r = ROL(t, n.ad); at(n, don(G, n.o, r.e || 'y', r.a ? -u[r.a] * RAD : u[r.p] ? 0 : rotor * r.v), r.p, 1); });
   let K = G; if (t.f.turret) { K = don(G, t.kuleP, 'y', -u.k * RAD); V.mod[t.f.turret].forEach(n => at(n, K, 'kd', 1)); }
@@ -195,7 +195,7 @@ async function basla() {
   if (HRT) { let k = HARITA.coz(new URLSearchParams(location.search).get('k') || ''), ilk = !k; if (!k) try { k = HARITA.coz(localStorage.getItem('birlik-sahasi-konum') || ''); ilk = !k; } catch {} konumKur(k || [39.925018, 32.836956], !!k && !ONIZ); if (ilk && !ONIZ) ac('konum'); V.arazi().then(ok => { if (!ok) bildir('Arazi yüksekliği alınamadı, zemin düz gösteriliyor'); kirli = true; }); }
   kare(); try { const r = await fetch(YOL + 'manifest.json'); if (!r.ok) throw new Error(r.status); TUR = katalog(await r.json()); } catch (e) { $('yukM').textContent = 'Model listesi okunamadı. Sayfayı bir web sunucusundan aç.'; $('yukP').hidden = true; return; }
   let k = null; try { k = ONIZ ? { S: [] } : JSON.parse(localStorage.getItem(ANAHTAR)); } catch {}
-  if (Array.isArray(k?.S)) { const i = k.S.findIndex(u => u?.id === k.sec), e = k.S[i]; opak = k.ok === 2 && k.opak >= 0 && k.opak <= 1 ? k.opak : .6; opakI = k.ok === 2 && k.opakI >= 0 && k.opakI <= 1 ? k.opakI : .1; kilit = k.kilit !== false; S = k.S.filter(u => TUR[u?.t] && ['x', 'z', 'g', 'k', 's'].every(a => isFinite(u[a])) && [0, 1, 2, 3].includes(u.f) && ['gd', 'kd', 'sd', 'rd'].every(a => [0, 1, 2].includes(u[a]))); S.forEach(u => u.id = no++); sec = S.includes(e) ? e.id : null; } else { S = ornek(); sec = S[0].id; }
+  if (Array.isArray(k?.S)) { const i = k.S.findIndex(u => u?.id === k.sec), e = k.S[i]; opak = k.ok === 2 && k.opak >= 0 && k.opak <= 1 ? k.opak : .6; opakI = k.ok === 2 && k.opakI >= 0 && k.opakI <= 1 ? k.opakI : .1; kilit = k.kilit !== false; S = k.S.filter(u => TUR[u?.t] && ['x', 'z', 'g', 'k', 's'].every(a => isFinite(u[a])) && [0, 1, 2, 3].includes(u.f) && ['gd', 'kd', 'sd', 'rd'].every(a => [0, 1, 2].includes(u[a]))); S.forEach(u => { u.id = no++; for (const p of IKIDUR) if (u[p] > 1) u[p] = 1; }); sec = S.includes(e) ? e.id : null; } else { S = ornek(); sec = S[0].id; }
   const F = [...new Set(S.flatMap(u => Object.values(T(u).f)))]; let n = 0, hata = 0; await Promise.all(F.map(f => model(f).catch(() => hata++).then(() => $('yukP').value = ++n / F.length * 100)));
   $('opak').value = Math.round(opak * 100); $('opakY').textContent = '%' + $('opak').value; $('opakI').value = Math.round(opakI * 100); $('opakIY').textContent = '%' + $('opakI').value; $('kilit').checked = kilit; if (dar()) hedef.d = 52;
   const u = bul(); if (u) { V.cam.x = hedef.x = u.x; V.cam.z = hedef.z = u.z; if (yaricap(u) > 9 || yaricap(u) < 1.8) odak(u); } V.cam.d = hedef.d; listele(); panel(); adim(0); if (u) panelYer(u, true); $('yuk').remove(); if (hata) bildir(hata + ' model yüklenemedi');

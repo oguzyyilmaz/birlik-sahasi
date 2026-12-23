@@ -52,7 +52,7 @@ class CesiumCizim {
       q.lo = [9e9, 9e9, 9e9]; q.hi = [-9e9, -9e9, -9e9]; for (const p of j.meshes[x.mesh].primitives) { const c = j.accessors[p.attributes.POSITION]; for (let k = 0; k < 3; k++) { q.lo[k] = Math.min(q.lo[k], c.min[k]); q.hi[k] = Math.max(q.hi[k], c.max[k]); } }
       q.u = renk => this.adres(q.no + '|' + (renk[0] < 0 ? '' : renk), () => {
         const t = JSON.parse(anahtar(j)); t.scenes = [{ nodes: [0] }]; t.nodes = [{ mesh: 0 }]; t.meshes = [t.meshes[x.mesh]];
-        for (const m of t.materials) { m.doubleSided = true; if (renk[0] >= 0 && /^boya2?$/.test(m.name)) m.pbrMetallicRoughness.baseColorFactor = [...renk.map(c => Math.pow(c, 2.2) * (m.name === 'boya' ? .8 : .5)), 1]; }
+        for (const m of t.materials) { m.doubleSided = true; if (renk[0] >= 0 && /^boya2?$/.test(m.name)) m.pbrMetallicRoughness.baseColorFactor = [...renk.map(c => Math.pow(c, 2.2) * (m.name === 'boya' ? .78 : .5)), 1]; }
         return glbYaz(t, bin);
       });
       q.kenar = renk => this.adres(q.no + '|k' + renk, () => { const g = GLB.coz(buf)[i].kati; let lo = 9e9, hi = -9e9; for (const v of g.P) { lo = Math.min(lo, v); hi = Math.max(hi, v); } return cizgiGlb(GLB.kenarlar(g.P, g.I, hi - lo), renk); });
@@ -76,7 +76,7 @@ class CesiumCizim {
     for (const p of parcalar) {
       const k = p.id + '|' + p.ust + '|' + p.m.no;
       if (!p.durum) { if (s.termal) this.koy(k, 't' + (p.soguk ? 's' : 'h'), () => p.m.u([-1, 0, 0]), p.M, p.soguk ? new C.Color(.1, .1, .1, 1) : new C.Color(1, 1, .96, 1), p.soguk ? .75 : .85); else this.koy(k, 'd' + p.renk, () => p.m.u(p.renk), p.M); continue; }
-      const al = Math.max(.02, p.durum === 2 ? s.opakI ?? .1 : s.opak ?? .6), kr = [.006, .007, .006, 1]; // hasarlı ve imha: kendi rengi, yalnız opaklık farklı, koyu çerçeve
+      const al = p.durum === 3 ? 0 : Math.max(.02, p.durum === 2 ? s.opakI ?? .1 : s.opak ?? .6), kr = [.006, .007, .006, 1]; // hasarlı ve imha: kendi rengi, yalnız opaklık farklı, koyu çerçeve
       this.koy(k, 'b' + p.renk, () => p.m.u(p.renk), p.M, new C.Color(1, 1, 1, al), 0); this.koy(k + '|k', 'k', () => p.m.kenar(kr), p.M);
     }
     if (s.secim) { const [x, z, R, y = 0] = s.secim, M = M4.don('y', 0, x, y + .12 + R * .02, z); for (const i of [0, 1, 2, 8, 9, 10]) M[i] *= R; if (s.egim) M.set(M4.carp(s.egim, new Float32Array([R, 0, 0, 0, 0, 1, 0, 0, 0, 0, R, 0, 0, .12 + R * .02, 0, 1]))); this.koy('halka', 'h', this.halka.u, M); }

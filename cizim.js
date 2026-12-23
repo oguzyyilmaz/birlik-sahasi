@@ -11,7 +11,7 @@ class Cizim {
     this.cam = { x: 0, z: 0, yaw: -.6, pitch: .62, d: 40 }; this.kay = [0, 0]; this.mod = {};
     const H = '#version 300 es\nprecision highp float;\n';
     this.kati = this.prog(H + `layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec4 c;uniform mat4 VP,M;uniform vec3 T;uniform float golge,saydam;out vec3 N,C,W;out float F,Y;
-void main(){vec4 q=M*vec4(p,1.);if(golge>.5){float h=max(q.y,0.);q=vec4(q.x+h*.42,.04,q.z+h*.26,1.);}N=mat3(M)*n;Y=q.y;W=q.xyz;F=saydam>.5?c.a:1.;C=mix(c.rgb,T*(.46+.40*c.a)+.03,T.x<0.||saydam>.5?0.:step(.1,c.a)*.88);gl_Position=VP*q;}`,
+void main(){vec4 q=M*vec4(p,1.);if(golge>.5){float h=max(q.y,0.);q=vec4(q.x+h*.42,.04,q.z+h*.26,1.);}N=mat3(M)*n;Y=q.y;W=q.xyz;F=saydam>.5?c.a:1.;C=mix(c.rgb,T*(.44+.30*c.a),T.x<0.||saydam>.5?0.:step(.1,c.a));gl_Position=VP*q;}`,
       H + `in vec3 N,C,W;in float F,Y;uniform float golge,alfa,kes;uniform vec4 boya,kabuk;uniform vec3 goz;out vec4 o;void main(){if(Y<kes)discard;if(golge>.5){o=vec4(.05,.09,.04,.40);return;}vec3 n=normalize(N);float d=max(dot(n,normalize(vec3(-.5,.8,-.3))),0.),h=.5+.5*n.y;
 vec3 c=C*(.46+.34*h+.66*d)+pow(d,14.)*.08;o=vec4(mix(c,boya.rgb,boya.a),alfa*F);if(kabuk.a>0.){float k=(.3+.7*pow(1.-abs(dot(n,normalize(goz-W))),1.3))*kabuk.a;o=vec4(mix(o.rgb,kabuk.rgb,k),max(o.a,k));}}`);
     this.cizgi = this.prog(H + `layout(location=0)in vec2 k;layout(location=1)in vec3 a;layout(location=2)in vec3 b;uniform mat4 VP,M;uniform vec2 ek;uniform float kal;out float Y;
@@ -64,7 +64,7 @@ r=mix(r,vec3(.043,.27,.32),smoothstep(menzil*.55,menzil,distance(w,C)));r=mix(r,
   ekran(x, y, z) { const V = this.VP, w = V[3] * x + V[7] * y + V[11] * z + V[15]; return [(.5 + .5 * (V[0] * x + V[4] * y + V[8] * z + V[12]) / w) * this.cw, (.5 - .5 * (V[1] * x + V[5] * y + V[9] * z + V[13]) / w) * this.ch, w]; }
   isin(px, py) { const u = (px / this.cw * 2 - 1 - this.kay[0]) * this.t * this.a, v = (1 - py / this.ch * 2 - this.kay[1]) * this.t; return [0, 1, 2].map(i => this.F[i] + this.R[i] * u + this.U[i] * v); }
   yer(px, py, y = 0) { const d = this.isin(px, py); if (d[1] > -.03) return null; const k = (y - this.goz[1]) / d[1]; return [this.goz[0] + d[0] * k, this.goz[2] + d[2] * k]; }
-  // parcalar: [{m,M,renk,durum,id,ust,kes}]  durum 0 sağlam, 1 hasarlı, 2 imha; kes: bu yüksekliğin altı çizilmez (su)
+  // parcalar: [{m,M,renk,durum,id,ust,kes}]  durum 0 sağlam, 1 hasarlı, 2 imha, 3 içi boş (yalnız çerçeve); kes: bu yüksekliğin altı çizilmez (su)
   ciz(parcalar, s) {
     const g = this.g, W = this.cv.width, H = this.cv.height; this.kamera(W, H);
     g.viewport(0, 0, W, H); s.termal ? g.clearColor(.05, .05, .06, 1) : g.clearColor(.043, .27, .32, s.zemin === false ? 0 : 1); g.clearStencil(0); g.depthMask(true); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT | g.STENCIL_BUFFER_BIT); g.enable(g.DEPTH_TEST); g.depthFunc(g.LEQUAL); g.disable(g.BLEND); g.disable(g.CULL_FACE);
@@ -84,11 +84,11 @@ r=mix(r,vec3(.043,.27,.32),smoothstep(menzil*.55,menzil,distance(w,C)));r=mix(r,
     g.blendFuncSeparate(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA, g.ONE, g.ONE_MINUS_SRC_ALPHA); g.enable(g.POLYGON_OFFSET_FILL); g.polygonOffset(1, 1);
     for (const p of bos) {
       if (!p.m.kati.kvao) this.kenarHazirla(p.m);
-      const c = [.07, .08, .07], al = p.durum === 2 ? s.opakI ?? .1 : s.opak ?? .6, net = Math.max(.25, Math.min(1, H / s.dpr / (2 * this.t) / Math.max(p.uz, 1) / 20)); // uzakta çizgiler incelir
+      const c = [.07, .08, .07], al = p.durum === 3 ? 0 : p.durum === 2 ? s.opakI ?? .1 : s.opak ?? .6, net = Math.max(.25, Math.min(1, H / s.dpr / (2 * this.t) / Math.max(p.uz, 1) / 20)); // uzakta çizgiler incelir
       const kenar = (al, kal) => { g.useProgram(L.p); g.uniformMatrix4fv(L.u.VP, false, this.VP); g.uniformMatrix4fv(L.u.M, false, p.M); g.uniform2f(L.u.ek, W / 2, H / 2); g.uniform1f(L.u.kal, kal * s.dpr); g.uniform1f(L.u.kes, p.kes ?? -1e6); g.uniform4f(L.u.renk, c[0], c[1], c[2], al); g.bindVertexArray(p.m.kati.kvao); g.depthMask(false); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, p.m.kati.kn); g.depthMask(true); };
       g.enable(g.BLEND); kenar(.16 * net, .35);
       g.useProgram(K.p); g.disable(g.BLEND); g.colorMask(false, false, false, false); dolgu(p); g.colorMask(true, true, true, true);
-      g.enable(g.BLEND); g.uniform3fv(K.u.T, p.renk); g.uniform4f(K.u.boya, 0, 0, 0, 0); g.uniform1f(K.u.alfa, al); g.uniform4f(K.u.kabuk, 0, 0, 0, 0); dolgu(p); // hasarlı ve imha: kendi rengi, yalnız opaklık farklı
+      g.enable(g.BLEND); g.uniform3fv(K.u.T, p.renk); g.uniform4f(K.u.boya, 0, 0, 0, 0); g.uniform1f(K.u.alfa, al); g.uniform4f(K.u.kabuk, 0, 0, 0, 0); if (al > 0) dolgu(p); // hasarlı ve imha: kendi rengi, yalnız opaklık farklı; 3: içi boş, yalnız çerçeve (hasarlı kule ve silah)
       kenar(.2 + .75 * net, .35 + .3 * net);
     }
     g.disable(g.POLYGON_OFFSET_FILL);

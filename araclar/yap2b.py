@@ -24,7 +24,7 @@ AMBUL = {'Ambulans', 'Zırhlı Ambulans'}
 def ev(W, L):  # ZPT gövdesi: dikdörtgen, önü üçgen; üçgen boyu uzun araçta genişliğe bağlı kalır
     u = -L / 2 + min(L * .4, W * .75); return [(0, -L / 2), (W / 2, u), (W / 2, L / 2), (-W / 2, L / 2), (-W / 2, u)]
 ZIRHLI = re.compile(r'z[ıi]rhl[ıi]|(?<!un)armou?red', re.I)
-zirhli = lambda ad, k: k in ('ttza', 'teker', 'amb', 'obus') and bool(ZIRHLI.search(ad))  # elips gövdeli zırhlılar ZPT gövdesi alır
+zirhli = lambda ad, k: k in ('ttza', 'amb', 'obus') and bool(ZIRHLI.search(ad))  # silahlı ya da ambulans zırhlılar ZPT gövdesi alır; tekerlekli araçlar (tank taşıyıcı vb.) elips kalır
 def sinif(ad, v, kat):
     for k, S in (('pulluk', PULLUK), ('kopru', KOPRU), ('tnk', TNK), ('zma', ZMA), ('usv', UCAKSAVAR), ('zpt', ZPT), ('ttza', TTZA), ('obus', OBUS), ('kurtar', KURTAR), ('istihkam', ISTIHKAM)):
         if ad in S: return k
@@ -92,8 +92,11 @@ def arac(ad, v, k):
             G += [(SIYAH, 1, serit(a, b, w)), (SIYAH, 1, serit(b, c, w)), (SIYAH, 1, serit(c, d, w))]
     if k == 'istihkam':  # ön dozer bıçağı
         t = L * .08; G.append((SIYAH, 1, dik(-W * .6, onu - t * 1.5, W * .6, onu - t * .5)))
-    if k == 'kurtar':  # kurtarma vinci: ortadan öne kol ve kanca
-        w = W * .08; G += [(SIYAH, 1, serit((0, L * .15), (0, -L * .42), w)), (SIYAH, 1, serit((-W * .18, -L * .42), (W * .18, -L * .42), w))]
+    if k == 'kurtar':  # tank kurtarıcı: tank dikdörtgeni içinde çekiç (çapraz sap, başı sağ üstte)
+        z = min(W, L); c, sn = math.cos(math.radians(-40)), math.sin(math.radians(-40)); don_ = lambda P: [(x * c - y * sn, x * sn + y * c) for x, y in P]
+        sap = don_([(-z * .06, -z * .2), (z * .06, -z * .2), (z * .06, z * .55), (-z * .06, z * .55)])
+        bas = don_([(-z * .3, -z * .4), (z * .22, -z * .4), (z * .3, -z * .32), (z * .3, -z * .2), (z * .22, -z * .12), (-z * .3, -z * .12), (-z * .38, -z * .26)])
+        G += [(SIYAH, 1, sap), (SIYAH, 1, bas)]
     if k == 'amb':  # beyaz zemin üstünde kızıl hilal
         r = min(W, L) * .3; G += [(BEYAZ, 1, elips(0, 0, r, r, 32)), (KIZIL, 1, hilal(0, 0, r * .78))]
     return {'body': G, 'turret': Tt, 'gun': Gn}, kp, gpa
@@ -125,8 +128,9 @@ HAVA_TUR = {}
 def hava(ad, v):
     L, _, W = v.get('detailedSize_LHW_m') or [10, 3, 10]; a = ad.lower(); P = []; HAVA_TUR[ad] = 'helikopter'
     if any(s in a for s in ('heli', 'mi ', 'mi-', 'ah', 'lynx', 'nh90', 'atak', 'kamov', 'cobra', 'blackhawk', 'chinook', 'k-50')):
-        r = max(L, W) * .5; P += [(BOYA, 1, elips(0, -L * .12, W * .12 + .5, L * .3)), (BOYA, 1, serit((0, 0), (0, L * .5), max(.25, L * .05))), (BOYA, .28, elips(0, -L * .12, r, r, 48))]
-        P += [(SIYAH, 1, serit((-r * .95, -L * .12), (r * .95, -L * .12), max(.12, r * .03))), (SIYAH, 1, serit((0, -L * .12 - r * .95), (0, -L * .12 + r * .95), max(.12, r * .03)))]
+        r = max(L, W) * .5; pw = max(.3, r * .075); P += [(BOYA, 1, elips(0, -L * .12, W * .12 + .5, L * .3)), (BOYA, 1, serit((0, 0), (0, L * .5), max(.25, L * .05)))]  # rotor diski yok, paller vurgulu
+        P += [(SIYAH, 1, serit((-r * .95, -L * .12), (r * .95, -L * .12), pw)), (SIYAH, 1, serit((0, -L * .12 - r * .95), (0, -L * .12 + r * .95), pw)), (SIYAH, 1, elips(0, -L * .12, pw * 1.3, pw * 1.3, 20))]
+        P += [(SIYAH, 1, serit((-r * .16, L * .5), (r * .16, L * .5), pw * .6))]  # kuyruk rotoru
     elif any(s in a for s in ('drone', 'fpv', 'bombalı', 'serçe')):
         HAVA_TUR[ad] = 'drone'
         r = max(L, W) * .5; w = max(.04, r * .12)
@@ -150,8 +154,10 @@ def deniz(ad, v):
 # ---- yazım ----
 TAB = .32; yazilan = {}; m2 = json.loads(json.dumps(m)); topl = 0; say = {}
 kul = {v['files']['body'] for v in m['names'].values()}
+GERI = {'Aktan (Zırhlı)': 1.2, 'CGF_AKTAN_ARMORED': 1.2}  # 2B'de silah dönüş noktası (ileri, m): öndeki silah geriye alınır
 for bol in ('names', 'types'):
     for ad, v in m[bol].items():
+        if ad in GERI and v.get('gunPivot'): v = json.loads(json.dumps(v)); v['gunPivot'][0] = GERI[ad]
         kat = v.get('category') or ('Hava araçları' if v['files']['body'].startswith('hava') else 'Araçlar')
         k = sinif(ad, v, kat); e = m2[bol][ad]; f = v['files']; say[k or 'resim'] = say.get(k or 'resim', 0) + 1
         sw = .05
