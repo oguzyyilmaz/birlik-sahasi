@@ -40,13 +40,15 @@ def yollar(g):  # [(renk, saydamlık, [(x,y)])]
         o.append((f.group(1).lower(), float(op.group(1)) if op else 1.0, nk))
     return o
 
-def glb_yaz(ad, parcalar, dosya):
-    """parcalar: [(malzeme_adi, renk_lin, alfa, [pos...], [idx...])] -> tek düğümlü GLB"""
-    bin_ = bytearray(); acc = []; bv = []; prims = []; mats = []
+def glb_yaz(ad, parcalar, dosya, ekler=()):
+    """parcalar: [(malzeme_adi, renk_lin, alfa, [pos...], [idx...])] -> GLB; ekler: [(düğüm_adı, [x,y,z], parcalar)] gövdeye ek düğümler (ör. gemi topları, radarlar)"""
+    bin_ = bytearray(); acc = []; bv = []; prims = []; mats = []; meshes = []; nodes = []
     def ekle(veri, tip, hedef):
         while len(bin_) % 4: bin_.append(0)
         o = len(bin_); bin_.extend(veri); bv.append({'buffer': 0, 'byteOffset': o, 'byteLength': len(veri), 'target': hedef}); return len(bv) - 1
-    for mi, (mad, c, al, P, I) in enumerate(parcalar):
+    for ni, (dad, tr, pl) in enumerate([(ad, None, parcalar)] + list(ekler)):
+     prims = []
+     for mi, (mad, c, al, P, I) in enumerate(pl):
         if not I: continue
         xs, ys, zs = P[0::3], P[1::3], P[2::3]
         pv = ekle(struct.pack('<%df' % len(P), *P), 0, 34962); nv = ekle(struct.pack('<%df' % len(P), *([0, 1, 0] * (len(P) // 3))), 0, 34962); iv = ekle(struct.pack('<%dI' % len(I), *I), 0, 34963)
@@ -55,9 +57,10 @@ def glb_yaz(ad, parcalar, dosya):
         mt = {'name': mad, 'pbrMetallicRoughness': {'baseColorFactor': c + [al], 'metallicFactor': 0, 'roughnessFactor': .95}, 'doubleSided': True}
         if al < .999: mt['alphaMode'] = 'BLEND'
         mats.append(mt); prims.append({'attributes': {'POSITION': len(acc) - 3, 'NORMAL': len(acc) - 2}, 'indices': len(acc) - 1, 'material': len(mats) - 1})
-    if not prims:  # boş parça: görünmez tek üçgen
+     if not prims and ni == 0 and not ekler:  # boş parça: görünmez tek üçgen
         return glb_yaz(ad, [('bos', [0, 0, 0], .0, [0, 0, 0, .001, 0, 0, 0, 0, .001], [0, 2, 1])], dosya)
-    j = {'asset': {'version': '2.0', 'generator': 'birlik-sahasi yap2b'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'name': ad, 'mesh': 0}], 'meshes': [{'primitives': prims}],
+     if prims: meshes.append({'primitives': prims}); nodes.append({'name': dad, 'mesh': len(meshes) - 1, **({'translation': tr} if tr else {})})
+    j = {'asset': {'version': '2.0', 'generator': 'birlik-sahasi yap2b'}, 'scene': 0, 'scenes': [{'nodes': list(range(len(nodes)))}], 'nodes': nodes, 'meshes': meshes,
          'materials': mats, 'accessors': acc, 'bufferViews': bv, 'buffers': [{'byteLength': len(bin_)}]}
     js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4); bin_ += b'\0' * (-len(bin_) % 4)
     out = struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(bin_)) + struct.pack('<II', len(js), 0x4E4F534A) + js + struct.pack('<II', len(bin_), 0x004E4942) + bytes(bin_)

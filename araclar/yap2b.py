@@ -4,10 +4,10 @@ pulluklu ve köprücü tank, kurtarıcı, istihkam ve uçaksavar için araç iş
 Askerler: silahına göre "hafif" silah işaretleri (tüfek, makinalı tüfek, tabanca, tanksavar roketatar); silahsız Y figürü. Gruplar birden çok işaret.
 Hava ve deniz araçları sade siluet; yapılar, alanlar ve hedefler basit paketin üstten görünümünden.
 Kullanım: python3 araclar/yap2b.py basit 2b"""
-import json, os, re, sys, math
+import json, os, re, sys, math, struct
 sys.path.insert(0, os.path.dirname(__file__))
 from yap2b_ortak import ucgenle, glb_yaz, parca_yap, yollar, boyanir
-KAY, HED = sys.argv[1], sys.argv[2]
+KAY, HED = sys.argv[1], sys.argv[2]; KAY_AYR = os.path.join(os.path.dirname(os.path.abspath(KAY)), 'modeller')  # gemi topları ayrıntılı paketteki düğümlerden
 m = json.load(open(os.path.join(KAY, 'manifest.json')))
 BOYA, SIYAH, BEYAZ, KIZIL = '#8b8f73', '#121518', '#f2f2ee', '#d71920'
 
@@ -70,7 +70,7 @@ def arac(ad, v, k):
     elif k in ('zma', 'usv'): G.append((BOYA, 1, [(0, -L / 2), (W * .62, 0), (0, L / 2), (-W * .62, 0)]))
     elif k == 'zpt': G.append((BOYA, 1, ev(W, L)))
     # kule ve namlu: kule dosyası varsa ona, yoksa silah dosyasına, o da yoksa gövdeye
-    silahli = k in ('tnk', 'pulluk', 'zma', 'usv', 'ttza', 'obus') and (f.get('turret') or f.get('gun') or k in ('pulluk',))
+    silahli = k in ('tnk', 'pulluk', 'zma', 'usv', 'ttza', 'obus') and (f.get('turret') or f.get('gun') or k in ('pulluk',)) or k == 'zpt' and (f.get('turret') or f.get('gun'))  # ZPT: silah kulesi
     if silahli:
         nl_ek = L * (.55 if k == 'obus' else .32); cift = k == 'usv'
         if f.get('turret'):
@@ -79,7 +79,7 @@ def arac(ad, v, k):
                 Tt += kule_namlu(c[0], c[1], kare, 0, nw)[:1]; Gn += kule_namlu(gpa[0], gpa[1], 0, (gpa[1] - onu) + nl_ek, nw, cift)[1:]
             else: Tt += kule_namlu(c[0], c[1], kare, nl, nw, cift)
         elif f.get('gun'):
-            c = gpa; Gn += kule_namlu(c[0], c[1], kare * (.8 if k == 'ttza' else 1), (c[1] - onu) + nl_ek, nw, cift)
+            c = gpa; Gn += kule_namlu(c[0], c[1], kare * (.8 if k == 'ttza' else .55 if k == 'zpt' else 1), (c[1] - onu) + nl_ek * (.7 if k == 'zpt' else 1), nw * (.8 if k == 'zpt' else 1), cift)
         else:
             G += kule_namlu(0, L * .05, kare, (L * .05 - onu) + nl_ek, nw, cift)
     if k == 'pulluk':  # öne iki pulluk çubuğu, ortada namlu boşluğu
@@ -148,9 +148,22 @@ def hava(ad, v):
         if uav: P += [(BOYA, 1, dik(-W / 2, -L * .08, W / 2, L * .06)), (BOYA, 1, dik(-W * .16, L * .38, W * .16, L * .46))]
         else: P += [(BOYA, 1, [(0, -L * .2), (W / 2, L * .18), (W / 2, L * .26), (0, L * .14), (-W / 2, L * .26), (-W / 2, L * .18)]), (BOYA, 1, [(0, L * .32), (W * .2, L * .47), (-W * .2, L * .47)])]
     return P
+def gemi_ekleri(v):
+    """ayrıntılı gemideki top, yakın savunma ve radar düğümleri: [(ad, [x,0,z], svg_parcalar)]; adlar sahada aynı rolü alır (Top* kule gibi döner, Radar döner)"""
+    L, _, W = v.get('detailedSize_LHW_m') or [60, 10, 10]; o = []
+    b = open(os.path.join(KAY_AYR, v['files']['body']), 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n])
+    for d in j['nodes']:
+        a = d.get('name', ''); t = d.get('translation', [0, 0, 0])
+        if 'mesh' not in d or not a or not re.search(r'^Top|YakinSavunma|RAM|Radar', a): continue
+        if re.match(r'^Top', a): P = kule_namlu(0, 0, W * .3, W * .7, W * .07)
+        elif re.search(r'YakinSavunma|RAM', a): P = kule_namlu(0, 0, W * .2, W * .3, W * .05, True)
+        else: r = W * (.3 if a == 'Radar' else .18); P = [(SIYAH, 1, dik(-r, -W * .035, r, W * .035)), (SIYAH, 1, dik(-W * .06, -W * .06, W * .06, W * .06))]
+        o.append((a, [t[0], 0, t[2]], P))
+    return o
+
 def deniz(ad, v):
     L, _, W = v.get('detailedSize_LHW_m') or [60, 10, 10]
-    return [(BOYA, 1, [(0, -L / 2), (W / 2, -L * .25), (W / 2, L / 2), (-W / 2, L / 2), (-W / 2, -L * .25)]), (SIYAH, 1, dik(-W * .22, -L * .1, W * .22, L * .2))]
+    return [(BOYA, 1, [(0, -L / 2), (W / 2, -L * .25), (W / 2, L / 2), (-W / 2, L / 2), (-W / 2, -L * .25)]), ('#5b6168', 1, dik(-W * .22, -L * .1, W * .22, L * .2))]  # üst yapı koyu gri: üstündeki siyah radar ve silahlar seçilsin
 
 # ---- yazım ----
 TAB = .32; yazilan = {}; m2 = json.loads(json.dumps(m)); topl = 0; say = {}
@@ -169,9 +182,10 @@ for bol in ('names', 'types'):
                     kk, _ = parca_yap(svg_grup(P[parca]), piv, TAB if parca == 'body' else 0, sw, BOYA); topl += glb_yaz(os.path.splitext(os.path.basename(f[parca]))[0], kk, os.path.join(HED, f[parca])); yazilan[f[parca]] = 1
         elif k in ('asker', 'hava', 'deniz'):
             P = asker(ad)[0] if k == 'asker' else hava(ad, v) if k == 'hava' else deniz(ad, v)
+            ek = [(a, t, parca_yap(svg_grup(Pe), (0, 0), TAB + .12, sw, BOYA)[0]) for a, t, Pe in gemi_ekleri(v)] if k == 'deniz' else []
             for parca in ('body', 'turret', 'gun'):
                 if f.get(parca) and f[parca] not in yazilan:
-                    kk, _ = parca_yap(svg_grup(P if parca == 'body' else []), (0, 0), TAB if k != 'hava' else TAB + .1, sw * (.5 if k == 'asker' else 1), BOYA); topl += glb_yaz(os.path.splitext(os.path.basename(f[parca]))[0], kk, os.path.join(HED, f[parca])); yazilan[f[parca]] = 1
+                    kk, _ = parca_yap(svg_grup(P if parca == 'body' else []), (0, 0), TAB if k != 'hava' else TAB + .1, sw * (.5 if k == 'asker' else 1), BOYA); topl += glb_yaz(os.path.splitext(os.path.basename(f[parca]))[0], kk, os.path.join(HED, f[parca]), ek if parca == 'body' else ()); yazilan[f[parca]] = 1
         else:  # yapı, alan, hedef: basit paketin üstten görünümü
             ik = v.get('icon')
             if ik:

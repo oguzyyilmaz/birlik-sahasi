@@ -7,7 +7,7 @@ L=json.load(open('/home/claude/w/kat/liste_tam.json')); m2=json.load(open('/home
 v2=lambda k: m2['names'].get(k) or m2['types'][k]
 AD={'tnk':'TNK (tank)','pulluk':'Pulluklu tank','kopru':'Köprücü tank','ttza':'Taktik tekerlekli zırhlı araç (BTR, BMP vb.)','teker':'Tekerlekli araç','amb':'Ambulans','zma':'ZMA (zırhlı muharebe aracı)','usv':'Uçaksavar','zpt':'ZPT (zırhlı personel taşıyıcı)','obus':'Kundağı motorlu obüs','kurtar':'Tank kurtarıcı','istihkam':'İstihkam aracı','deniz':'Gemi'}
 ASK={'tufek':'Tüfekli asker','mt':'Makineli tüfekli asker','tabanca':'Tabancalı asker','tas':'TAS (tanksavar) asker','bomba':'Canlı bomba','silahsiz':'Silahsız / sivil'}
-ACI={'tnk':'Dikdörtgen gövde, siyah kare kule, siyah namlu','pulluk':'TNK + öne iki pulluk çubuğu','kopru':'Dikdörtgen + ön çubuk + makaslı köprü işareti','ttza':'Elips gövde, kule ve namlu','teker':'Düz elips','amb':'Elips + beyaz zeminde kızıl hilal','zma':'Baklava gövde, kule ve namlu','usv':'Baklava, kule ve çift namlu','zpt':'Ev biçimi','obus':'Elips, kule ve uzun namlu','kurtar':'Tank dikdörtgeni içinde kurtarma işareti (yan dikmeler, kubbeli blok, taban)','istihkam':'Dikdörtgen + dozer bıçağı','deniz':'Sivri gövde + üst yapı'}
+ACI={'tnk':'Dikdörtgen gövde, siyah kare kule, siyah namlu','pulluk':'TNK + öne iki pulluk çubuğu','kopru':'Dikdörtgen + ön çubuk + makaslı köprü işareti','ttza':'Elips gövde, kule ve namlu','teker':'Düz elips','amb':'Elips + beyaz zeminde kızıl hilal','zma':'Baklava gövde, kule ve namlu','usv':'Baklava, kule ve çift namlu','zpt':'Ev biçimi; silah kulesi olanlarda kule ve namlu','obus':'Elips, kule ve uzun namlu','kurtar':'Tank dikdörtgeni içinde kurtarma işareti (yan dikmeler, kubbeli blok, taban)','istihkam':'Dikdörtgen + dozer bıçağı','deniz':'Sivri gövde + üst yapı; toplar, yakın savunma silahları ve radarlar ayrı parça (top kule gibi döner, radar döner)'}
 def grup(i,u):
     v=v2(u['k']); k=v.get('symbol2d'); alt=v.get('symbol2d_alt','')
     if k=='asker':
@@ -43,7 +43,8 @@ YAP={'Zırhlı taktik tekerlekli araç':'2B\'de silahın dönüş noktası geriy
      'Tekerlekli araç':'Zırhlı Tank Taşıyıcı bu satıra alındı: artık tekerlekli araç gibi düz elips.',
      'Tank kurtarıcı':'Vinç kolu kaldırıldı; tank dikdörtgeni içinde gönderdiğiniz örnekteki kurtarma işareti (iki yan dikme, üstü kubbeli blok, alt taban çubuğu).',
      'Helikopter':'Rotor diski kaldırıldı; paller kalınlaştı, kuyruk rotoru eklendi.',
-     'Gemi':'Not alındı; gerçek boyunda kalıyor.',
+     'Gemi':'Not alındı; gerçek boyunda kalıyor. Ayrıntılı modeldeki toplar, yakın savunma silahları ve radarlar 2B\'ye eklendi.',
+     'ZPT (zırhlı personel taşıyıcı)':'Silah kulesi 2B\'ye eklendi (M113 A1, M113 A2, GZPT-FNSS, Gelişmiş ZPT); kule dönüyor ve hasar alabiliyor.',
      'Helikopter Hedefi':'Tank hedefleri çalışmanızı paylaşırsanız hedef sembollerini ona göre düzenleriz.'}
 for _a in ('Tank Cephe Hedefi','Sütre Gerisindeki Tank Cephe Hedefi','Tank Geniş Cephe Hedefi','Tank Kule Hedefi','Helikopter Hedefi'): YAP[_a]='Paylaştığınız PDF\'e göre yeniden çizildi: gerçek ölçüde, kamuflaj desenli silüet (basit 3B pano ve 2B).'
 for _a in ('ZMA Cephe Hedefi','ZMA Geniş Cephe Hedefi','Kamyon Cephe Hedefi','Tanksavar Hedefi','Avcı Hedefi','Terörist Unsur Barınağı Hedefi','Beton Barikat Hedefi','Bina İçerisinde Terörist Hedefi'): YAP[_a]='Yeni: PDF\'teki ölçüyle basit 3B pano ve 2B sembol olarak eklendi (ayrıntılı modeli yok).'
@@ -82,13 +83,15 @@ ws.row_dimensions[1].height=30; ws.row_dimensions[2].height=22; ws.freeze_panes=
 M2=json.load(open('/home/claude/birlik-sahasi/2b/manifest.json'))
 _GL=list(G.items()); _hd=[x for x in _GL if x[0][0]=='hedef']; _i0=min(i for i,x in enumerate(_GL) if x[0][0]=='hedef'); _GL=[x for x in _GL if x[0][0]!='hedef']; _GL[_i0:_i0]=_hd; G=dict(_GL)  # hedefler bir arada
 import struct
+def ekdugum(f):  # gövde dosyasında top/radar gibi ayrı düğümler (gemiler)
+    b=open('/home/claude/birlik-sahasi/2b/'+f,'rb').read(); n=struct.unpack('<I',b[12:16])[0]; j=json.loads(b[20:20+n]); return sum('mesh' in d for d in j['nodes'])>1
 def dolu(f):  # 2B GLB'de çizilmiş üçgen var mı
     b=open('/home/claude/birlik-sahasi/2b/'+f,'rb').read(); n=struct.unpack('<I',b[12:16])[0]; j=json.loads(b[20:20+n])
     A=j['accessors']; return any(max(x-y for x,y in zip(A[p['attributes']['POSITION']]['max'],A[p['attributes']['POSITION']]['min']))>.01 for m_ in j.get('meshes',[]) for p in m_['primitives'])  # boş yer tutucu üçgen sayılmaz
 r=3; yazilan=0
 for g,d in G.items():
     if d['ad'] not in DEG and d['ad'] not in ('Zırhlı tekerlekli araç',) and g[0]!='hedef': continue  # kullanıcının çıkardığı alan/hat satırları
-    v=M2['names'].get(L[d['i']]['k']) or M2['types'][L[d['i']]['k']]; kuleli=any(dolu(v['files'][p]) for p in ('turret','gun') if v['files'].get(p))
+    v=M2['names'].get(L[d['i']]['k']) or M2['types'][L[d['i']]['k']]; kuleli=any(dolu(v['files'][p]) for p in ('turret','gun') if v['files'].get(p)) or ekdugum(v['files']['body'])
     im=XImg(f"ikon_renksiz/{d['i']:03d}.png"); im.width=im.height=96; ws.add_image(im,f'A{r}')
     for j in range(4):
         c=2+j; ws.cell(r,c).border=KEN

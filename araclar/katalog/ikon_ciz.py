@@ -6,14 +6,16 @@ m=json.load(open(K+'manifest.json'))
 def oku(f):
     b=open(K+f,'rb').read(); n=struct.unpack('<I',b[12:16])[0]; j=json.loads(b[20:20+n]); bo=20+n+8; B=b[bo:]
     tri=[]
-    for pr in j['meshes'][0]['primitives']:
+    for nd in [n for n in j['nodes'] if 'mesh' in n]:  # her düğüm kendi konumunda (gemi topları, radarlar)
+     to=nd.get('translation',[0,0,0])
+     for pr in j['meshes'][nd['mesh']]['primitives']:
         mt=j['materials'][pr['material']]; c=mt['pbrMetallicRoughness']['baseColorFactor']
         if mt['name']=='boya': col=RENK+(int(255*c[3]),)
         else: col=tuple(int(255*(x*12.92 if x<=.0031308 else 1.055*x**(1/2.4)-.055)) for x in c[:3])+(int(255*c[3]),)
         a=j['accessors'][pr['attributes']['POSITION']]; v=j['bufferViews'][a['bufferView']]; P=struct.unpack_from('<%df'%(a['count']*3),B,v['byteOffset'])
         a=j['accessors'][pr['indices']]; v=j['bufferViews'][a['bufferView']]; I=struct.unpack_from('<%dI'%a['count'],B,v['byteOffset'])
         for t in range(0,len(I),3):
-            q=[(P[3*i],P[3*i+1],P[3*i+2]) for i in I[t:t+3]]; tri.append((sum(p[1] for p in q)/3,col,q))
+            q=[(P[3*i]+to[0],P[3*i+1]+to[1],P[3*i+2]+to[2]) for i in I[t:t+3]]; tri.append((sum(p[1] for p in q)/3,col,q))
     return tri
 def model(v):
     f=v['files']; T=[]
