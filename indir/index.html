@@ -56,12 +56,10 @@ dialog#onz{width:min(1100px,96vw);height:min(820px,92vh);max-width:none;max-heig
 </div>
 <p class="dim">Zip tarayıcında hazırlanır; ayrıntılı paketin tümü 109 MB olduğundan telefonda biraz sürebilir. Hızlı indirme seçimini değiştirmez. Aşağıdan tek tek seçip "Seçilenleri indir" ile de alabilirsin.</p></section>
 
-<section class="kart" aria-labelledby="kH"><h2 id="kH">PDF katalog</h2>
-<p class="dim">Bütün modellerin sahadaki görünümü, kategori kategori, sayfa başına 12 model; altında adı ve ölçüleri.</p>
+<section class="kart" aria-labelledby="kH"><h2 id="kH">Sembol tablosu (Excel)</h2>
+<p style="margin:0 0 10px;color:var(--dim)">Her 2B sembolün ikonu ve o sembolü kullanan tüm tipler; ikinci sayfada 288 modelin ikonu, kategorisi, sembolü ve ölçüleri.</p>
 <div class="hizli" id="katalog">
-<a class="btn" href="katalog/Birlik_katalog_ayrintili.pdf" download style="flex-direction:column;align-items:flex-start;text-align:left;padding:12px 14px;gap:2px"><span>Ayrıntılı katalog (PDF)</span><small style="font-weight:400;color:var(--dim);font-size:13px" data-boy="ayrintili"></small></a>
-<a class="btn" href="katalog/Birlik_katalog_basit.pdf" download style="flex-direction:column;align-items:flex-start;text-align:left;padding:12px 14px;gap:2px"><span>Basit katalog (PDF)</span><small style="font-weight:400;color:var(--dim);font-size:13px" data-boy="basit"></small></a>
-<a class="btn" href="katalog/Birlik_katalog_2b.pdf" download style="flex-direction:column;align-items:flex-start;text-align:left;padding:12px 14px;gap:2px"><span>2B katalog (PDF)</span><small style="font-weight:400;color:var(--dim);font-size:13px" data-boy="2b"></small></a>
+<a class="btn" href="katalog/Birlik_2B_semboller.xlsx" download style="flex-direction:column;align-items:flex-start;text-align:left;padding:12px 14px;gap:2px"><span>2B semboller (Excel)</span><small style="font-weight:400;color:var(--dim);font-size:13px" data-boy="semboller"></small></a>
 </div></section>
 
 <section class="kart" aria-labelledby="sH"><h2 id="sH">Sürüm ve filtre</h2>
@@ -175,7 +173,7 @@ $('onzS').onclick = e => { const b = e.target.closest('[data-v]'); if (!b || b.d
 $('onz').addEventListener('close', () => { $('onzF').src = 'about:blank'; });
 const P0 = new URLSearchParams(location.search); if (P0.get('surum') in { ayr: 1, bas: 1, b2: 1, hep: 1 }) { surum = P0.get('surum'); for (const x of $('surum').children) x.setAttribute('aria-pressed', x.dataset.v === surum); } if (P0.get('kat') === 'tank') kat = 'tank';
 
-(async () => { try { const [a, b, c, d] = await Promise.all(['../modeller/manifest.json', '../basit/manifest.json', 'boyut.json', '../2b/manifest.json'].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); }))); MA = a; MB = b; BOY = c; M2 = d; for (const e of document.querySelectorAll('[data-boy]')) { const n = BOY[`indir/katalog/Birlik_katalog_${e.dataset.boy}.pdf`]; e.textContent = n ? `288 model · ${mb(n)}` : '288 model'; } L = katalog(MA); cipsCiz(); hepsiniCiz(); }
+(async () => { try { const [a, b, c, d] = await Promise.all(['../modeller/manifest.json', '../basit/manifest.json', 'boyut.json', '../2b/manifest.json'].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); }))); MA = a; MB = b; BOY = c; M2 = d; for (const e of document.querySelectorAll('[data-boy]')) { const n = BOY['indir/katalog/Birlik_2B_semboller.xlsx']; e.textContent = n ? `120 sembol · 288 model · ${mb(n)}` : '120 sembol · 288 model'; } L = katalog(MA); cipsCiz(); hepsiniCiz(); }
   catch (e) { $('izgara').textContent = 'Model listesi okunamadı. Sayfayı yenile.'; } })();
 </script>
 </body></html>
