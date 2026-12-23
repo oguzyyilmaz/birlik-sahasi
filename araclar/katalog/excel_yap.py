@@ -26,26 +26,29 @@ def baslik(ws,cols,w):
         x=ws.cell(1,c,t); x.font=BAS; x.fill=PatternFill('solid',fgColor='0B4552'); x.alignment=Alignment(vertical='center',horizontal='left',wrap_text=True); x.border=KEN; ws.column_dimensions[get_column_letter(c)].width=wd
     ws.row_dimensions[1].height=26; ws.freeze_panes='A2'
 wb=Workbook(); ws=wb.active; ws.title='Semboller'
-baslik(ws,['İkon','Sembol','Çizim','Kullanan tipler','Adet'],[15,30,30,90,7])
+baslik(ws,['İkon','Haritada (2B)','Sembol','Çizim','Kullanan tipler','Adet'],[15,32,30,30,90,7])
 r=2
 for g,d in G.items():
     ws.row_dimensions[r].height=78
     im=XImg(f"ikon_mavi/{d['i']:03d}.png"); im.width=im.height=96; ws.add_image(im,f'A{r}')
+    im=XImg(f"har/2b/{d['i']:03d}.jpg"); im.width,im.height=216,162; ws.add_image(im,f'B{r}')
     tipler=', '.join(f"{u['ad']}" + ('' if u['ad']==u['k'] else f"  ({u['k']})") for u in d['L'])
-    for c,val,f in ((2,d['ad'],KAL),(3,d['ac'],NOR),(4,tipler,NOR),(5,len(d['L']),NOR)):
+    for c,val,f in ((3,d['ad'],KAL),(4,d['ac'],NOR),(5,tipler,NOR),(6,len(d['L']),NOR)):
         x=ws.cell(r,c,val); x.font=f; x.alignment=Alignment(vertical='top',wrap_text=True); x.border=KEN
-    ws.cell(r,1).border=KEN
-    import math; ws.row_dimensions[r].height=max(78,13.5*math.ceil(len(tipler)/95)+8); r+=1
-ws.cell(r,4,'Toplam').font=KAL; ws.cell(r,5,f'=SUM(E2:E{r-1})').font=KAL
-ws.cell(r+2,1,'İkonlar 2B paketin GLB dosyalarından tepeden çizilmiştir, mavi taraf renginde. İkonlar kendi kutusuna sığdırılmıştır; gerçek ölçüler "Tüm modeller" sayfasındadır. Kaynak: oguzyyilmaz.github.io/birlik-sahasi/indir/').font=DIM
+    ws.cell(r,1).border=KEN; ws.cell(r,2).border=KEN
+    import math; ws.row_dimensions[r].height=max(126,13.5*math.ceil(len(tipler)/95)+8); r+=1
+ws.cell(r,5,'Toplam').font=KAL; ws.cell(r,6,f'=SUM(F2:F{r-1})').font=KAL
+ws.cell(r+2,1,'İkonlar 2B paketin GLB dosyalarından tepeden çizilmiştir, mavi taraf renginde. İkonlar kendi kutusuna sığdırılmıştır; harita görüntüleri 3B sahadan alınmıştır (2B görüntüsü Semboller sayfasında, üç sürümün görüntüsü Tüm modeller sayfasında); gerçek ölçüler "Tüm modeller" sayfasındadır. Kaynak: oguzyyilmaz.github.io/birlik-sahasi/indir/').font=DIM
 ws2=wb.create_sheet('Tüm modeller')
-baslik(ws2,['İkon','Model adı','Teknik ad','Kategori','2B sembol','Boy (m)','En (m)','Yükseklik (m)','GLB dosyaları'],[15,30,30,20,32,9,9,12,48])
+baslik(ws2,['İkon','Ayrıntılı (haritada)','Basit (haritada)','2B (haritada)','Model adı','Teknik ad','Kategori','2B sembol','Boy (m)','En (m)','Yükseklik (m)','GLB dosyaları'],[15,32,32,32,28,28,18,30,9,9,12,44])
 for n,u in enumerate(L):
-    r=n+2; ws2.row_dimensions[r].height=62; im=XImg(f'ikon_mavi/{n:03d}.png'); im.width=im.height=78; ws2.add_image(im,f'A{r}')
+    r=n+2; ws2.row_dimensions[r].height=126; im=XImg(f'ikon_mavi/{n:03d}.png'); im.width=im.height=96; ws2.add_image(im,f'A{r}')
+    for c,pk in (('B','ayr'),('C','basit'),('D','2b')):
+        im=XImg(f'har/{pk}/{n:03d}.jpg'); im.width,im.height=216,162; ws2.add_image(im,f'{c}{r}'); ws2[f'{c}{r}'].border=KEN
     v=mA['names'].get(u['k']) or mA['types'][u['k']]; g,ad,ac=grup(n,u)
-    for c,val in enumerate([u['ad'],u['k'],u['kat'],ad,round(u['L'],2),round(u['W'],2),round(u['H'],2),'\n'.join(v['files'].values())],2):
-        x=ws2.cell(r,c,val); x.font=KAL if c==2 else NOR; x.alignment=Alignment(vertical='top',wrap_text=True); x.border=KEN
-        if c in (6,7,8): x.number_format='0.00'
+    for c,val in enumerate([u['ad'],u['k'],u['kat'],ad,round(u['L'],2),round(u['W'],2),round(u['H'],2),'\n'.join(v['files'].values())],5):
+        x=ws2.cell(r,c,val); x.font=KAL if c==5 else NOR; x.alignment=Alignment(vertical='top',wrap_text=True); x.border=KEN
+        if c in (9,10,11): x.number_format='0.00'
     ws2.cell(r,1).border=KEN
-ws2.auto_filter.ref=f'B1:I{len(L)+1}'
+ws2.auto_filter.ref=f'E1:L{len(L)+1}'
 wb.save('/home/claude/w/xl/Birlik_2B_semboller.xlsx'); print(len(G),'sembol satırı',len(L),'model')
