@@ -7,7 +7,7 @@ L=json.load(open('/home/claude/w/kat/liste_tam.json')); m2=json.load(open('/home
 v2=lambda k: m2['names'].get(k) or m2['types'][k]
 AD={'tnk':'TNK (tank)','pulluk':'Pulluklu tank','kopru':'Köprücü tank','ttza':'Taktik tekerlekli zırhlı araç (BTR, BMP vb.)','teker':'Tekerlekli araç','amb':'Ambulans','zma':'ZMA (zırhlı muharebe aracı)','usv':'Uçaksavar','zpt':'ZPT (zırhlı personel taşıyıcı)','obus':'Kundağı motorlu obüs','kurtar':'Tank kurtarıcı','istihkam':'İstihkam aracı','deniz':'Gemi'}
 ASK={'tufek':'Tüfekli asker','mt':'Makineli tüfekli asker','tabanca':'Tabancalı asker','tas':'TAS (tanksavar) asker','bomba':'Canlı bomba','silahsiz':'Silahsız / sivil'}
-ACI={'tnk':'Dikdörtgen gövde, siyah kare kule, siyah namlu','pulluk':'TNK + öne iki pulluk çubuğu','kopru':'Dikdörtgen + ön çubuk + makaslı köprü işareti','ttza':'Elips gövde, kule ve namlu','teker':'Düz elips','amb':'Elips + beyaz zeminde kızıl hilal','zma':'Baklava gövde, kule ve namlu','usv':'Baklava, kule ve çift namlu','zpt':'Ev biçimi','obus':'Elips, kule ve uzun namlu','kurtar':'Tank dikdörtgeni içinde çekiç','istihkam':'Dikdörtgen + dozer bıçağı','deniz':'Sivri gövde + üst yapı'}
+ACI={'tnk':'Dikdörtgen gövde, siyah kare kule, siyah namlu','pulluk':'TNK + öne iki pulluk çubuğu','kopru':'Dikdörtgen + ön çubuk + makaslı köprü işareti','ttza':'Elips gövde, kule ve namlu','teker':'Düz elips','amb':'Elips + beyaz zeminde kızıl hilal','zma':'Baklava gövde, kule ve namlu','usv':'Baklava, kule ve çift namlu','zpt':'Ev biçimi','obus':'Elips, kule ve uzun namlu','kurtar':'Tank dikdörtgeni içinde kurtarma işareti (yan dikmeler, kubbeli blok, taban)','istihkam':'Dikdörtgen + dozer bıçağı','deniz':'Sivri gövde + üst yapı'}
 def grup(i,u):
     v=v2(u['k']); k=v.get('symbol2d'); alt=v.get('symbol2d_alt','')
     if k=='asker':
@@ -38,7 +38,7 @@ DEG={KUL.cell(r,5).value:KUL.cell(r,9).value for r in range(3,KUL.max_row+1) if 
 DEG['Tekerlekli araç']='(Zırhlı tekerlekli araç satırına) '+(DEG.pop('Zırhlı tekerlekli araç',None) or '')
 YAP={'Zırhlı taktik tekerlekli araç':'2B\'de silahın dönüş noktası geriye alındı (ön uçtan gövdenin ön omzuna).',
      'Tekerlekli araç':'Zırhlı Tank Taşıyıcı bu satıra alındı: artık tekerlekli araç gibi düz elips.',
-     'Tank kurtarıcı':'Vinç kolu kaldırıldı; tank dikdörtgeni içinde çekiç işareti.',
+     'Tank kurtarıcı':'Vinç kolu kaldırıldı; tank dikdörtgeni içinde gönderdiğiniz örnekteki kurtarma işareti (iki yan dikme, üstü kubbeli blok, alt taban çubuğu).',
      'Helikopter':'Rotor diski kaldırıldı; paller kalınlaştı, kuyruk rotoru eklendi.',
      'Gemi':'Not alındı; gerçek boyunda kalıyor.',
      'Helikopter Hedefi':'Tank hedefleri çalışmanızı paylaşırsanız hedef sembollerini ona göre düzenleriz.'}

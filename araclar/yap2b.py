@@ -92,11 +92,12 @@ def arac(ad, v, k):
             G += [(SIYAH, 1, serit(a, b, w)), (SIYAH, 1, serit(b, c, w)), (SIYAH, 1, serit(c, d, w))]
     if k == 'istihkam':  # ön dozer bıçağı
         t = L * .08; G.append((SIYAH, 1, dik(-W * .6, onu - t * 1.5, W * .6, onu - t * .5)))
-    if k == 'kurtar':  # tank kurtarıcı: tank dikdörtgeni içinde çekiç (çapraz sap, başı sağ üstte)
-        z = min(W, L); c, sn = math.cos(math.radians(-40)), math.sin(math.radians(-40)); don_ = lambda P: [(x * c - y * sn, x * sn + y * c) for x, y in P]
-        sap = don_([(-z * .06, -z * .2), (z * .06, -z * .2), (z * .06, z * .55), (-z * .06, z * .55)])
-        bas = don_([(-z * .3, -z * .4), (z * .22, -z * .4), (z * .3, -z * .32), (z * .3, -z * .2), (z * .22, -z * .12), (-z * .3, -z * .12), (-z * .38, -z * .26)])
-        G += [(SIYAH, 1, sap), (SIYAH, 1, bas)]
+    if k == 'kurtar':  # tank kurtarıcı: tank dikdörtgeni içinde kurtarma işareti (iki yan dikme, üstü kubbeli blok, alt taban çubuğu)
+        z = min(W, L) * .78; t = z * .13
+        G += [(SIYAH, 1, dik(-z * .5, -z * .36, -z * .5 + t, z * .36)), (SIYAH, 1, dik(z * .5 - t, -z * .36, z * .5, z * .36)),  # yan dikmeler
+              (SIYAH, 1, dik(-z * .5, z * .22, z * .5, z * .22 + t))]  # taban çubuğu
+        r = z * .27; kub = [(-r, z * .16), (r, z * .16), (r, -z * .1)] + [(r * math.cos(a), -z * .1 - r * .95 * math.sin(a)) for a in [math.pi * q / 16 for q in range(1, 16)]] + [(-r, -z * .1)]
+        G.append((SIYAH, 1, kub))  # üstü kubbeli blok
     if k == 'amb':  # beyaz zemin üstünde kızıl hilal
         r = min(W, L) * .3; G += [(BEYAZ, 1, elips(0, 0, r, r, 32)), (KIZIL, 1, hilal(0, 0, r * .78))]
     return {'body': G, 'turret': Tt, 'gun': Gn}, kp, gpa
