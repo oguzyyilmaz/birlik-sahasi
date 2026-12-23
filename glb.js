@@ -10,7 +10,7 @@ const GLB = {
     const al = i => { const a = j.accessors[i], v = j.bufferViews[a.bufferView]; return new T[a.componentType](buf, bin + (v.byteOffset || 0) + (a.byteOffset || 0), a.count * K[a.type]); };
     const srgb = x => Math.round(255 * Math.min(1, Math.pow(Math.max(0, x), 1 / 2.2)));
     return j.nodes.filter(n => n.mesh !== undefined).map(n => {
-      const g = { ad: n.name, o: n.translation || [0, 0, 0], lo: [9e9, 9e9, 9e9], hi: [-9e9, -9e9, -9e9] }, ps = j.meshes[n.mesh].primitives.map(p => ({ P: al(p.attributes.POSITION), N: al(p.attributes.NORMAL), I: al(p.indices), m: j.materials[p.material] || {} }));
+      const g = { ad: n.name, o: n.translation || [0, 0, 0], yaw: n.rotation ? 2 * Math.atan2(n.rotation[1], n.rotation[3]) : 0, lo: [9e9, 9e9, 9e9], hi: [-9e9, -9e9, -9e9] }, ps = j.meshes[n.mesh].primitives.map(p => ({ P: al(p.attributes.POSITION), N: al(p.attributes.NORMAL), I: al(p.indices), m: j.materials[p.material] || {} }));
       for (const [ad, sec] of [['kati', p => p.m.alphaMode !== 'BLEND'], ['saydam', p => p.m.alphaMode === 'BLEND']]) {
         const s = ps.filter(sec), nv = s.reduce((a, p) => a + p.P.length / 3, 0), ni = s.reduce((a, p) => a + p.I.length, 0); if (!ni) continue;
         const q = { P: new Float32Array(nv * 3), N: new Float32Array(nv * 3), C: new Uint8Array(nv * 4), I: new Uint32Array(ni) }, KI = []; let v = 0, i = 0;

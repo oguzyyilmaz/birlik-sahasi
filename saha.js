@@ -22,7 +22,7 @@ function katalog(m) { // manifest.json'dan menüdeki bütün unsurları kurar
 }
 const DUR = ['Sağlam', 'Hasarlı', 'İmha'], DURP = ['Sağlam', 'Yaralı', 'Etkisiz'], PAKET = (p => p.get('paket') === '2b' ? '2b' : p.get('paket') === 'basit' || p.get('basit') === '1' ? 'basit' : '')(new URLSearchParams(location.search)), BASIT = PAKET === 'basit', IKI = PAKET === '2b', YOL = IKI ? '2b/' : BASIT ? 'basit/' : 'modeller/';
 // Bir düğümün görevi: hangi hasar alanına bağlı, hangi eksende kendi döner
-const ROL = (t, ad) => /^Top/.test(ad) ? { p: 'kd', a: 'k' } : /YakinSavunma|RAM/.test(ad) ? { p: 'sd', a: 's' } : /Radar/.test(ad) ? { p: 'gd', e: 'y', v: 1.6 } : /TailRotor/.test(ad) ? { p: 'rd', e: 'z', v: 22 } : /Prop/.test(ad) ? { p: 'rd', e: 'x', v: 20 } : { p: 'rd', e: 'y', v: /Lower|Arka/.test(ad) ? -14 : 14 };
+const ROL = (t, ad) => /^Top/.test(ad) ? { p: 'kd', a: 'k' } : /YakinSavunma|RAM/.test(ad) ? { p: 'sd', a: 's' } : /Radar/.test(ad) ? { p: 'gd', e: 'y', v: 1.6 } : /TailRotor/.test(ad) ? { p: 'rd', e: 'z', v: 22 } : /Prop/.test(ad) ? { p: 'rd', e: 'x', v: 20 } : /Rotor/.test(ad) ? { p: 'rd', e: 'y', v: /Lower|Arka/.test(ad) ? -14 : 14 } : { p: 'gd', sabit: 1 }; // adı tanınmayan düğüm (ör. gruptaki asker) gövdenin sabit parçasıdır
 const RENK = [[-1, 0, 0], [0, .66, .86], [.91, .19, .16], [.12, .69, .23]], CSS = ['#a9ad8a', '#00a8dc', '#e8302a', '#1faf3a']; // dost mavi, düşman kırmızı, tarafsız yeşil: net ve opak (NATO sembol renklerine yakın)
 const N = a => ((a % 360) + 360) % 360, RAD = Math.PI / 180, dar = () => innerWidth <= 700, yavas = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let S = [], sec = null, taraf = 0, opak = .6, opakI = .1, kilit = true, no = 1, kirli = true, rotor = 0, zaman = 0, geri = null, tutulan = null, panYer = null;
@@ -167,7 +167,8 @@ addEventListener('resize', kare);
 function parcalari(u, G, L) { // birliğin bütün düğümlerini dünya matrisleriyle listeler
   const t = T(u), kes = t.kat === 'Deniz araçları' ? 0 : undefined, bos = p => p === 'kd' ? u.kd > 0 : p === 'sd' && (u.sd > 0 || t.silahUst === 'turret' && u.kd > 0), at = (m, M, p, ust) => L.push({ m, M, id: u.id, ust, renk: RENK[u.f], durum: IKIDUR.includes(p) ? (bos(p) ? 3 : 0) : u[p], kes }); // kule ve silah: sağlam ya da hasarlı (içi boş çerçeve); kuleye bağlı silah kuleyle birlikte boşalır
   const don = (M, o, e, a) => M4.carp(M, M4.don(e, a, o[0], o[1], o[2])), B = V.mod[t.f.body]; if (!hazir(u)) return;
-  B.forEach((n, i) => { if (!i) return at(n, G, 'gd', 0); const r = ROL(t, n.ad); at(n, don(G, n.o, r.e || 'y', r.a ? -u[r.a] * RAD : u[r.p] ? 0 : rotor * r.v), r.p, 1); });
+  const yer = n => n.yaw || n.o[0] || n.o[1] || n.o[2] ? don(G, n.o, 'y', n.yaw) : G; // düğümün kendi konumu ve yönü (grup dosyalarında her asker ayrı düğüm)
+  B.forEach((n, i) => { if (!i) return at(n, yer(n), 'gd', 0); const r = ROL(t, n.ad); if (r.sabit) return at(n, yer(n), 'gd', 0); at(n, don(G, n.o, r.e || 'y', r.a ? -u[r.a] * RAD : u[r.p] ? 0 : rotor * r.v), r.p, 1); });
   let K = G; if (t.f.turret) { K = don(G, t.kuleP, 'y', -u.k * RAD); V.mod[t.f.turret].forEach(n => at(n, K, 'kd', 1)); }
   if (t.f.gun) { const M = don(t.silahUst === 'turret' ? K : G, t.silahP, 'y', -u.s * RAD); V.mod[t.f.gun].forEach(n => at(n, M, 'sd', 2)); }
 }

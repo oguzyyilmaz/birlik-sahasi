@@ -11,7 +11,8 @@ const KOK = path.join(__dirname, '..');
     for (let i = 0; i < A.length; i++) {
       const t = TUR[A[i]]; await Promise.all(Object.values(t.f).map(model)); const lo = [9e9, 9e9, 9e9], hi = [-9e9, -9e9, -9e9], L = []; parcalari(yeni({ t: A[i] }), M4.donY(0, 0, 0, 0), L);
       for (const q of L) for (let k = 0; k < 8; k++) { const P = [0, 1, 2].map(j => k >> j & 1 ? q.m.hi[j] : q.m.lo[j]); for (let j = 0; j < 3; j++) { const v = q.M[j] * P[0] + q.M[4 + j] * P[1] + q.M[8 + j] * P[2] + q.M[12 + j]; lo[j] = Math.min(lo[j], v); hi[j] = Math.max(hi[j], v); } }
-      const r = Math.hypot(...[0, 1, 2].map(j => hi[j] - lo[j])) / 2; Object.assign(V.cam, { x: (lo[0] + hi[0]) / 2, y: (lo[1] + hi[1]) / 2, z: (lo[2] + hi[2]) / 2, yaw: .55, pitch: .42, d: r * 2.3 });
+      const r = Math.hypot(...[0, 1, 2].map(j => hi[j] - lo[j])) / 2; const grup = t.kat === 'Piyade / personel' && Math.max(hi[0] - lo[0], hi[2] - lo[2]) > 2; // asker grupları yukarıdan: askerler arka arkaya binmesin
+      Object.assign(V.cam, { x: (lo[0] + hi[0]) / 2, y: (lo[1] + hi[1]) / 2, z: (lo[2] + hi[2]) / 2, yaw: grup ? .25 : .55, pitch: grup ? 1.0 : .42, d: r * (grup ? 2.7 : 2.3) });
       V.ciz(L, { zemin: false, T: 0, dpr: 1, opak: 1 }); x.drawImage(c, i % SN * W, Math.floor(i / SN) * H, W, H);
     }
     return [A.length, o.toDataURL('image/webp', .82)];
