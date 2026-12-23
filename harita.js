@@ -55,7 +55,7 @@ class CesiumCizim {
         for (const m of t.materials) { m.doubleSided = true; if (renk[0] >= 0 && /^boya2?$/.test(m.name)) m.pbrMetallicRoughness.baseColorFactor = [...renk.map(c => Math.pow(c, 2.2) * (m.name === 'boya' ? .78 : .5)), 1]; }
         return glbYaz(t, bin);
       });
-      q.kenar = renk => this.adres(q.no + '|k' + renk, () => { const g = GLB.coz(buf)[i].kati; let lo = 9e9, hi = -9e9; for (const v of g.P) { lo = Math.min(lo, v); hi = Math.max(hi, v); } return cizgiGlb(GLB.kenarlar(g.P, g.I, hi - lo), renk); });
+      q.kenar = renk => this.adres(q.no + '|k' + renk, () => { const g = GLB.coz(buf)[i].kati; let lo = 9e9, hi = -9e9; for (const v of g.P) { lo = Math.min(lo, v); hi = Math.max(hi, v); } return cizgiGlb(GLB.kenarlar(g.P, g.KI || g.I, hi - lo), renk); });
       return q;
     });
   }

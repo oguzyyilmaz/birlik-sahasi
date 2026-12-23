@@ -50,7 +50,7 @@ r=mix(r,vec3(.043,.27,.32),smoothstep(menzil*.55,menzil,distance(w,C)));r=mix(r,
     this.mod[ad] = m;
   }
   kenarHazirla(q) {
-    const g = this.g, p = q.kati, E = GLB.kenarlar(p.P, p.I, Math.max(...[0, 1, 2].map(i => q.hi[i] - q.lo[i]))); p.P = p.I = null;
+    const g = this.g, p = q.kati, E = GLB.kenarlar(p.P, p.KI || p.I, Math.max(...[0, 1, 2].map(i => q.hi[i] - q.lo[i]))); p.P = p.I = p.KI = null;
     p.kvao = g.createVertexArray(); g.bindVertexArray(p.kvao); g.bindBuffer(g.ARRAY_BUFFER, this.uc); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
     this.tampon(g.ARRAY_BUFFER, E); for (const [l, o] of [[1, 0], [2, 12]]) { g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 3, g.FLOAT, false, 24, o); g.vertexAttribDivisor(l, 1); } p.kn = E.length / 6; g.bindVertexArray(null);
   }

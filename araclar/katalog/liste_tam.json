@@ -1,1 +1,2370 @@
-[{"k":"PARS","ad":"PARS","kat":"Araçlar","L":7.08,"H":3.9,"W":3.08},{"k":"M60A3","ad":"M60A3","kat":"Araçlar","L":7.07,"H":1.72,"W":3.63},{"k":"Challenger 2","ad":"Challenger 2","kat":"Araçlar","L":8.45,"H":1.67,"W":3.58},{"k":"M1A1","ad":"M1A1","kat":"Araçlar","L":8.04,"H":1.64,"W":3.79},{"k":"T-72","ad":"T-72","kat":"Araçlar","L":7.46,"H":1.59,"W":3.62},{"k":"T-55","ad":"T-55","kat":"Araçlar","L":6.71,"H":1.59,"W":3.27},{"k":"T-62","ad":"T-62","kat":"Araçlar","L":7.13,"H":1.59,"W":3.3},{"k":"BTR 60","ad":"BTR 60","kat":"Araçlar","L":7.82,"H":3.62,"W":3.01},{"k":"VAB","ad":"VAB","kat":"Araçlar","L":6.16,"H":3.76,"W":2.67},{"k":"Mowag Piranha II","ad":"Mowag Piranha II","kat":"Araçlar","L":6.51,"H":3.55,"W":2.68},{"k":"PARS III 8X8","ad":"PARS III 8X8","kat":"Araçlar","L":8.18,"H":3.95,"W":3.18},{"k":"SABER-25","ad":"SABER-25","kat":"Araçlar","L":5.31,"H":3.56,"W":3.02},{"k":"PARS III 8X8 (RUAG)","ad":"PARS III 8X8 (RUAG)","kat":"Araçlar","L":8.18,"H":3.95,"W":3.18},{"k":"RUAG","ad":"RUAG","kat":"Araçlar","L":8.18,"H":3.95,"W":3.18},{"k":"BMP-1","ad":"BMP-1","kat":"Araçlar","L":6.87,"H":3.18,"W":3.14},{"k":"BMP-2","ad":"BMP-2","kat":"Araçlar","L":6.87,"H":3.18,"W":3.14},{"k":"BMP-3","ad":"BMP-3","kat":"Araçlar","L":7.21,"H":3.42,"W":3.35},{"k":"M113 A1","ad":"M113 A1","kat":"Araçlar","L":4.97,"H":3.53,"W":2.89},{"k":"BRDM","ad":"BRDM","kat":"Araçlar","L":5.93,"H":3.55,"W":2.53},{"k":"ACV300","ad":"ACV300","kat":"Araçlar","L":5.31,"H":3.56,"W":3.02},{"k":"PT-91","ad":"PT-91","kat":"Araçlar","L":7.46,"H":1.59,"W":3.62},{"k":"TANK WITH SCISSOR BRIDGE","ad":"TANK WITH SCISSOR BRIDGE","kat":"Araçlar","L":9.55,"H":2.79,"W":3.63},{"k":"MINE PLOUGH TANK","ad":"MINE PLOUGH TANK","kat":"Araçlar","L":9.5,"H":4.23,"W":3.85},{"k":"M48A5T2","ad":"M48A5T2","kat":"Araçlar","L":6.52,"H":1.67,"W":3.63},{"k":"M60T","ad":"M60T","kat":"Araçlar","L":7.07,"H":1.72,"W":3.66},{"k":"T-80","ad":"T-80","kat":"Araçlar","L":7.5,"H":1.65,"W":3.71},{"k":"T-90","ad":"T-90","kat":"Araçlar","L":7.46,"H":1.59,"W":3.62},{"k":"Merkava","ad":"Merkava","kat":"Araçlar","L":7.82,"H":1.74,"W":3.85},{"k":"T14 Armata","ad":"T14 Armata","kat":"Araçlar","L":8.72,"H":1.74,"W":3.83},{"k":"Kobra-1 Keskin","ad":"Kobra-1 Keskin","kat":"Araçlar","L":5.61,"H":3.9,"W":2.74},{"k":"Kobra-2","ad":"Kobra-2","kat":"Araçlar","L":6.45,"H":4.05,"W":3.07},{"k":"Kirpi-2","ad":"Kirpi-2","kat":"Araçlar","L":7.63,"H":4.75,"W":3.03},{"k":"Kirpi 1","ad":"Kirpi 1","kat":"Araçlar","L":7.63,"H":4.65,"W":3.03},{"k":"Cobra 1","ad":"Cobra 1","kat":"Araçlar","L":5.61,"H":3.9,"W":2.74},{"k":"Vuran","ad":"Vuran","kat":"Araçlar","L":6.41,"H":4.35,"W":3.02},{"k":"Ejder Yalçın","ad":"Ejder Yalçın","kat":"Araçlar","L":5.97,"H":4.1,"W":3},{"k":"AV8","ad":"AV8","kat":"Araçlar","L":8.18,"H":4,"W":3.18},{"k":"BTR-80","ad":"BTR-80","kat":"Araçlar","L":7.91,"H":3.68,"W":3.08},{"k":"BTR-90","ad":"BTR-90","kat":"Araçlar","L":7.9,"H":3.78,"W":3.38},{"k":"M1126 Stryker","ad":"M1126 Stryker","kat":"Araçlar","L":7.13,"H":3.72,"W":2.9},{"k":"Pars Silah Taşıyıcı","ad":"Pars Silah Taşıyıcı","kat":"Araçlar","L":5.38,"H":3.45,"W":2.68},{"k":"HIZIR","ad":"HIZIR","kat":"Araçlar","L":6.11,"H":4.25,"W":3.02},{"k":"Amazon","ad":"Amazon","kat":"Araçlar","L":5.49,"H":4.1,"W":2.87},{"k":"Aktan (Zırhlı)","ad":"Aktan (Zırhlı)","kat":"Araçlar","L":9.26,"H":3.5,"W":3.15},{"k":"Aktan (Zırhsız)","ad":"Aktan (Zırhsız)","kat":"Araçlar","L":9.26,"H":3.35,"W":3.1},{"k":"ZSU-23-4","ad":"ZSU-23-4","kat":"Araçlar","L":6.66,"H":1.42,"W":3.13},{"k":"ZMA-FNSS","ad":"ZMA-FNSS","kat":"Araçlar","L":5.31,"H":3.56,"W":3.02},{"k":"Leonidas-2","ad":"Leonidas-2","kat":"Araçlar","L":5.94,"H":3.32,"W":2.86},{"k":"BMP-1P","ad":"BMP-1P","kat":"Araçlar","L":6.87,"H":3.18,"W":3.14},{"k":"GZPT-FNSS","ad":"GZPT-FNSS","kat":"Araçlar","L":5.31,"H":3.56,"W":3.02},{"k":"MARDER-1A3","ad":"MARDER-1A3","kat":"Araçlar","L":7.08,"H":3.6,"W":3.58},{"k":"Kaplan Silah Taşıyıcı","ad":"Kaplan Silah Taşıyıcı","kat":"Araçlar","L":5.64,"H":3.25,"W":3},{"k":"Köprücü Tank","ad":"Köprücü Tank","kat":"Araçlar","L":10.6,"H":2.7,"W":3.4},{"k":"Pulluklu Tank","ad":"Pulluklu Tank","kat":"Araçlar","L":9.5,"H":4.23,"W":3.85},{"k":"Armoured Vehicle Launched Bridge","ad":"Armoured Vehicle Launched Bridge","kat":"Araçlar","L":9.55,"H":2.79,"W":3.63},{"k":"M60 SARP MONO","ad":"M60 SARP MONO","kat":"Araçlar","L":9.5,"H":4.23,"W":3.85},{"k":"M60 SARP DUAL","ad":"M60 SARP DUAL","kat":"Araçlar","L":9.52,"H":4.05,"W":3.63},{"k":"M60 SHARP-SHOOTER","ad":"M60 SHARP-SHOOTER","kat":"Araçlar","L":9.52,"H":4.05,"W":3.63},{"k":"CGF_T-64","ad":"T-64","kat":"Araçlar","L":7.04,"H":1.49,"W":3.48},{"k":"CGF_LEO1A5","ad":"Leopard 1A5","kat":"Araçlar","L":7.21,"H":1.58,"W":3.4},{"k":"CGF_LEO2A6","ad":"Leopard 2A6","kat":"Araçlar","L":7.82,"H":1.74,"W":3.85},{"k":"CGF_M1A2","ad":"M1A2 Abrams","kat":"Araçlar","L":8.04,"H":1.64,"W":3.79},{"k":"CGF_ALTAY","ad":"Altay","kat":"Araçlar","L":7.52,"H":1.78,"W":3.98},{"k":"CGF_M60TM_FIRAT","ad":"M60TM Fırat","kat":"Araçlar","L":7.07,"H":1.72,"W":3.86},{"k":"CGF_M60TM_VOLKAN","ad":"M60TM Volkan","kat":"Araçlar","L":7.07,"H":1.95,"W":3.86},{"k":"OWNSHIP_ZPTZMA","ad":"ZPT / ZMA UKSS","kat":"Araçlar","L":5.31,"H":3.56,"W":3.02},{"k":"CGF_M113_A2","ad":"M113 A2","kat":"Araçlar","L":4.97,"H":3.53,"W":2.89},{"k":"CGF_TTZA","ad":"TTZA","kat":"Araçlar","L":6.65,"H":4.25,"W":3.02},{"k":"CGF_ADVANCED ARMORED PERSONNEL CARRIER","ad":"Gelişmiş ZPT","kat":"Araçlar","L":7.18,"H":3.95,"W":2.98},{"k":"CGF_ASKERI_TEKERLEKLI","ad":"Askeri Tekerlekli","kat":"Araçlar","L":6.96,"H":4.45,"W":3.02},{"k":"CGF_ARMORED_COMBAT_VEHICLE","ad":"Zırhlı Muharebe Aracı","kat":"Araçlar","L":6.58,"H":3.8,"W":2.93},{"k":"CGF_90","ad":"CGF 90","kat":"Araçlar","L":6.18,"H":3.6,"W":2.78},{"k":"CGF_MILITARY_TRUCK","ad":"Askeri Kamyon","kat":"Araçlar","L":8.39,"H":3.35,"W":3.1},{"k":"CGF_PICKUP TRUCK","ad":"Pikap","kat":"Araçlar","L":5.37,"H":1.88,"W":2.17},{"k":"CGF_SIVIL_ARAC","ad":"Sivil Araç","kat":"Araçlar","L":4.52,"H":1.65,"W":2.17},{"k":"CGF_CAR-2","ad":"Otomobil 2","kat":"Araçlar","L":4.12,"H":1.5,"W":2.07},{"k":"CGF_KURTARICI","ad":"Kurtarıcı","kat":"Araçlar","L":9.6,"H":3.96,"W":3.15},{"k":"CGF_TANK_CARRIER","ad":"Tank Taşıyıcı","kat":"Araçlar","L":15.3,"H":3.5,"W":3.35},{"k":"CGF_TANK_CARRIER_2","ad":"Tank Taşıyıcı 2","kat":"Araçlar","L":17.76,"H":3.65,"W":3.35},{"k":"CGF_TANK_CARRIER_3","ad":"Tank Taşıyıcı 3","kat":"Araçlar","L":16.3,"H":3.55,"W":3.35},{"k":"MILITARY WHEELED","ad":"MILITARY WHEELED","kat":"Kara araçları","L":6.78,"H":3.3,"W":3.1},{"k":"Unimog","ad":"Unimog","kat":"Kara araçları","L":5.48,"H":3.1,"W":2.9},{"k":"Ural","ad":"Ural","kat":"Kara araçları","L":7.58,"H":3.25,"W":3.1},{"k":"Humvee","ad":"Humvee","kat":"Kara araçları","L":4.98,"H":3.63,"W":2.68},{"k":"BMC Kamyon","ad":"BMC Kamyon","kat":"Kara araçları","L":8.39,"H":3.35,"W":3.1},{"k":"BMC Tank Taşıyıcı","ad":"BMC Tank Taşıyıcı","kat":"Kara araçları","L":18.53,"H":3.7,"W":3.35},{"k":"Mercedes Tank Taşıyıcı","ad":"Mercedes Tank Taşıyıcı","kat":"Kara araçları","L":15.83,"H":3.85,"W":3.35},{"k":"Scania Tank Taşıyıcı","ad":"Scania Tank Taşıyıcı","kat":"Kara araçları","L":16.45,"H":4,"W":3.35},{"k":"Zırhlı Tank Taşıyıcı","ad":"Zırhlı Tank Taşıyıcı","kat":"Kara araçları","L":19.23,"H":3.65,"W":3.35},{"k":"Zırhlı Ambulans","ad":"Zırhlı Ambulans","kat":"Kara araçları","L":7,"H":3.3,"W":3.1},{"k":"MKE Yavuz T-155","ad":"MKE Yavuz T-155","kat":"Kara araçları","L":9.38,"H":3.45,"W":3.15},{"k":"M-88 Tank Kurtarıcı","ad":"M-88 Tank Kurtarıcı","kat":"Kara araçları","L":9.3,"H":4.3,"W":3.43},{"k":"Tamay Kurtarıcı","ad":"Tamay Kurtarıcı","kat":"Kara araçları","L":9.15,"H":3.46,"W":3.63},{"k":"İstihkam Savaş Aracı","ad":"İstihkam Savaş Aracı","kat":"Kara araçları","L":7.67,"H":3.75,"W":3.49},{"k":"Bombalı Kamikaze Araç","ad":"Bombalı Kamikaze Araç","kat":"Kara araçları","L":5.42,"H":1.88,"W":2.17},{"k":"Jeep Comanche","ad":"Jeep Comanche","kat":"Kara araçları","L":4.37,"H":1.72,"W":2.07},{"k":"Panhard VBL","ad":"Panhard VBL","kat":"Kara araçları","L":4.31,"H":3.5,"W":2.54},{"k":"Bus","ad":"Bus","kat":"Kara araçları","L":12.21,"H":3.32,"W":2.94},{"k":"Mini Bus","ad":"Mini Bus","kat":"Kara araçları","L":6.41,"H":2.65,"W":2.49},{"k":"Kamyon","ad":"Kamyon","kat":"Kara araçları","L":7.38,"H":3.2,"W":3.05},{"k":"Otomobil","ad":"Otomobil","kat":"Kara araçları","L":4.67,"H":1.45,"W":2.12},{"k":"Motosiklet","ad":"Motosiklet","kat":"Kara araçları","L":2.08,"H":1,"W":0.81},{"k":"Ambulans","ad":"Ambulans","kat":"Kara araçları","L":5.99,"H":2.66,"W":2.32},{"k":"Otobüs","ad":"Otobüs","kat":"Kara araçları","L":12.71,"H":3.5,"W":2.94},{"k":"Minibüs","ad":"Minibüs","kat":"Kara araçları","L":5.99,"H":2.55,"W":2.32},{"k":"Toyota Pikap","ad":"Toyota Pikap","kat":"Kara araçları","L":5.37,"H":1.88,"W":2.17},{"k":"DRONE","ad":"DRONE","kat":"Hava araçları","L":1.35,"H":0.41,"W":1.33},{"k":"JET","ad":"JET","kat":"Hava araçları","L":13.85,"H":3.35,"W":10.12},{"k":"F-16","ad":"F-16","kat":"Hava araçları","L":16,"H":4.41,"W":10.08},{"k":"F-4","ad":"F-4","kat":"Hava araçları","L":19.55,"H":4.37,"W":11.72},{"k":"F-35","ad":"F-35","kat":"Hava araçları","L":15.95,"H":3.42,"W":10.7},{"k":"Su-50","ad":"Su-50","kat":"Hava araçları","L":21.45,"H":3.55,"W":14},{"k":"Su-39","ad":"Su-39","kat":"Hava araçları","L":16.05,"H":3.73,"W":14.72},{"k":"MIG-29","ad":"MIG-29","kat":"Hava araçları","L":18.4,"H":3.97,"W":11.3},{"k":"MIG-35","ad":"MIG-35","kat":"Hava araçları","L":18.4,"H":3.97,"W":11.3},{"k":"Eurofighter","ad":"Eurofighter","kat":"Hava araçları","L":16.6,"H":4.62,"W":11.52},{"k":"Paramotor","ad":"Paramotor","kat":"Hava araçları","L":2.11,"H":6.3,"W":9.17},{"k":"FPV-İHA","ad":"FPV-İHA","kat":"Hava araçları","L":0.34,"H":0.22,"W":0.34},{"k":"Bombalı-İHA","ad":"Bombalı-İHA","kat":"Hava araçları","L":1.08,"H":0.41,"W":1.17},{"k":"Predator-IHA","ad":"Predator-IHA","kat":"Hava araçları","L":8.28,"H":2.17,"W":14.8},{"k":"Heron-IHA","ad":"Heron-IHA","kat":"Hava araçları","L":8.7,"H":2.72,"W":16.6},{"k":"Bayraktar-IHA","ad":"Bayraktar-IHA","kat":"Hava araçları","L":7.3,"H":2.77,"W":12},{"k":"Anka-IHA","ad":"Anka-IHA","kat":"Hava araçları","L":8.23,"H":2.96,"W":17.56},{"k":"Serçe","ad":"Serçe","kat":"Hava araçları","L":0.84,"H":0.27,"W":0.86},{"k":"İnsanlı Keşif Uçağı (İKU)","ad":"İnsanlı Keşif Uçağı (İKU)","kat":"Hava araçları","L":14.3,"H":4.18,"W":16.82},{"k":"Westland Lynx","ad":"Westland Lynx","kat":"Hava araçları","L":14.83,"H":4.96,"W":12.66},{"k":"NHIndustries NH90","ad":"NHIndustries NH90","kat":"Hava araçları","L":17.94,"H":5.99,"W":16.01},{"k":"AH64","ad":"AH64","kat":"Hava araçları","L":16.56,"H":5.63,"W":14.43},{"k":"MI 17","ad":"MI 17","kat":"Hava araçları","L":22.54,"H":6.2,"W":20},{"k":"ATTACK HELICOPTER","ad":"ATTACK HELICOPTER","kat":"Hava araçları","L":14.38,"H":4.31,"W":11.22},{"k":"GENERAL PURPOSE HELICOPTER","ad":"GENERAL PURPOSE HELICOPTER","kat":"Hava araçları","L":19,"H":5.89,"W":16.19},{"k":"AH-64 Apache","ad":"AH-64 Apache","kat":"Hava araçları","L":16.56,"H":5.63,"W":14.43},{"k":"MI-28","ad":"MI-28","kat":"Hava araçları","L":19.13,"H":6.24,"W":16.24},{"k":"T-129 ATAK","ad":"T-129 ATAK","kat":"Hava araçları","L":14.38,"H":4.31,"W":11.22},{"k":"Kamov K-50","ad":"Kamov K-50","kat":"Hava araçları","L":14.77,"H":5.29,"W":12.63},{"k":"AH-1W Super Cobra","ad":"AH-1W Super Cobra","kat":"Hava araçları","L":15.86,"H":4.19,"W":3.75},{"k":"MI-24 Hind","ad":"MI-24 Hind","kat":"Hava araçları","L":19.69,"H":6.09,"W":16.3},{"k":"UH-60 Blackhawk","ad":"UH-60 Blackhawk","kat":"Hava araçları","L":19,"H":5.89,"W":16.19},{"k":"CH-47 Chinook","ad":"CH-47 Chinook","kat":"Hava araçları","L":27.18,"H":5.61,"W":15.93},{"k":"CGF_SU35","ad":"Su-35","kat":"Hava araçları","L":22.55,"H":4.85,"W":15.02},{"k":"CGF_IHA","ad":"İHA","kat":"Hava araçları","L":3.57,"H":1.23,"W":4.4},{"k":"Fırkateyn","ad":"Fırkateyn","kat":"Deniz araçları","L":122.04,"H":33,"W":14.8},{"k":"Çıkartma Gemisi","ad":"Çıkartma Gemisi","kat":"Deniz araçları","L":82.66,"H":22.2,"W":13.5},{"k":"Yolcu Gemisi","ad":"Yolcu Gemisi","kat":"Deniz araçları","L":186.44,"H":46.6,"W":29.8},{"k":"Korvet","ad":"Korvet","kat":"Deniz araçları","L":103.09,"H":29.9,"W":14.4},{"k":"Unarmed Foreign Soldier","ad":"Unarmed Foreign Soldier","kat":"Piyade / personel","L":0.35,"H":1.78,"W":0.6},{"k":"Unarmed Oman Soldier","ad":"Unarmed Oman Soldier","kat":"Piyade / personel","L":0.35,"H":1.77,"W":0.6},{"k":"Foreign Soldier With Riffle","ad":"Foreign Soldier With Riffle","kat":"Piyade / personel","L":0.85,"H":1.8,"W":0.6},{"k":"Foreign Soldier With Machine Gun","ad":"Foreign Soldier With Machine Gun","kat":"Piyade / personel","L":1.33,"H":1.8,"W":0.6},{"k":"Oman Soldier With Riffle","ad":"Oman Soldier With Riffle","kat":"Piyade / personel","L":1.1,"H":1.8,"W":0.6},{"k":"Oman Soldier With Machine Gun","ad":"Oman Soldier With Machine Gun","kat":"Piyade / personel","L":1.48,"H":1.8,"W":0.6},{"k":"Male Civilian Pedestrian","ad":"Male Civilian Pedestrian","kat":"Piyade / personel","L":0.82,"H":1.79,"W":0.62},{"k":"Female Civilian Pedestrian","ad":"Female Civilian Pedestrian","kat":"Piyade / personel","L":0.77,"H":1.68,"W":0.55},{"k":"ARMED ENEMY TYPE 1","ad":"ARMED ENEMY TYPE 1","kat":"Piyade / personel","L":0.85,"H":1.76,"W":0.6},{"k":"ARMED ENEMY TYPE 2","ad":"ARMED ENEMY TYPE 2","kat":"Piyade / personel","L":1.13,"H":1.76,"W":0.54},{"k":"UNARMED ENEMY","ad":"UNARMED ENEMY","kat":"Piyade / personel","L":0.37,"H":1.76,"W":0.6},{"k":"KISIM TSK Personeli","ad":"KISIM TSK Personeli","kat":"Piyade / personel","L":6.15,"H":1.8,"W":11.78},{"k":"MANGA TSK Personeli","ad":"MANGA TSK Personeli","kat":"Piyade / personel","L":5.99,"H":1.8,"W":5.41},{"k":"TAKIM TSK Personeli","ad":"TAKIM TSK Personeli","kat":"Piyade / personel","L":9.01,"H":1.8,"W":20.14},{"k":"TİM TSK Personeli","ad":"TİM TSK Personeli","kat":"Piyade / personel","L":3.42,"H":1.8,"W":3.05},{"k":"KISIM Yabancı Asker","ad":"KISIM Yabancı Asker","kat":"Piyade / personel","L":6.15,"H":1.8,"W":11.78},{"k":"MANGA Yabancı Asker","ad":"MANGA Yabancı Asker","kat":"Piyade / personel","L":5.99,"H":1.8,"W":5.41},{"k":"TAKIM Yabancı Asker","ad":"TAKIM Yabancı Asker","kat":"Piyade / personel","L":9.01,"H":1.8,"W":20.14},{"k":"TİM Yabancı Asker","ad":"TİM Yabancı Asker","kat":"Piyade / personel","L":3.42,"H":1.8,"W":3.05},{"k":"KISIM Terörist","ad":"KISIM Terörist","kat":"Piyade / personel","L":5.99,"H":1.76,"W":11.78},{"k":"MANGA Terörist","ad":"MANGA Terörist","kat":"Piyade / personel","L":5.97,"H":1.76,"W":5.41},{"k":"TAKIM Terörist","ad":"TAKIM Terörist","kat":"Piyade / personel","L":9,"H":1.76,"W":20.14},{"k":"TİM Terörist","ad":"TİM Terörist","kat":"Piyade / personel","L":3.26,"H":1.76,"W":3.05},{"k":"Tabancalı Yabancı Asker","ad":"Tabancalı Yabancı Asker","kat":"Piyade / personel","L":0.9,"H":1.8,"W":0.5},{"k":"Tabancalı Terörist","ad":"Tabancalı Terörist","kat":"Piyade / personel","L":0.9,"H":1.76,"W":0.5},{"k":"Piyade Tüfekli TSK Personeli","ad":"Piyade Tüfekli TSK Personeli","kat":"Piyade / personel","L":1.1,"H":1.8,"W":0.6},{"k":"Piyade Tüfekli Yabancı Asker","ad":"Piyade Tüfekli Yabancı Asker","kat":"Piyade / personel","L":1.1,"H":1.8,"W":0.6},{"k":"Piyade Tüfekli Terörist","ad":"Piyade Tüfekli Terörist","kat":"Piyade / personel","L":0.85,"H":1.76,"W":0.6},{"k":"Makineli Tüfekli TSK Personeli","ad":"Makineli Tüfekli TSK Personeli","kat":"Piyade / personel","L":1.48,"H":1.8,"W":0.6},{"k":"Makineli Tüfekli Yabancı Asker","ad":"Makineli Tüfekli Yabancı Asker","kat":"Piyade / personel","L":1.48,"H":1.8,"W":0.6},{"k":"Makineli Tüfekli Terörist","ad":"Makineli Tüfekli Terörist","kat":"Piyade / personel","L":1.33,"H":1.76,"W":0.6},{"k":"TAS TSK Personeli","ad":"TAS TSK Personeli","kat":"Piyade / personel","L":1.42,"H":1.8,"W":0.6},{"k":"TAS Yabancı Asker","ad":"TAS Yabancı Asker","kat":"Piyade / personel","L":1.42,"H":1.8,"W":0.6},{"k":"TAS Terörist","ad":"TAS Terörist","kat":"Piyade / personel","L":1.41,"H":1.76,"W":0.6},{"k":"TAS Timi Yabancı Asker","ad":"TAS Timi Yabancı Asker","kat":"Piyade / personel","L":2.92,"H":1.8,"W":3.65},{"k":"TAS Timi Terörist","ad":"TAS Timi Terörist","kat":"Piyade / personel","L":2.68,"H":1.76,"W":3.65},{"k":"Silahlı Sivil","ad":"Silahlı Sivil","kat":"Piyade / personel","L":0.85,"H":1.78,"W":0.6},{"k":"Canlı Bomba Terörist","ad":"Canlı Bomba Terörist","kat":"Piyade / personel","L":0.37,"H":1.76,"W":0.6},{"k":"Silahsız TSK Personeli","ad":"Silahsız TSK Personeli","kat":"Piyade / personel","L":0.35,"H":1.78,"W":0.6},{"k":"Silahsız Yabancı Asker","ad":"Silahsız Yabancı Asker","kat":"Piyade / personel","L":0.35,"H":1.77,"W":0.6},{"k":"Silahsız Terörist","ad":"Silahsız Terörist","kat":"Piyade / personel","L":0.37,"H":1.76,"W":0.6},{"k":"Erkek","ad":"Erkek","kat":"Piyade / personel","L":0.35,"H":1.78,"W":0.59},{"k":"Kadın","ad":"Kadın","kat":"Piyade / personel","L":0.37,"H":1.66,"W":0.55},{"k":"Çocuk","ad":"Çocuk","kat":"Piyade / personel","L":0.56,"H":1.29,"W":0.41},{"k":"Sokak Lambası Tip 1","ad":"Sokak Lambası Tip 1","kat":"Yapılar ve nesneler","L":2.5,"H":8.32,"W":0.6},{"k":"Sokak Lambası Tip 2","ad":"Sokak Lambası Tip 2","kat":"Yapılar ve nesneler","L":0.6,"H":9.1,"W":4.4},{"k":"Sokak Lambası Tip 3","ad":"Sokak Lambası Tip 3","kat":"Yapılar ve nesneler","L":0.6,"H":4.35,"W":0.6},{"k":"Labut","ad":"Labut","kat":"Yapılar ve nesneler","L":0.23,"H":0.84,"W":0.23},{"k":"Guide","ad":"Guide","kat":"Yapılar ve nesneler","L":0.67,"H":1.76,"W":0.64},{"k":"Camel","ad":"Camel","kat":"Yapılar ve nesneler","L":3.48,"H":2.44,"W":0.86},{"k":"House Type 1","ad":"House Type 1","kat":"Yapılar ve nesneler","L":10.63,"H":6.54,"W":10.87},{"k":"House Type 2","ad":"House Type 2","kat":"Yapılar ve nesneler","L":10.8,"H":8.76,"W":11.9},{"k":"House Type 3","ad":"House Type 3","kat":"Yapılar ve nesneler","L":10.51,"H":6.36,"W":9.32},{"k":"House Type 4","ad":"House Type 4","kat":"Yapılar ve nesneler","L":10.51,"H":7.56,"W":13.47},{"k":"House Type 5","ad":"House Type 5","kat":"Yapılar ve nesneler","L":7.78,"H":5.98,"W":8.87},{"k":"Build Type 1","ad":"Build Type 1","kat":"Yapılar ve nesneler","L":13.9,"H":22.2,"W":21},{"k":"Build Type 2","ad":"Build Type 2","kat":"Yapılar ve nesneler","L":15.9,"H":31.8,"W":25},{"k":"Build Type 3","ad":"Build Type 3","kat":"Yapılar ve nesneler","L":21,"H":56.6,"W":21},{"k":"Build Type 4","ad":"Build Type 4","kat":"Yapılar ve nesneler","L":24.67,"H":8.52,"W":14.64},{"k":"Build Type 5","ad":"Build Type 5","kat":"Yapılar ve nesneler","L":10.57,"H":8.9,"W":16.47},{"k":"Bina Tip 6","ad":"Bina Tip 6","kat":"Yapılar ve nesneler","L":20.06,"H":16.4,"W":37},{"k":"Bina Tip 7","ad":"Bina Tip 7","kat":"Yapılar ve nesneler","L":20.5,"H":23.2,"W":35},{"k":"Bina Tip 8","ad":"Bina Tip 8","kat":"Yapılar ve nesneler","L":26.67,"H":15.5,"W":24.5},{"k":"Bina Tip 9","ad":"Bina Tip 9","kat":"Yapılar ve nesneler","L":26.6,"H":8.31,"W":18.6},{"k":"Bina Tip 10","ad":"Bina Tip 10","kat":"Yapılar ve nesneler","L":17.9,"H":41.4,"W":19},{"k":"Ev-Yapı Tip 1","ad":"Ev-Yapı Tip 1","kat":"Yapılar ve nesneler","L":8.51,"H":5.1,"W":12.47},{"k":"Ev-Yapı Tip 2","ad":"Ev-Yapı Tip 2","kat":"Yapılar ve nesneler","L":9.51,"H":11.1,"W":9.47},{"k":"Ev-Yapı Tip 3","ad":"Ev-Yapı Tip 3","kat":"Yapılar ve nesneler","L":6.34,"H":4.66,"W":6.35},{"k":"Ev-Yapı Tip 4","ad":"Ev-Yapı Tip 4","kat":"Yapılar ve nesneler","L":12.63,"H":10.1,"W":14.87},{"k":"Ev-Yapı Tip 5","ad":"Ev-Yapı Tip 5","kat":"Yapılar ve nesneler","L":9.6,"H":3.3,"W":10.4},{"k":"Ev-Yapı Tip 6","ad":"Ev-Yapı Tip 6","kat":"Yapılar ve nesneler","L":4.3,"H":8.53,"W":4.3},{"k":"Ev-Yapı Tip 7","ad":"Ev-Yapı Tip 7","kat":"Yapılar ve nesneler","L":7.2,"H":17.01,"W":7.2},{"k":"Ev-Yapı Tip 8","ad":"Ev-Yapı Tip 8","kat":"Yapılar ve nesneler","L":12.67,"H":4.96,"W":8.64},{"k":"Ev-Yapı Tip 9","ad":"Ev-Yapı Tip 9","kat":"Yapılar ve nesneler","L":7.78,"H":8.98,"W":7.87},{"k":"Ev-Yapı Tip 10","ad":"Ev-Yapı Tip 10","kat":"Yapılar ve nesneler","L":13.9,"H":19,"W":31},{"k":"Bridge Type 1","ad":"Bridge Type 1","kat":"Yapılar ve nesneler","L":30,"H":6.31,"W":9},{"k":"Bridge Type 2","ad":"Bridge Type 2","kat":"Yapılar ve nesneler","L":36,"H":6.31,"W":8.1},{"k":"Bridge Type 3","ad":"Bridge Type 3","kat":"Yapılar ve nesneler","L":40.19,"H":10.67,"W":8.8},{"k":"Bush Type 1","ad":"Bush Type 1","kat":"Yapılar ve nesneler","L":2.36,"H":1.09,"W":2.16},{"k":"Bush Type 2","ad":"Bush Type 2","kat":"Yapılar ve nesneler","L":1.69,"H":1.21,"W":1.72},{"k":"Bush Type 3","ad":"Bush Type 3","kat":"Yapılar ve nesneler","L":2.94,"H":1.03,"W":2.11},{"k":"Sandbags","ad":"Sandbags","kat":"Yapılar ve nesneler","L":1.48,"H":0.83,"W":3.71},{"k":"Stone Type 1","ad":"Stone Type 1","kat":"Yapılar ve nesneler","L":0.64,"H":0.4,"W":0.51},{"k":"Stone Type 2","ad":"Stone Type 2","kat":"Yapılar ve nesneler","L":1.17,"H":0.7,"W":0.99},{"k":"Stone Type 3","ad":"Stone Type 3","kat":"Yapılar ve nesneler","L":1.65,"H":0.93,"W":1.45},{"k":"Stone Type 4","ad":"Stone Type 4","kat":"Yapılar ve nesneler","L":2.41,"H":1.61,"W":2.01},{"k":"Stone Type 5","ad":"Stone Type 5","kat":"Yapılar ve nesneler","L":5.16,"H":1.77,"W":4.01},{"k":"Stone Type 6","ad":"Stone Type 6","kat":"Yapılar ve nesneler","L":1.47,"H":2.61,"W":1.3},{"k":"Stone Type 7","ad":"Stone Type 7","kat":"Yapılar ve nesneler","L":6.8,"H":2.47,"W":5.53},{"k":"Stone Type 8","ad":"Stone Type 8","kat":"Yapılar ve nesneler","L":2.99,"H":0.79,"W":2.65},{"k":"Stone Type 9","ad":"Stone Type 9","kat":"Yapılar ve nesneler","L":8.67,"H":3.72,"W":7.26},{"k":"Stone Type 10","ad":"Stone Type 10","kat":"Yapılar ve nesneler","L":1.45,"H":0.57,"W":1.35},{"k":"Tank Bridge","ad":"Tank Bridge","kat":"Yapılar ve nesneler","L":18,"H":0.97,"W":3.8},{"k":"Tree Baboa","ad":"Tree Baboa","kat":"Yapılar ve nesneler","L":11.67,"H":11.84,"W":11.57},{"k":"Tree Frankincense","ad":"Tree Frankincense","kat":"Yapılar ve nesneler","L":4.47,"H":3.07,"W":4.32},{"k":"Tree Palm","ad":"Tree Palm","kat":"Yapılar ve nesneler","L":7.06,"H":9.79,"W":6.87},{"k":"Tree Papaya","ad":"Tree Papaya","kat":"Yapılar ve nesneler","L":3.08,"H":4.32,"W":3.21},{"k":"Tree Mango","ad":"Tree Mango","kat":"Yapılar ve nesneler","L":7,"H":7.31,"W":7.11},{"k":"Tree Sidr","ad":"Tree Sidr","kat":"Yapılar ve nesneler","L":3.93,"H":4.85,"W":4.27},{"k":"Tunnel","ad":"Tunnel","kat":"Yapılar ve nesneler","L":38,"H":10.55,"W":26},{"k":"Hasarsız Köprü","ad":"Hasarsız Köprü","kat":"Yapılar ve nesneler","L":38,"H":6.31,"W":9},{"k":"Hasarlı Köprü","ad":"Hasarlı Köprü","kat":"Yapılar ve nesneler","L":38.4,"H":12.33,"W":9.07},{"k":"Dikenli Tel","ad":"Dikenli Tel","kat":"Yapılar ve nesneler","L":1.71,"H":1.7,"W":6.06},{"k":"Zemin Sisi","ad":"Zemin Sisi","kat":"Yapılar ve nesneler","L":9.12,"H":1.4,"W":8.86},{"k":"Kar Seti","ad":"Kar Seti","kat":"Yapılar ve nesneler","L":4,"H":1.81,"W":10},{"k":"Toprak Seti","ad":"Toprak Seti","kat":"Yapılar ve nesneler","L":4,"H":1.72,"W":10},{"k":"Ateş Alanı","ad":"Ateş Alanı","kat":"Alan / hat","L":10.35,"H":2.07,"W":10},{"k":"İşaret Fişeği Alanı","ad":"İşaret Fişeği Alanı","kat":"Alan / hat","L":10.35,"H":4.66,"W":10},{"k":"Sis Alanı","ad":"Sis Alanı","kat":"Alan / hat","L":11.02,"H":1.88,"W":10.35},{"k":"Aydınlatma Alanı","ad":"Aydınlatma Alanı","kat":"Alan / hat","L":10.35,"H":6.55,"W":10},{"k":"Anti Personel Mayın Alanı","ad":"Anti Personel Mayın Alanı","kat":"Alan / hat","L":10.35,"H":1.88,"W":10},{"k":"Anti Tank Mayın Alanı","ad":"Anti Tank Mayın Alanı","kat":"Alan / hat","L":10.35,"H":1.88,"W":10},{"k":"Ateş Hattı","ad":"Ateş Hattı","kat":"Alan / hat","L":10.35,"H":1.88,"W":0.69},{"k":"İşaret Fişeği Hattı","ad":"İşaret Fişeği Hattı","kat":"Alan / hat","L":10.35,"H":4.36,"W":0.9},{"k":"Sis Hattı","ad":"Sis Hattı","kat":"Alan / hat","L":10.83,"H":1.94,"W":1.76},{"k":"Aydınlatma Hattı","ad":"Aydınlatma Hattı","kat":"Alan / hat","L":10.35,"H":5.65,"W":1.7},{"k":"Anti Personel Mayın Hattı","ad":"Anti Personel Mayın Hattı","kat":"Alan / hat","L":10.35,"H":1.88,"W":1.01},{"k":"Anti Tank Mayın Hattı","ad":"Anti Tank Mayın Hattı","kat":"Alan / hat","L":10.35,"H":1.88,"W":1.53},{"k":"El Yapımı Patlayıcı","ad":"El Yapımı Patlayıcı","kat":"Alan / hat","L":1.4,"H":0.26,"W":0.93},{"k":"Obstacle","ad":"Obstacle","kat":"Alan / hat","L":1.37,"H":1.1,"W":7.35},{"k":"Ditch","ad":"Ditch","kat":"Alan / hat","L":6.54,"H":2.2,"W":10},{"k":"Engel","ad":"Engel","kat":"Alan / hat","L":0.8,"H":1,"W":9.9},{"k":"Hendek","ad":"Hendek","kat":"Alan / hat","L":6.54,"H":2.2,"W":10},{"k":"Driving Line","ad":"Driving Line","kat":"Alan / hat","L":10,"H":0.03,"W":0.7},{"k":"Driving Road","ad":"Driving Road","kat":"Alan / hat","L":10,"H":0.04,"W":8.8},{"k":"Start Point","ad":"Start Point","kat":"Alan / hat","L":0.7,"H":4.2,"W":6.7},{"k":"End Point","ad":"End Point","kat":"Alan / hat","L":1,"H":4.2,"W":6.7},{"k":"KBRN Uyarı Alanı","ad":"KBRN Uyarı Alanı","kat":"Alan / hat","L":10.35,"H":1.93,"W":10},{"k":"Hat Başlatıcı","ad":"Hat Başlatıcı","kat":"Alan / hat","L":4.8,"H":1.99,"W":1.8},{"k":"Bölge Başlatıcı","ad":"Bölge Başlatıcı","kat":"Alan / hat","L":2.2,"H":2,"W":1.91},{"k":"Helikopter Hedefi","ad":"Helikopter Hedefi","kat":"Hedefler ve OWNSHIP","L":1.19,"H":3.97,"W":9.4},{"k":"Sütre Gerisindeki Tank Cephe Hedefi","ad":"Sütre Gerisindeki Tank Cephe Hedefi","kat":"Hedefler ve OWNSHIP","L":3.37,"H":1.95,"W":6.5},{"k":"Tank Cephe Hedefi","ad":"Tank Cephe Hedefi","kat":"Hedefler ve OWNSHIP","L":1.67,"H":2.32,"W":2.3},{"k":"Tank Geniş Cephe Hedefi","ad":"Tank Geniş Cephe Hedefi","kat":"Hedefler ve OWNSHIP","L":1.19,"H":2.32,"W":7.3},{"k":"Tank Kule Hedefi","ad":"Tank Kule Hedefi","kat":"Hedefler ve OWNSHIP","L":1.66,"H":1.23,"W":1.9},{"k":"Leopard2A4 UKSS","ad":"Leopard2A4 UKSS","kat":"Hedefler ve OWNSHIP","L":7.82,"H":1.74,"W":3.85},{"k":"M60 UKSS","ad":"M60 UKSS","kat":"Hedefler ve OWNSHIP","L":7.07,"H":1.72,"W":3.66},{"k":"Vuran SarpDual","ad":"Vuran SarpDual","kat":"Hedefler ve OWNSHIP","L":6.41,"H":4.35,"W":3.02},{"k":"Vuran SarpMono","ad":"Vuran SarpMono","kat":"Hedefler ve OWNSHIP","L":6.41,"H":4.35,"W":3.02},{"k":"LEO2T","ad":"LEO2T","kat":"Hedefler ve OWNSHIP","L":7.82,"H":1.74,"W":4.08},{"k":"Leopard 2A4","ad":"Leopard 2A4","kat":"Hedefler ve OWNSHIP","L":7.82,"H":1.74,"W":3.85},{"k":"Leopard 1T","ad":"Leopard 1T","kat":"Hedefler ve OWNSHIP","L":7.21,"H":1.58,"W":3.4},{"k":"Modernize M60T","ad":"Modernize M60T","kat":"Hedefler ve OWNSHIP","L":7.07,"H":1.72,"W":3.66}]
+[
+ {
+  "k": "PARS",
+  "ad": "PARS",
+  "kat": "Araçlar",
+  "L": 7.08,
+  "H": 3.9,
+  "W": 3.08
+ },
+ {
+  "k": "M60A3",
+  "ad": "M60A3",
+  "kat": "Araçlar",
+  "L": 7.07,
+  "H": 1.72,
+  "W": 3.63
+ },
+ {
+  "k": "Challenger 2",
+  "ad": "Challenger 2",
+  "kat": "Araçlar",
+  "L": 8.45,
+  "H": 1.67,
+  "W": 3.58
+ },
+ {
+  "k": "M1A1",
+  "ad": "M1A1",
+  "kat": "Araçlar",
+  "L": 8.04,
+  "H": 1.64,
+  "W": 3.79
+ },
+ {
+  "k": "T-72",
+  "ad": "T-72",
+  "kat": "Araçlar",
+  "L": 7.46,
+  "H": 1.59,
+  "W": 3.62
+ },
+ {
+  "k": "T-55",
+  "ad": "T-55",
+  "kat": "Araçlar",
+  "L": 6.71,
+  "H": 1.59,
+  "W": 3.27
+ },
+ {
+  "k": "T-62",
+  "ad": "T-62",
+  "kat": "Araçlar",
+  "L": 7.13,
+  "H": 1.59,
+  "W": 3.3
+ },
+ {
+  "k": "BTR 60",
+  "ad": "BTR 60",
+  "kat": "Araçlar",
+  "L": 7.82,
+  "H": 3.62,
+  "W": 3.01
+ },
+ {
+  "k": "VAB",
+  "ad": "VAB",
+  "kat": "Araçlar",
+  "L": 6.16,
+  "H": 3.76,
+  "W": 2.67
+ },
+ {
+  "k": "Mowag Piranha II",
+  "ad": "Mowag Piranha II",
+  "kat": "Araçlar",
+  "L": 6.51,
+  "H": 3.55,
+  "W": 2.68
+ },
+ {
+  "k": "PARS III 8X8",
+  "ad": "PARS III 8X8",
+  "kat": "Araçlar",
+  "L": 8.18,
+  "H": 3.95,
+  "W": 3.18
+ },
+ {
+  "k": "SABER-25",
+  "ad": "SABER-25",
+  "kat": "Araçlar",
+  "L": 5.31,
+  "H": 3.56,
+  "W": 3.02
+ },
+ {
+  "k": "PARS III 8X8 (RUAG)",
+  "ad": "PARS III 8X8 (RUAG)",
+  "kat": "Araçlar",
+  "L": 8.18,
+  "H": 3.95,
+  "W": 3.18
+ },
+ {
+  "k": "RUAG",
+  "ad": "RUAG",
+  "kat": "Araçlar",
+  "L": 8.18,
+  "H": 3.95,
+  "W": 3.18
+ },
+ {
+  "k": "BMP-1",
+  "ad": "BMP-1",
+  "kat": "Araçlar",
+  "L": 6.87,
+  "H": 3.18,
+  "W": 3.14
+ },
+ {
+  "k": "BMP-2",
+  "ad": "BMP-2",
+  "kat": "Araçlar",
+  "L": 6.87,
+  "H": 3.18,
+  "W": 3.14
+ },
+ {
+  "k": "BMP-3",
+  "ad": "BMP-3",
+  "kat": "Araçlar",
+  "L": 7.21,
+  "H": 3.42,
+  "W": 3.35
+ },
+ {
+  "k": "M113 A1",
+  "ad": "M113 A1",
+  "kat": "Araçlar",
+  "L": 4.97,
+  "H": 3.53,
+  "W": 2.89
+ },
+ {
+  "k": "BRDM",
+  "ad": "BRDM",
+  "kat": "Araçlar",
+  "L": 5.93,
+  "H": 3.55,
+  "W": 2.53
+ },
+ {
+  "k": "ACV300",
+  "ad": "ACV300",
+  "kat": "Araçlar",
+  "L": 5.31,
+  "H": 3.56,
+  "W": 3.02
+ },
+ {
+  "k": "PT-91",
+  "ad": "PT-91",
+  "kat": "Araçlar",
+  "L": 7.46,
+  "H": 1.59,
+  "W": 3.62
+ },
+ {
+  "k": "TANK WITH SCISSOR BRIDGE",
+  "ad": "TANK WITH SCISSOR BRIDGE",
+  "kat": "Araçlar",
+  "L": 9.55,
+  "H": 2.79,
+  "W": 3.63
+ },
+ {
+  "k": "MINE PLOUGH TANK",
+  "ad": "MINE PLOUGH TANK",
+  "kat": "Araçlar",
+  "L": 9.5,
+  "H": 4.23,
+  "W": 3.85
+ },
+ {
+  "k": "M48A5T2",
+  "ad": "M48A5T2",
+  "kat": "Araçlar",
+  "L": 6.52,
+  "H": 1.67,
+  "W": 3.63
+ },
+ {
+  "k": "M60T",
+  "ad": "M60T",
+  "kat": "Araçlar",
+  "L": 7.07,
+  "H": 1.72,
+  "W": 3.66
+ },
+ {
+  "k": "T-80",
+  "ad": "T-80",
+  "kat": "Araçlar",
+  "L": 7.5,
+  "H": 1.65,
+  "W": 3.71
+ },
+ {
+  "k": "T-90",
+  "ad": "T-90",
+  "kat": "Araçlar",
+  "L": 7.46,
+  "H": 1.59,
+  "W": 3.62
+ },
+ {
+  "k": "Merkava",
+  "ad": "Merkava",
+  "kat": "Araçlar",
+  "L": 7.82,
+  "H": 1.74,
+  "W": 3.85
+ },
+ {
+  "k": "T14 Armata",
+  "ad": "T14 Armata",
+  "kat": "Araçlar",
+  "L": 8.72,
+  "H": 1.74,
+  "W": 3.83
+ },
+ {
+  "k": "Kobra-1 Keskin",
+  "ad": "Kobra-1 Keskin",
+  "kat": "Araçlar",
+  "L": 5.61,
+  "H": 3.9,
+  "W": 2.74
+ },
+ {
+  "k": "Kobra-2",
+  "ad": "Kobra-2",
+  "kat": "Araçlar",
+  "L": 6.45,
+  "H": 4.05,
+  "W": 3.07
+ },
+ {
+  "k": "Kirpi-2",
+  "ad": "Kirpi-2",
+  "kat": "Araçlar",
+  "L": 7.63,
+  "H": 4.75,
+  "W": 3.03
+ },
+ {
+  "k": "Kirpi 1",
+  "ad": "Kirpi 1",
+  "kat": "Araçlar",
+  "L": 7.63,
+  "H": 4.65,
+  "W": 3.03
+ },
+ {
+  "k": "Cobra 1",
+  "ad": "Cobra 1",
+  "kat": "Araçlar",
+  "L": 5.61,
+  "H": 3.9,
+  "W": 2.74
+ },
+ {
+  "k": "Vuran",
+  "ad": "Vuran",
+  "kat": "Araçlar",
+  "L": 6.41,
+  "H": 4.35,
+  "W": 3.02
+ },
+ {
+  "k": "Ejder Yalçın",
+  "ad": "Ejder Yalçın",
+  "kat": "Araçlar",
+  "L": 5.97,
+  "H": 4.1,
+  "W": 3
+ },
+ {
+  "k": "AV8",
+  "ad": "AV8",
+  "kat": "Araçlar",
+  "L": 8.18,
+  "H": 4,
+  "W": 3.18
+ },
+ {
+  "k": "BTR-80",
+  "ad": "BTR-80",
+  "kat": "Araçlar",
+  "L": 7.91,
+  "H": 3.68,
+  "W": 3.08
+ },
+ {
+  "k": "BTR-90",
+  "ad": "BTR-90",
+  "kat": "Araçlar",
+  "L": 7.9,
+  "H": 3.78,
+  "W": 3.38
+ },
+ {
+  "k": "M1126 Stryker",
+  "ad": "M1126 Stryker",
+  "kat": "Araçlar",
+  "L": 7.13,
+  "H": 3.72,
+  "W": 2.9
+ },
+ {
+  "k": "Pars Silah Taşıyıcı",
+  "ad": "Pars Silah Taşıyıcı",
+  "kat": "Araçlar",
+  "L": 5.38,
+  "H": 3.45,
+  "W": 2.68
+ },
+ {
+  "k": "HIZIR",
+  "ad": "HIZIR",
+  "kat": "Araçlar",
+  "L": 6.11,
+  "H": 4.25,
+  "W": 3.02
+ },
+ {
+  "k": "Amazon",
+  "ad": "Amazon",
+  "kat": "Araçlar",
+  "L": 5.49,
+  "H": 4.1,
+  "W": 2.87
+ },
+ {
+  "k": "Aktan (Zırhlı)",
+  "ad": "Aktan (Zırhlı)",
+  "kat": "Araçlar",
+  "L": 9.26,
+  "H": 3.5,
+  "W": 3.15
+ },
+ {
+  "k": "Aktan (Zırhsız)",
+  "ad": "Aktan (Zırhsız)",
+  "kat": "Araçlar",
+  "L": 9.26,
+  "H": 3.35,
+  "W": 3.1
+ },
+ {
+  "k": "ZSU-23-4",
+  "ad": "ZSU-23-4",
+  "kat": "Araçlar",
+  "L": 6.66,
+  "H": 1.42,
+  "W": 3.13
+ },
+ {
+  "k": "ZMA-FNSS",
+  "ad": "ZMA-FNSS",
+  "kat": "Araçlar",
+  "L": 5.31,
+  "H": 3.56,
+  "W": 3.02
+ },
+ {
+  "k": "Leonidas-2",
+  "ad": "Leonidas-2",
+  "kat": "Araçlar",
+  "L": 5.94,
+  "H": 3.32,
+  "W": 2.86
+ },
+ {
+  "k": "BMP-1P",
+  "ad": "BMP-1P",
+  "kat": "Araçlar",
+  "L": 6.87,
+  "H": 3.18,
+  "W": 3.14
+ },
+ {
+  "k": "GZPT-FNSS",
+  "ad": "GZPT-FNSS",
+  "kat": "Araçlar",
+  "L": 5.31,
+  "H": 3.56,
+  "W": 3.02
+ },
+ {
+  "k": "MARDER-1A3",
+  "ad": "MARDER-1A3",
+  "kat": "Araçlar",
+  "L": 7.08,
+  "H": 3.6,
+  "W": 3.58
+ },
+ {
+  "k": "Kaplan Silah Taşıyıcı",
+  "ad": "Kaplan Silah Taşıyıcı",
+  "kat": "Araçlar",
+  "L": 5.64,
+  "H": 3.25,
+  "W": 3
+ },
+ {
+  "k": "Köprücü Tank",
+  "ad": "Köprücü Tank",
+  "kat": "Araçlar",
+  "L": 10.6,
+  "H": 2.7,
+  "W": 3.4
+ },
+ {
+  "k": "Pulluklu Tank",
+  "ad": "Pulluklu Tank",
+  "kat": "Araçlar",
+  "L": 9.5,
+  "H": 4.23,
+  "W": 3.85
+ },
+ {
+  "k": "Armoured Vehicle Launched Bridge",
+  "ad": "Armoured Vehicle Launched Bridge",
+  "kat": "Araçlar",
+  "L": 9.55,
+  "H": 2.79,
+  "W": 3.63
+ },
+ {
+  "k": "M60 SARP MONO",
+  "ad": "M60 SARP MONO",
+  "kat": "Araçlar",
+  "L": 9.5,
+  "H": 4.23,
+  "W": 3.85
+ },
+ {
+  "k": "M60 SARP DUAL",
+  "ad": "M60 SARP DUAL",
+  "kat": "Araçlar",
+  "L": 9.52,
+  "H": 4.05,
+  "W": 3.63
+ },
+ {
+  "k": "M60 SHARP-SHOOTER",
+  "ad": "M60 SHARP-SHOOTER",
+  "kat": "Araçlar",
+  "L": 9.52,
+  "H": 4.05,
+  "W": 3.63
+ },
+ {
+  "k": "CGF_T-64",
+  "ad": "T-64",
+  "kat": "Araçlar",
+  "L": 7.04,
+  "H": 1.49,
+  "W": 3.48
+ },
+ {
+  "k": "CGF_LEO1A5",
+  "ad": "Leopard 1A5",
+  "kat": "Araçlar",
+  "L": 7.21,
+  "H": 1.58,
+  "W": 3.4
+ },
+ {
+  "k": "CGF_LEO2A6",
+  "ad": "Leopard 2A6",
+  "kat": "Araçlar",
+  "L": 7.82,
+  "H": 1.74,
+  "W": 3.85
+ },
+ {
+  "k": "CGF_M1A2",
+  "ad": "M1A2 Abrams",
+  "kat": "Araçlar",
+  "L": 8.04,
+  "H": 1.64,
+  "W": 3.79
+ },
+ {
+  "k": "CGF_ALTAY",
+  "ad": "Altay",
+  "kat": "Araçlar",
+  "L": 7.52,
+  "H": 1.78,
+  "W": 3.98
+ },
+ {
+  "k": "CGF_M60TM_FIRAT",
+  "ad": "M60TM Fırat",
+  "kat": "Araçlar",
+  "L": 7.07,
+  "H": 1.72,
+  "W": 3.86
+ },
+ {
+  "k": "CGF_M60TM_VOLKAN",
+  "ad": "M60TM Volkan",
+  "kat": "Araçlar",
+  "L": 7.07,
+  "H": 1.95,
+  "W": 3.86
+ },
+ {
+  "k": "OWNSHIP_ZPTZMA",
+  "ad": "ZPT / ZMA UKSS",
+  "kat": "Araçlar",
+  "L": 5.31,
+  "H": 3.56,
+  "W": 3.02
+ },
+ {
+  "k": "CGF_M113_A2",
+  "ad": "M113 A2",
+  "kat": "Araçlar",
+  "L": 4.97,
+  "H": 3.53,
+  "W": 2.89
+ },
+ {
+  "k": "CGF_TTZA",
+  "ad": "TTZA",
+  "kat": "Araçlar",
+  "L": 6.65,
+  "H": 4.25,
+  "W": 3.02
+ },
+ {
+  "k": "CGF_ADVANCED ARMORED PERSONNEL CARRIER",
+  "ad": "Gelişmiş ZPT",
+  "kat": "Araçlar",
+  "L": 7.18,
+  "H": 3.95,
+  "W": 2.98
+ },
+ {
+  "k": "CGF_ASKERI_TEKERLEKLI",
+  "ad": "Askeri Tekerlekli",
+  "kat": "Araçlar",
+  "L": 6.96,
+  "H": 4.45,
+  "W": 3.02
+ },
+ {
+  "k": "CGF_ARMORED_COMBAT_VEHICLE",
+  "ad": "Zırhlı Muharebe Aracı",
+  "kat": "Araçlar",
+  "L": 6.58,
+  "H": 3.8,
+  "W": 2.93
+ },
+ {
+  "k": "CGF_90",
+  "ad": "CGF 90",
+  "kat": "Araçlar",
+  "L": 6.18,
+  "H": 3.6,
+  "W": 2.78
+ },
+ {
+  "k": "CGF_MILITARY_TRUCK",
+  "ad": "Askeri Kamyon",
+  "kat": "Araçlar",
+  "L": 8.39,
+  "H": 3.35,
+  "W": 3.1
+ },
+ {
+  "k": "CGF_PICKUP TRUCK",
+  "ad": "Pikap",
+  "kat": "Araçlar",
+  "L": 5.37,
+  "H": 1.88,
+  "W": 2.17
+ },
+ {
+  "k": "CGF_SIVIL_ARAC",
+  "ad": "Sivil Araç",
+  "kat": "Araçlar",
+  "L": 4.52,
+  "H": 1.65,
+  "W": 2.17
+ },
+ {
+  "k": "CGF_CAR-2",
+  "ad": "Otomobil 2",
+  "kat": "Araçlar",
+  "L": 4.12,
+  "H": 1.5,
+  "W": 2.07
+ },
+ {
+  "k": "CGF_KURTARICI",
+  "ad": "Kurtarıcı",
+  "kat": "Araçlar",
+  "L": 9.6,
+  "H": 3.96,
+  "W": 3.15
+ },
+ {
+  "k": "CGF_TANK_CARRIER",
+  "ad": "Tank Taşıyıcı",
+  "kat": "Araçlar",
+  "L": 15.3,
+  "H": 3.5,
+  "W": 3.35
+ },
+ {
+  "k": "CGF_TANK_CARRIER_2",
+  "ad": "Tank Taşıyıcı 2",
+  "kat": "Araçlar",
+  "L": 17.76,
+  "H": 3.65,
+  "W": 3.35
+ },
+ {
+  "k": "CGF_TANK_CARRIER_3",
+  "ad": "Tank Taşıyıcı 3",
+  "kat": "Araçlar",
+  "L": 16.3,
+  "H": 3.55,
+  "W": 3.35
+ },
+ {
+  "k": "MILITARY WHEELED",
+  "ad": "MILITARY WHEELED",
+  "kat": "Kara araçları",
+  "L": 6.78,
+  "H": 3.3,
+  "W": 3.1
+ },
+ {
+  "k": "Unimog",
+  "ad": "Unimog",
+  "kat": "Kara araçları",
+  "L": 5.48,
+  "H": 3.1,
+  "W": 2.9
+ },
+ {
+  "k": "Ural",
+  "ad": "Ural",
+  "kat": "Kara araçları",
+  "L": 7.58,
+  "H": 3.25,
+  "W": 3.1
+ },
+ {
+  "k": "Humvee",
+  "ad": "Humvee",
+  "kat": "Kara araçları",
+  "L": 4.98,
+  "H": 3.63,
+  "W": 2.68
+ },
+ {
+  "k": "BMC Kamyon",
+  "ad": "BMC Kamyon",
+  "kat": "Kara araçları",
+  "L": 8.39,
+  "H": 3.35,
+  "W": 3.1
+ },
+ {
+  "k": "BMC Tank Taşıyıcı",
+  "ad": "BMC Tank Taşıyıcı",
+  "kat": "Kara araçları",
+  "L": 18.53,
+  "H": 3.7,
+  "W": 3.35
+ },
+ {
+  "k": "Mercedes Tank Taşıyıcı",
+  "ad": "Mercedes Tank Taşıyıcı",
+  "kat": "Kara araçları",
+  "L": 15.83,
+  "H": 3.85,
+  "W": 3.35
+ },
+ {
+  "k": "Scania Tank Taşıyıcı",
+  "ad": "Scania Tank Taşıyıcı",
+  "kat": "Kara araçları",
+  "L": 16.45,
+  "H": 4,
+  "W": 3.35
+ },
+ {
+  "k": "Zırhlı Tank Taşıyıcı",
+  "ad": "Zırhlı Tank Taşıyıcı",
+  "kat": "Kara araçları",
+  "L": 19.23,
+  "H": 3.65,
+  "W": 3.35
+ },
+ {
+  "k": "Zırhlı Ambulans",
+  "ad": "Zırhlı Ambulans",
+  "kat": "Kara araçları",
+  "L": 7,
+  "H": 3.3,
+  "W": 3.1
+ },
+ {
+  "k": "MKE Yavuz T-155",
+  "ad": "MKE Yavuz T-155",
+  "kat": "Kara araçları",
+  "L": 9.38,
+  "H": 3.45,
+  "W": 3.15
+ },
+ {
+  "k": "M-88 Tank Kurtarıcı",
+  "ad": "M-88 Tank Kurtarıcı",
+  "kat": "Kara araçları",
+  "L": 9.3,
+  "H": 4.3,
+  "W": 3.43
+ },
+ {
+  "k": "Tamay Kurtarıcı",
+  "ad": "Tamay Kurtarıcı",
+  "kat": "Kara araçları",
+  "L": 9.15,
+  "H": 3.46,
+  "W": 3.63
+ },
+ {
+  "k": "İstihkam Savaş Aracı",
+  "ad": "İstihkam Savaş Aracı",
+  "kat": "Kara araçları",
+  "L": 7.67,
+  "H": 3.75,
+  "W": 3.49
+ },
+ {
+  "k": "Bombalı Kamikaze Araç",
+  "ad": "Bombalı Kamikaze Araç",
+  "kat": "Kara araçları",
+  "L": 5.42,
+  "H": 1.88,
+  "W": 2.17
+ },
+ {
+  "k": "Jeep Comanche",
+  "ad": "Jeep Comanche",
+  "kat": "Kara araçları",
+  "L": 4.37,
+  "H": 1.72,
+  "W": 2.07
+ },
+ {
+  "k": "Panhard VBL",
+  "ad": "Panhard VBL",
+  "kat": "Kara araçları",
+  "L": 4.31,
+  "H": 3.5,
+  "W": 2.54
+ },
+ {
+  "k": "Bus",
+  "ad": "Bus",
+  "kat": "Kara araçları",
+  "L": 12.21,
+  "H": 3.32,
+  "W": 2.94
+ },
+ {
+  "k": "Mini Bus",
+  "ad": "Mini Bus",
+  "kat": "Kara araçları",
+  "L": 6.41,
+  "H": 2.65,
+  "W": 2.49
+ },
+ {
+  "k": "Kamyon",
+  "ad": "Kamyon",
+  "kat": "Kara araçları",
+  "L": 7.38,
+  "H": 3.2,
+  "W": 3.05
+ },
+ {
+  "k": "Otomobil",
+  "ad": "Otomobil",
+  "kat": "Kara araçları",
+  "L": 4.67,
+  "H": 1.45,
+  "W": 2.12
+ },
+ {
+  "k": "Motosiklet",
+  "ad": "Motosiklet",
+  "kat": "Kara araçları",
+  "L": 2.08,
+  "H": 1,
+  "W": 0.81
+ },
+ {
+  "k": "Ambulans",
+  "ad": "Ambulans",
+  "kat": "Kara araçları",
+  "L": 5.99,
+  "H": 2.66,
+  "W": 2.32
+ },
+ {
+  "k": "Otobüs",
+  "ad": "Otobüs",
+  "kat": "Kara araçları",
+  "L": 12.71,
+  "H": 3.5,
+  "W": 2.94
+ },
+ {
+  "k": "Minibüs",
+  "ad": "Minibüs",
+  "kat": "Kara araçları",
+  "L": 5.99,
+  "H": 2.55,
+  "W": 2.32
+ },
+ {
+  "k": "Toyota Pikap",
+  "ad": "Toyota Pikap",
+  "kat": "Kara araçları",
+  "L": 5.37,
+  "H": 1.88,
+  "W": 2.17
+ },
+ {
+  "k": "DRONE",
+  "ad": "DRONE",
+  "kat": "Hava araçları",
+  "L": 1.35,
+  "H": 0.41,
+  "W": 1.33
+ },
+ {
+  "k": "JET",
+  "ad": "JET",
+  "kat": "Hava araçları",
+  "L": 13.85,
+  "H": 3.35,
+  "W": 10.12
+ },
+ {
+  "k": "F-16",
+  "ad": "F-16",
+  "kat": "Hava araçları",
+  "L": 16,
+  "H": 4.41,
+  "W": 10.08
+ },
+ {
+  "k": "F-4",
+  "ad": "F-4",
+  "kat": "Hava araçları",
+  "L": 19.55,
+  "H": 4.37,
+  "W": 11.72
+ },
+ {
+  "k": "F-35",
+  "ad": "F-35",
+  "kat": "Hava araçları",
+  "L": 15.95,
+  "H": 3.42,
+  "W": 10.7
+ },
+ {
+  "k": "Su-50",
+  "ad": "Su-50",
+  "kat": "Hava araçları",
+  "L": 21.45,
+  "H": 3.55,
+  "W": 14
+ },
+ {
+  "k": "Su-39",
+  "ad": "Su-39",
+  "kat": "Hava araçları",
+  "L": 16.05,
+  "H": 3.73,
+  "W": 14.72
+ },
+ {
+  "k": "MIG-29",
+  "ad": "MIG-29",
+  "kat": "Hava araçları",
+  "L": 18.4,
+  "H": 3.97,
+  "W": 11.3
+ },
+ {
+  "k": "MIG-35",
+  "ad": "MIG-35",
+  "kat": "Hava araçları",
+  "L": 18.4,
+  "H": 3.97,
+  "W": 11.3
+ },
+ {
+  "k": "Eurofighter",
+  "ad": "Eurofighter",
+  "kat": "Hava araçları",
+  "L": 16.6,
+  "H": 4.62,
+  "W": 11.52
+ },
+ {
+  "k": "Paramotor",
+  "ad": "Paramotor",
+  "kat": "Hava araçları",
+  "L": 2.11,
+  "H": 6.3,
+  "W": 9.17
+ },
+ {
+  "k": "FPV-İHA",
+  "ad": "FPV-İHA",
+  "kat": "Hava araçları",
+  "L": 0.34,
+  "H": 0.22,
+  "W": 0.34
+ },
+ {
+  "k": "Bombalı-İHA",
+  "ad": "Bombalı-İHA",
+  "kat": "Hava araçları",
+  "L": 1.08,
+  "H": 0.41,
+  "W": 1.17
+ },
+ {
+  "k": "Predator-IHA",
+  "ad": "Predator-IHA",
+  "kat": "Hava araçları",
+  "L": 8.28,
+  "H": 2.17,
+  "W": 14.8
+ },
+ {
+  "k": "Heron-IHA",
+  "ad": "Heron-IHA",
+  "kat": "Hava araçları",
+  "L": 8.7,
+  "H": 2.72,
+  "W": 16.6
+ },
+ {
+  "k": "Bayraktar-IHA",
+  "ad": "Bayraktar-IHA",
+  "kat": "Hava araçları",
+  "L": 7.3,
+  "H": 2.77,
+  "W": 12
+ },
+ {
+  "k": "Anka-IHA",
+  "ad": "Anka-IHA",
+  "kat": "Hava araçları",
+  "L": 8.23,
+  "H": 2.96,
+  "W": 17.56
+ },
+ {
+  "k": "Serçe",
+  "ad": "Serçe",
+  "kat": "Hava araçları",
+  "L": 0.84,
+  "H": 0.27,
+  "W": 0.86
+ },
+ {
+  "k": "İnsanlı Keşif Uçağı (İKU)",
+  "ad": "İnsanlı Keşif Uçağı (İKU)",
+  "kat": "Hava araçları",
+  "L": 14.3,
+  "H": 4.18,
+  "W": 16.82
+ },
+ {
+  "k": "Westland Lynx",
+  "ad": "Westland Lynx",
+  "kat": "Hava araçları",
+  "L": 14.83,
+  "H": 4.96,
+  "W": 12.66
+ },
+ {
+  "k": "NHIndustries NH90",
+  "ad": "NHIndustries NH90",
+  "kat": "Hava araçları",
+  "L": 17.94,
+  "H": 5.99,
+  "W": 16.01
+ },
+ {
+  "k": "AH64",
+  "ad": "AH64",
+  "kat": "Hava araçları",
+  "L": 16.56,
+  "H": 5.63,
+  "W": 14.43
+ },
+ {
+  "k": "MI 17",
+  "ad": "MI 17",
+  "kat": "Hava araçları",
+  "L": 22.54,
+  "H": 6.2,
+  "W": 20
+ },
+ {
+  "k": "ATTACK HELICOPTER",
+  "ad": "ATTACK HELICOPTER",
+  "kat": "Hava araçları",
+  "L": 14.38,
+  "H": 4.31,
+  "W": 11.22
+ },
+ {
+  "k": "GENERAL PURPOSE HELICOPTER",
+  "ad": "GENERAL PURPOSE HELICOPTER",
+  "kat": "Hava araçları",
+  "L": 19,
+  "H": 5.89,
+  "W": 16.19
+ },
+ {
+  "k": "AH-64 Apache",
+  "ad": "AH-64 Apache",
+  "kat": "Hava araçları",
+  "L": 16.56,
+  "H": 5.63,
+  "W": 14.43
+ },
+ {
+  "k": "MI-28",
+  "ad": "MI-28",
+  "kat": "Hava araçları",
+  "L": 19.13,
+  "H": 6.24,
+  "W": 16.24
+ },
+ {
+  "k": "T-129 ATAK",
+  "ad": "T-129 ATAK",
+  "kat": "Hava araçları",
+  "L": 14.38,
+  "H": 4.31,
+  "W": 11.22
+ },
+ {
+  "k": "Kamov K-50",
+  "ad": "Kamov K-50",
+  "kat": "Hava araçları",
+  "L": 14.77,
+  "H": 5.29,
+  "W": 12.63
+ },
+ {
+  "k": "AH-1W Super Cobra",
+  "ad": "AH-1W Super Cobra",
+  "kat": "Hava araçları",
+  "L": 15.86,
+  "H": 4.19,
+  "W": 3.75
+ },
+ {
+  "k": "MI-24 Hind",
+  "ad": "MI-24 Hind",
+  "kat": "Hava araçları",
+  "L": 19.69,
+  "H": 6.09,
+  "W": 16.3
+ },
+ {
+  "k": "UH-60 Blackhawk",
+  "ad": "UH-60 Blackhawk",
+  "kat": "Hava araçları",
+  "L": 19,
+  "H": 5.89,
+  "W": 16.19
+ },
+ {
+  "k": "CH-47 Chinook",
+  "ad": "CH-47 Chinook",
+  "kat": "Hava araçları",
+  "L": 27.18,
+  "H": 5.61,
+  "W": 15.93
+ },
+ {
+  "k": "CGF_SU35",
+  "ad": "Su-35",
+  "kat": "Hava araçları",
+  "L": 22.55,
+  "H": 4.85,
+  "W": 15.02
+ },
+ {
+  "k": "CGF_IHA",
+  "ad": "İHA",
+  "kat": "Hava araçları",
+  "L": 3.57,
+  "H": 1.23,
+  "W": 4.4
+ },
+ {
+  "k": "Fırkateyn",
+  "ad": "Fırkateyn",
+  "kat": "Deniz araçları",
+  "L": 122.04,
+  "H": 33,
+  "W": 14.8
+ },
+ {
+  "k": "Çıkartma Gemisi",
+  "ad": "Çıkartma Gemisi",
+  "kat": "Deniz araçları",
+  "L": 82.66,
+  "H": 22.2,
+  "W": 13.5
+ },
+ {
+  "k": "Yolcu Gemisi",
+  "ad": "Yolcu Gemisi",
+  "kat": "Deniz araçları",
+  "L": 186.44,
+  "H": 46.6,
+  "W": 29.8
+ },
+ {
+  "k": "Korvet",
+  "ad": "Korvet",
+  "kat": "Deniz araçları",
+  "L": 103.09,
+  "H": 29.9,
+  "W": 14.4
+ },
+ {
+  "k": "Unarmed Foreign Soldier",
+  "ad": "Unarmed Foreign Soldier",
+  "kat": "Piyade / personel",
+  "L": 0.35,
+  "H": 1.78,
+  "W": 0.6
+ },
+ {
+  "k": "Unarmed Oman Soldier",
+  "ad": "Unarmed Oman Soldier",
+  "kat": "Piyade / personel",
+  "L": 0.35,
+  "H": 1.77,
+  "W": 0.6
+ },
+ {
+  "k": "Foreign Soldier With Riffle",
+  "ad": "Foreign Soldier With Riffle",
+  "kat": "Piyade / personel",
+  "L": 0.85,
+  "H": 1.8,
+  "W": 0.6
+ },
+ {
+  "k": "Foreign Soldier With Machine Gun",
+  "ad": "Foreign Soldier With Machine Gun",
+  "kat": "Piyade / personel",
+  "L": 1.33,
+  "H": 1.8,
+  "W": 0.6
+ },
+ {
+  "k": "Oman Soldier With Riffle",
+  "ad": "Oman Soldier With Riffle",
+  "kat": "Piyade / personel",
+  "L": 1.1,
+  "H": 1.8,
+  "W": 0.6
+ },
+ {
+  "k": "Oman Soldier With Machine Gun",
+  "ad": "Oman Soldier With Machine Gun",
+  "kat": "Piyade / personel",
+  "L": 1.48,
+  "H": 1.8,
+  "W": 0.6
+ },
+ {
+  "k": "Male Civilian Pedestrian",
+  "ad": "Male Civilian Pedestrian",
+  "kat": "Piyade / personel",
+  "L": 0.82,
+  "H": 1.79,
+  "W": 0.62
+ },
+ {
+  "k": "Female Civilian Pedestrian",
+  "ad": "Female Civilian Pedestrian",
+  "kat": "Piyade / personel",
+  "L": 0.77,
+  "H": 1.68,
+  "W": 0.55
+ },
+ {
+  "k": "ARMED ENEMY TYPE 1",
+  "ad": "ARMED ENEMY TYPE 1",
+  "kat": "Piyade / personel",
+  "L": 0.85,
+  "H": 1.76,
+  "W": 0.6
+ },
+ {
+  "k": "ARMED ENEMY TYPE 2",
+  "ad": "ARMED ENEMY TYPE 2",
+  "kat": "Piyade / personel",
+  "L": 1.13,
+  "H": 1.76,
+  "W": 0.54
+ },
+ {
+  "k": "UNARMED ENEMY",
+  "ad": "UNARMED ENEMY",
+  "kat": "Piyade / personel",
+  "L": 0.37,
+  "H": 1.76,
+  "W": 0.6
+ },
+ {
+  "k": "KISIM TSK Personeli",
+  "ad": "KISIM TSK Personeli",
+  "kat": "Piyade / personel",
+  "L": 6.15,
+  "H": 1.8,
+  "W": 11.78
+ },
+ {
+  "k": "MANGA TSK Personeli",
+  "ad": "MANGA TSK Personeli",
+  "kat": "Piyade / personel",
+  "L": 5.99,
+  "H": 1.8,
+  "W": 5.41
+ },
+ {
+  "k": "TAKIM TSK Personeli",
+  "ad": "TAKIM TSK Personeli",
+  "kat": "Piyade / personel",
+  "L": 9.01,
+  "H": 1.8,
+  "W": 20.14
+ },
+ {
+  "k": "TİM TSK Personeli",
+  "ad": "TİM TSK Personeli",
+  "kat": "Piyade / personel",
+  "L": 3.42,
+  "H": 1.8,
+  "W": 3.05
+ },
+ {
+  "k": "KISIM Yabancı Asker",
+  "ad": "KISIM Yabancı Asker",
+  "kat": "Piyade / personel",
+  "L": 6.15,
+  "H": 1.8,
+  "W": 11.78
+ },
+ {
+  "k": "MANGA Yabancı Asker",
+  "ad": "MANGA Yabancı Asker",
+  "kat": "Piyade / personel",
+  "L": 5.99,
+  "H": 1.8,
+  "W": 5.41
+ },
+ {
+  "k": "TAKIM Yabancı Asker",
+  "ad": "TAKIM Yabancı Asker",
+  "kat": "Piyade / personel",
+  "L": 9.01,
+  "H": 1.8,
+  "W": 20.14
+ },
+ {
+  "k": "TİM Yabancı Asker",
+  "ad": "TİM Yabancı Asker",
+  "kat": "Piyade / personel",
+  "L": 3.42,
+  "H": 1.8,
+  "W": 3.05
+ },
+ {
+  "k": "KISIM Terörist",
+  "ad": "KISIM Terörist",
+  "kat": "Piyade / personel",
+  "L": 5.99,
+  "H": 1.76,
+  "W": 11.78
+ },
+ {
+  "k": "MANGA Terörist",
+  "ad": "MANGA Terörist",
+  "kat": "Piyade / personel",
+  "L": 5.97,
+  "H": 1.76,
+  "W": 5.41
+ },
+ {
+  "k": "TAKIM Terörist",
+  "ad": "TAKIM Terörist",
+  "kat": "Piyade / personel",
+  "L": 9,
+  "H": 1.76,
+  "W": 20.14
+ },
+ {
+  "k": "TİM Terörist",
+  "ad": "TİM Terörist",
+  "kat": "Piyade / personel",
+  "L": 3.26,
+  "H": 1.76,
+  "W": 3.05
+ },
+ {
+  "k": "Tabancalı Yabancı Asker",
+  "ad": "Tabancalı Yabancı Asker",
+  "kat": "Piyade / personel",
+  "L": 0.9,
+  "H": 1.8,
+  "W": 0.5
+ },
+ {
+  "k": "Tabancalı Terörist",
+  "ad": "Tabancalı Terörist",
+  "kat": "Piyade / personel",
+  "L": 0.9,
+  "H": 1.76,
+  "W": 0.5
+ },
+ {
+  "k": "Piyade Tüfekli TSK Personeli",
+  "ad": "Piyade Tüfekli TSK Personeli",
+  "kat": "Piyade / personel",
+  "L": 1.1,
+  "H": 1.8,
+  "W": 0.6
+ },
+ {
+  "k": "Piyade Tüfekli Yabancı Asker",
+  "ad": "Piyade Tüfekli Yabancı Asker",
+  "kat": "Piyade / personel",
+  "L": 1.1,
+  "H": 1.8,
+  "W": 0.6
+ },
+ {
+  "k": "Piyade Tüfekli Terörist",
+  "ad": "Piyade Tüfekli Terörist",
+  "kat": "Piyade / personel",
+  "L": 0.85,
+  "H": 1.76,
+  "W": 0.6
+ },
+ {
+  "k": "Makineli Tüfekli TSK Personeli",
+  "ad": "Makineli Tüfekli TSK Personeli",
+  "kat": "Piyade / personel",
+  "L": 1.48,
+  "H": 1.8,
+  "W": 0.6
+ },
+ {
+  "k": "Makineli Tüfekli Yabancı Asker",
+  "ad": "Makineli Tüfekli Yabancı Asker",
+  "kat": "Piyade / personel",
+  "L": 1.48,
+  "H": 1.8,
+  "W": 0.6
+ },
+ {
+  "k": "Makineli Tüfekli Terörist",
+  "ad": "Makineli Tüfekli Terörist",
+  "kat": "Piyade / personel",
+  "L": 1.33,
+  "H": 1.76,
+  "W": 0.6
+ },
+ {
+  "k": "TAS TSK Personeli",
+  "ad": "TAS TSK Personeli",
+  "kat": "Piyade / personel",
+  "L": 1.42,
+  "H": 1.8,
+  "W": 0.6
+ },
+ {
+  "k": "TAS Yabancı Asker",
+  "ad": "TAS Yabancı Asker",
+  "kat": "Piyade / personel",
+  "L": 1.42,
+  "H": 1.8,
+  "W": 0.6
+ },
+ {
+  "k": "TAS Terörist",
+  "ad": "TAS Terörist",
+  "kat": "Piyade / personel",
+  "L": 1.41,
+  "H": 1.76,
+  "W": 0.6
+ },
+ {
+  "k": "TAS Timi Yabancı Asker",
+  "ad": "TAS Timi Yabancı Asker",
+  "kat": "Piyade / personel",
+  "L": 2.92,
+  "H": 1.8,
+  "W": 3.65
+ },
+ {
+  "k": "TAS Timi Terörist",
+  "ad": "TAS Timi Terörist",
+  "kat": "Piyade / personel",
+  "L": 2.68,
+  "H": 1.76,
+  "W": 3.65
+ },
+ {
+  "k": "Silahlı Sivil",
+  "ad": "Silahlı Sivil",
+  "kat": "Piyade / personel",
+  "L": 0.85,
+  "H": 1.78,
+  "W": 0.6
+ },
+ {
+  "k": "Canlı Bomba Terörist",
+  "ad": "Canlı Bomba Terörist",
+  "kat": "Piyade / personel",
+  "L": 0.37,
+  "H": 1.76,
+  "W": 0.6
+ },
+ {
+  "k": "Silahsız TSK Personeli",
+  "ad": "Silahsız TSK Personeli",
+  "kat": "Piyade / personel",
+  "L": 0.35,
+  "H": 1.78,
+  "W": 0.6
+ },
+ {
+  "k": "Silahsız Yabancı Asker",
+  "ad": "Silahsız Yabancı Asker",
+  "kat": "Piyade / personel",
+  "L": 0.35,
+  "H": 1.77,
+  "W": 0.6
+ },
+ {
+  "k": "Silahsız Terörist",
+  "ad": "Silahsız Terörist",
+  "kat": "Piyade / personel",
+  "L": 0.37,
+  "H": 1.76,
+  "W": 0.6
+ },
+ {
+  "k": "Erkek",
+  "ad": "Erkek",
+  "kat": "Piyade / personel",
+  "L": 0.35,
+  "H": 1.78,
+  "W": 0.59
+ },
+ {
+  "k": "Kadın",
+  "ad": "Kadın",
+  "kat": "Piyade / personel",
+  "L": 0.37,
+  "H": 1.66,
+  "W": 0.55
+ },
+ {
+  "k": "Çocuk",
+  "ad": "Çocuk",
+  "kat": "Piyade / personel",
+  "L": 0.56,
+  "H": 1.29,
+  "W": 0.41
+ },
+ {
+  "k": "Sokak Lambası Tip 1",
+  "ad": "Sokak Lambası Tip 1",
+  "kat": "Yapılar ve nesneler",
+  "L": 2.5,
+  "H": 8.32,
+  "W": 0.6
+ },
+ {
+  "k": "Sokak Lambası Tip 2",
+  "ad": "Sokak Lambası Tip 2",
+  "kat": "Yapılar ve nesneler",
+  "L": 0.6,
+  "H": 9.1,
+  "W": 4.4
+ },
+ {
+  "k": "Sokak Lambası Tip 3",
+  "ad": "Sokak Lambası Tip 3",
+  "kat": "Yapılar ve nesneler",
+  "L": 0.6,
+  "H": 4.35,
+  "W": 0.6
+ },
+ {
+  "k": "Labut",
+  "ad": "Labut",
+  "kat": "Yapılar ve nesneler",
+  "L": 0.23,
+  "H": 0.84,
+  "W": 0.23
+ },
+ {
+  "k": "Guide",
+  "ad": "Guide",
+  "kat": "Yapılar ve nesneler",
+  "L": 0.67,
+  "H": 1.76,
+  "W": 0.64
+ },
+ {
+  "k": "Camel",
+  "ad": "Camel",
+  "kat": "Yapılar ve nesneler",
+  "L": 3.48,
+  "H": 2.44,
+  "W": 0.86
+ },
+ {
+  "k": "House Type 1",
+  "ad": "House Type 1",
+  "kat": "Yapılar ve nesneler",
+  "L": 10.63,
+  "H": 6.54,
+  "W": 10.87
+ },
+ {
+  "k": "House Type 2",
+  "ad": "House Type 2",
+  "kat": "Yapılar ve nesneler",
+  "L": 10.8,
+  "H": 8.76,
+  "W": 11.9
+ },
+ {
+  "k": "House Type 3",
+  "ad": "House Type 3",
+  "kat": "Yapılar ve nesneler",
+  "L": 10.51,
+  "H": 6.36,
+  "W": 9.32
+ },
+ {
+  "k": "House Type 4",
+  "ad": "House Type 4",
+  "kat": "Yapılar ve nesneler",
+  "L": 10.51,
+  "H": 7.56,
+  "W": 13.47
+ },
+ {
+  "k": "House Type 5",
+  "ad": "House Type 5",
+  "kat": "Yapılar ve nesneler",
+  "L": 7.78,
+  "H": 5.98,
+  "W": 8.87
+ },
+ {
+  "k": "Build Type 1",
+  "ad": "Build Type 1",
+  "kat": "Yapılar ve nesneler",
+  "L": 13.9,
+  "H": 22.2,
+  "W": 21
+ },
+ {
+  "k": "Build Type 2",
+  "ad": "Build Type 2",
+  "kat": "Yapılar ve nesneler",
+  "L": 15.9,
+  "H": 31.8,
+  "W": 25
+ },
+ {
+  "k": "Build Type 3",
+  "ad": "Build Type 3",
+  "kat": "Yapılar ve nesneler",
+  "L": 21,
+  "H": 56.6,
+  "W": 21
+ },
+ {
+  "k": "Build Type 4",
+  "ad": "Build Type 4",
+  "kat": "Yapılar ve nesneler",
+  "L": 24.67,
+  "H": 8.52,
+  "W": 14.64
+ },
+ {
+  "k": "Build Type 5",
+  "ad": "Build Type 5",
+  "kat": "Yapılar ve nesneler",
+  "L": 10.57,
+  "H": 8.9,
+  "W": 16.47
+ },
+ {
+  "k": "Bina Tip 6",
+  "ad": "Bina Tip 6",
+  "kat": "Yapılar ve nesneler",
+  "L": 20.06,
+  "H": 16.4,
+  "W": 37
+ },
+ {
+  "k": "Bina Tip 7",
+  "ad": "Bina Tip 7",
+  "kat": "Yapılar ve nesneler",
+  "L": 20.5,
+  "H": 23.2,
+  "W": 35
+ },
+ {
+  "k": "Bina Tip 8",
+  "ad": "Bina Tip 8",
+  "kat": "Yapılar ve nesneler",
+  "L": 26.67,
+  "H": 15.5,
+  "W": 24.5
+ },
+ {
+  "k": "Bina Tip 9",
+  "ad": "Bina Tip 9",
+  "kat": "Yapılar ve nesneler",
+  "L": 26.6,
+  "H": 8.31,
+  "W": 18.6
+ },
+ {
+  "k": "Bina Tip 10",
+  "ad": "Bina Tip 10",
+  "kat": "Yapılar ve nesneler",
+  "L": 17.9,
+  "H": 41.4,
+  "W": 19
+ },
+ {
+  "k": "Ev-Yapı Tip 1",
+  "ad": "Ev-Yapı Tip 1",
+  "kat": "Yapılar ve nesneler",
+  "L": 8.51,
+  "H": 5.1,
+  "W": 12.47
+ },
+ {
+  "k": "Ev-Yapı Tip 2",
+  "ad": "Ev-Yapı Tip 2",
+  "kat": "Yapılar ve nesneler",
+  "L": 9.51,
+  "H": 11.1,
+  "W": 9.47
+ },
+ {
+  "k": "Ev-Yapı Tip 3",
+  "ad": "Ev-Yapı Tip 3",
+  "kat": "Yapılar ve nesneler",
+  "L": 6.34,
+  "H": 4.66,
+  "W": 6.35
+ },
+ {
+  "k": "Ev-Yapı Tip 4",
+  "ad": "Ev-Yapı Tip 4",
+  "kat": "Yapılar ve nesneler",
+  "L": 12.63,
+  "H": 10.1,
+  "W": 14.87
+ },
+ {
+  "k": "Ev-Yapı Tip 5",
+  "ad": "Ev-Yapı Tip 5",
+  "kat": "Yapılar ve nesneler",
+  "L": 9.6,
+  "H": 3.3,
+  "W": 10.4
+ },
+ {
+  "k": "Ev-Yapı Tip 6",
+  "ad": "Ev-Yapı Tip 6",
+  "kat": "Yapılar ve nesneler",
+  "L": 4.3,
+  "H": 8.53,
+  "W": 4.3
+ },
+ {
+  "k": "Ev-Yapı Tip 7",
+  "ad": "Ev-Yapı Tip 7",
+  "kat": "Yapılar ve nesneler",
+  "L": 7.2,
+  "H": 17.01,
+  "W": 7.2
+ },
+ {
+  "k": "Ev-Yapı Tip 8",
+  "ad": "Ev-Yapı Tip 8",
+  "kat": "Yapılar ve nesneler",
+  "L": 12.67,
+  "H": 4.96,
+  "W": 8.64
+ },
+ {
+  "k": "Ev-Yapı Tip 9",
+  "ad": "Ev-Yapı Tip 9",
+  "kat": "Yapılar ve nesneler",
+  "L": 7.78,
+  "H": 8.98,
+  "W": 7.87
+ },
+ {
+  "k": "Ev-Yapı Tip 10",
+  "ad": "Ev-Yapı Tip 10",
+  "kat": "Yapılar ve nesneler",
+  "L": 13.9,
+  "H": 19,
+  "W": 31
+ },
+ {
+  "k": "Bridge Type 1",
+  "ad": "Bridge Type 1",
+  "kat": "Yapılar ve nesneler",
+  "L": 30,
+  "H": 6.31,
+  "W": 9
+ },
+ {
+  "k": "Bridge Type 2",
+  "ad": "Bridge Type 2",
+  "kat": "Yapılar ve nesneler",
+  "L": 36,
+  "H": 6.31,
+  "W": 8.1
+ },
+ {
+  "k": "Bridge Type 3",
+  "ad": "Bridge Type 3",
+  "kat": "Yapılar ve nesneler",
+  "L": 40.19,
+  "H": 10.67,
+  "W": 8.8
+ },
+ {
+  "k": "Bush Type 1",
+  "ad": "Bush Type 1",
+  "kat": "Yapılar ve nesneler",
+  "L": 2.36,
+  "H": 1.09,
+  "W": 2.16
+ },
+ {
+  "k": "Bush Type 2",
+  "ad": "Bush Type 2",
+  "kat": "Yapılar ve nesneler",
+  "L": 1.69,
+  "H": 1.21,
+  "W": 1.72
+ },
+ {
+  "k": "Bush Type 3",
+  "ad": "Bush Type 3",
+  "kat": "Yapılar ve nesneler",
+  "L": 2.94,
+  "H": 1.03,
+  "W": 2.11
+ },
+ {
+  "k": "Sandbags",
+  "ad": "Sandbags",
+  "kat": "Yapılar ve nesneler",
+  "L": 1.48,
+  "H": 0.83,
+  "W": 3.71
+ },
+ {
+  "k": "Stone Type 1",
+  "ad": "Stone Type 1",
+  "kat": "Yapılar ve nesneler",
+  "L": 0.64,
+  "H": 0.4,
+  "W": 0.51
+ },
+ {
+  "k": "Stone Type 2",
+  "ad": "Stone Type 2",
+  "kat": "Yapılar ve nesneler",
+  "L": 1.17,
+  "H": 0.7,
+  "W": 0.99
+ },
+ {
+  "k": "Stone Type 3",
+  "ad": "Stone Type 3",
+  "kat": "Yapılar ve nesneler",
+  "L": 1.65,
+  "H": 0.93,
+  "W": 1.45
+ },
+ {
+  "k": "Stone Type 4",
+  "ad": "Stone Type 4",
+  "kat": "Yapılar ve nesneler",
+  "L": 2.41,
+  "H": 1.61,
+  "W": 2.01
+ },
+ {
+  "k": "Stone Type 5",
+  "ad": "Stone Type 5",
+  "kat": "Yapılar ve nesneler",
+  "L": 5.16,
+  "H": 1.77,
+  "W": 4.01
+ },
+ {
+  "k": "Stone Type 6",
+  "ad": "Stone Type 6",
+  "kat": "Yapılar ve nesneler",
+  "L": 1.47,
+  "H": 2.61,
+  "W": 1.3
+ },
+ {
+  "k": "Stone Type 7",
+  "ad": "Stone Type 7",
+  "kat": "Yapılar ve nesneler",
+  "L": 6.8,
+  "H": 2.47,
+  "W": 5.53
+ },
+ {
+  "k": "Stone Type 8",
+  "ad": "Stone Type 8",
+  "kat": "Yapılar ve nesneler",
+  "L": 2.99,
+  "H": 0.79,
+  "W": 2.65
+ },
+ {
+  "k": "Stone Type 9",
+  "ad": "Stone Type 9",
+  "kat": "Yapılar ve nesneler",
+  "L": 8.67,
+  "H": 3.72,
+  "W": 7.26
+ },
+ {
+  "k": "Stone Type 10",
+  "ad": "Stone Type 10",
+  "kat": "Yapılar ve nesneler",
+  "L": 1.45,
+  "H": 0.57,
+  "W": 1.35
+ },
+ {
+  "k": "Tank Bridge",
+  "ad": "Tank Bridge",
+  "kat": "Yapılar ve nesneler",
+  "L": 18,
+  "H": 0.97,
+  "W": 3.8
+ },
+ {
+  "k": "Tree Baboa",
+  "ad": "Tree Baboa",
+  "kat": "Yapılar ve nesneler",
+  "L": 11.67,
+  "H": 11.84,
+  "W": 11.57
+ },
+ {
+  "k": "Tree Frankincense",
+  "ad": "Tree Frankincense",
+  "kat": "Yapılar ve nesneler",
+  "L": 4.47,
+  "H": 3.07,
+  "W": 4.32
+ },
+ {
+  "k": "Tree Palm",
+  "ad": "Tree Palm",
+  "kat": "Yapılar ve nesneler",
+  "L": 7.06,
+  "H": 9.79,
+  "W": 6.87
+ },
+ {
+  "k": "Tree Papaya",
+  "ad": "Tree Papaya",
+  "kat": "Yapılar ve nesneler",
+  "L": 3.08,
+  "H": 4.32,
+  "W": 3.21
+ },
+ {
+  "k": "Tree Mango",
+  "ad": "Tree Mango",
+  "kat": "Yapılar ve nesneler",
+  "L": 7,
+  "H": 7.31,
+  "W": 7.11
+ },
+ {
+  "k": "Tree Sidr",
+  "ad": "Tree Sidr",
+  "kat": "Yapılar ve nesneler",
+  "L": 3.93,
+  "H": 4.85,
+  "W": 4.27
+ },
+ {
+  "k": "Tunnel",
+  "ad": "Tunnel",
+  "kat": "Yapılar ve nesneler",
+  "L": 38,
+  "H": 10.55,
+  "W": 26
+ },
+ {
+  "k": "Hasarsız Köprü",
+  "ad": "Hasarsız Köprü",
+  "kat": "Yapılar ve nesneler",
+  "L": 38,
+  "H": 6.31,
+  "W": 9
+ },
+ {
+  "k": "Hasarlı Köprü",
+  "ad": "Hasarlı Köprü",
+  "kat": "Yapılar ve nesneler",
+  "L": 38.4,
+  "H": 12.33,
+  "W": 9.07
+ },
+ {
+  "k": "Dikenli Tel",
+  "ad": "Dikenli Tel",
+  "kat": "Yapılar ve nesneler",
+  "L": 1.71,
+  "H": 1.7,
+  "W": 6.06
+ },
+ {
+  "k": "Zemin Sisi",
+  "ad": "Zemin Sisi",
+  "kat": "Yapılar ve nesneler",
+  "L": 9.12,
+  "H": 1.4,
+  "W": 8.86
+ },
+ {
+  "k": "Kar Seti",
+  "ad": "Kar Seti",
+  "kat": "Yapılar ve nesneler",
+  "L": 4,
+  "H": 1.81,
+  "W": 10
+ },
+ {
+  "k": "Toprak Seti",
+  "ad": "Toprak Seti",
+  "kat": "Yapılar ve nesneler",
+  "L": 4,
+  "H": 1.72,
+  "W": 10
+ },
+ {
+  "k": "Ateş Alanı",
+  "ad": "Ateş Alanı",
+  "kat": "Alan / hat",
+  "L": 10.35,
+  "H": 2.07,
+  "W": 10
+ },
+ {
+  "k": "İşaret Fişeği Alanı",
+  "ad": "İşaret Fişeği Alanı",
+  "kat": "Alan / hat",
+  "L": 10.35,
+  "H": 4.66,
+  "W": 10
+ },
+ {
+  "k": "Sis Alanı",
+  "ad": "Sis Alanı",
+  "kat": "Alan / hat",
+  "L": 11.02,
+  "H": 1.88,
+  "W": 10.35
+ },
+ {
+  "k": "Aydınlatma Alanı",
+  "ad": "Aydınlatma Alanı",
+  "kat": "Alan / hat",
+  "L": 10.35,
+  "H": 6.55,
+  "W": 10
+ },
+ {
+  "k": "Anti Personel Mayın Alanı",
+  "ad": "Anti Personel Mayın Alanı",
+  "kat": "Alan / hat",
+  "L": 10.35,
+  "H": 1.88,
+  "W": 10
+ },
+ {
+  "k": "Anti Tank Mayın Alanı",
+  "ad": "Anti Tank Mayın Alanı",
+  "kat": "Alan / hat",
+  "L": 10.35,
+  "H": 1.88,
+  "W": 10
+ },
+ {
+  "k": "Ateş Hattı",
+  "ad": "Ateş Hattı",
+  "kat": "Alan / hat",
+  "L": 10.35,
+  "H": 1.88,
+  "W": 0.69
+ },
+ {
+  "k": "İşaret Fişeği Hattı",
+  "ad": "İşaret Fişeği Hattı",
+  "kat": "Alan / hat",
+  "L": 10.35,
+  "H": 4.36,
+  "W": 0.9
+ },
+ {
+  "k": "Sis Hattı",
+  "ad": "Sis Hattı",
+  "kat": "Alan / hat",
+  "L": 10.83,
+  "H": 1.94,
+  "W": 1.76
+ },
+ {
+  "k": "Aydınlatma Hattı",
+  "ad": "Aydınlatma Hattı",
+  "kat": "Alan / hat",
+  "L": 10.35,
+  "H": 5.65,
+  "W": 1.7
+ },
+ {
+  "k": "Anti Personel Mayın Hattı",
+  "ad": "Anti Personel Mayın Hattı",
+  "kat": "Alan / hat",
+  "L": 10.35,
+  "H": 1.88,
+  "W": 1.01
+ },
+ {
+  "k": "Anti Tank Mayın Hattı",
+  "ad": "Anti Tank Mayın Hattı",
+  "kat": "Alan / hat",
+  "L": 10.35,
+  "H": 1.88,
+  "W": 1.53
+ },
+ {
+  "k": "El Yapımı Patlayıcı",
+  "ad": "El Yapımı Patlayıcı",
+  "kat": "Alan / hat",
+  "L": 1.4,
+  "H": 0.26,
+  "W": 0.93
+ },
+ {
+  "k": "Obstacle",
+  "ad": "Obstacle",
+  "kat": "Alan / hat",
+  "L": 1.37,
+  "H": 1.1,
+  "W": 7.35
+ },
+ {
+  "k": "Ditch",
+  "ad": "Ditch",
+  "kat": "Alan / hat",
+  "L": 6.54,
+  "H": 2.2,
+  "W": 10
+ },
+ {
+  "k": "Engel",
+  "ad": "Engel",
+  "kat": "Alan / hat",
+  "L": 0.8,
+  "H": 1,
+  "W": 9.9
+ },
+ {
+  "k": "Hendek",
+  "ad": "Hendek",
+  "kat": "Alan / hat",
+  "L": 6.54,
+  "H": 2.2,
+  "W": 10
+ },
+ {
+  "k": "Driving Line",
+  "ad": "Driving Line",
+  "kat": "Alan / hat",
+  "L": 10,
+  "H": 0.03,
+  "W": 0.7
+ },
+ {
+  "k": "Driving Road",
+  "ad": "Driving Road",
+  "kat": "Alan / hat",
+  "L": 10,
+  "H": 0.04,
+  "W": 8.8
+ },
+ {
+  "k": "Start Point",
+  "ad": "Start Point",
+  "kat": "Alan / hat",
+  "L": 0.7,
+  "H": 4.2,
+  "W": 6.7
+ },
+ {
+  "k": "End Point",
+  "ad": "End Point",
+  "kat": "Alan / hat",
+  "L": 1,
+  "H": 4.2,
+  "W": 6.7
+ },
+ {
+  "k": "KBRN Uyarı Alanı",
+  "ad": "KBRN Uyarı Alanı",
+  "kat": "Alan / hat",
+  "L": 10.35,
+  "H": 1.93,
+  "W": 10
+ },
+ {
+  "k": "Hat Başlatıcı",
+  "ad": "Hat Başlatıcı",
+  "kat": "Alan / hat",
+  "L": 4.8,
+  "H": 1.99,
+  "W": 1.8
+ },
+ {
+  "k": "Bölge Başlatıcı",
+  "ad": "Bölge Başlatıcı",
+  "kat": "Alan / hat",
+  "L": 2.2,
+  "H": 2,
+  "W": 1.91
+ },
+ {
+  "k": "Helikopter Hedefi",
+  "ad": "Helikopter Hedefi",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 1.19,
+  "H": 3.97,
+  "W": 9.4
+ },
+ {
+  "k": "Sütre Gerisindeki Tank Cephe Hedefi",
+  "ad": "Sütre Gerisindeki Tank Cephe Hedefi",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 3.37,
+  "H": 1.95,
+  "W": 6.5
+ },
+ {
+  "k": "Tank Cephe Hedefi",
+  "ad": "Tank Cephe Hedefi",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 1.67,
+  "H": 2.32,
+  "W": 2.3
+ },
+ {
+  "k": "Tank Geniş Cephe Hedefi",
+  "ad": "Tank Geniş Cephe Hedefi",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 1.19,
+  "H": 2.32,
+  "W": 7.3
+ },
+ {
+  "k": "Tank Kule Hedefi",
+  "ad": "Tank Kule Hedefi",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 1.66,
+  "H": 1.23,
+  "W": 1.9
+ },
+ {
+  "k": "Leopard2A4 UKSS",
+  "ad": "Leopard2A4 UKSS",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 7.82,
+  "H": 1.74,
+  "W": 3.85
+ },
+ {
+  "k": "M60 UKSS",
+  "ad": "M60 UKSS",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 7.07,
+  "H": 1.72,
+  "W": 3.66
+ },
+ {
+  "k": "Vuran SarpDual",
+  "ad": "Vuran SarpDual",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 6.41,
+  "H": 4.35,
+  "W": 3.02
+ },
+ {
+  "k": "Vuran SarpMono",
+  "ad": "Vuran SarpMono",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 6.41,
+  "H": 4.35,
+  "W": 3.02
+ },
+ {
+  "k": "LEO2T",
+  "ad": "LEO2T",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 7.82,
+  "H": 1.74,
+  "W": 4.08
+ },
+ {
+  "k": "Leopard 2A4",
+  "ad": "Leopard 2A4",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 7.82,
+  "H": 1.74,
+  "W": 3.85
+ },
+ {
+  "k": "Leopard 1T",
+  "ad": "Leopard 1T",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 7.21,
+  "H": 1.58,
+  "W": 3.4
+ },
+ {
+  "k": "Modernize M60T",
+  "ad": "Modernize M60T",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 7.07,
+  "H": 1.72,
+  "W": 3.66
+ },
+ {
+  "k": "ZMA Cephe Hedefi",
+  "ad": "ZMA Cephe Hedefi",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 0.04,
+  "H": 2.2,
+  "W": 3.1
+ },
+ {
+  "k": "ZMA Geniş Cephe Hedefi",
+  "ad": "ZMA Geniş Cephe Hedefi",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 0.04,
+  "H": 1.7,
+  "W": 5.41
+ },
+ {
+  "k": "Kamyon Cephe Hedefi",
+  "ad": "Kamyon Cephe Hedefi",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 0.04,
+  "H": 2.6,
+  "W": 2.6
+ },
+ {
+  "k": "Tanksavar Hedefi",
+  "ad": "Tanksavar Hedefi",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 0.04,
+  "H": 1.22,
+  "W": 1.22
+ },
+ {
+  "k": "Avcı Hedefi",
+  "ad": "Avcı Hedefi",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 0.04,
+  "H": 2.22,
+  "W": 0.45
+ },
+ {
+  "k": "Terörist Unsur Barınağı Hedefi",
+  "ad": "Terörist Unsur Barınağı Hedefi",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 0.04,
+  "H": 4.0,
+  "W": 6.0
+ },
+ {
+  "k": "Beton Barikat Hedefi",
+  "ad": "Beton Barikat Hedefi",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 0.04,
+  "H": 1.5,
+  "W": 2.6
+ },
+ {
+  "k": "Bina İçerisinde Terörist Hedefi",
+  "ad": "Bina İçerisinde Terörist Hedefi",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 0.04,
+  "H": 2.4,
+  "W": 2.4
+ }
+]

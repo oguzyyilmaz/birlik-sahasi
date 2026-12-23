@@ -13,12 +13,13 @@ const GLB = {
       const g = { ad: n.name, o: n.translation || [0, 0, 0], lo: [9e9, 9e9, 9e9], hi: [-9e9, -9e9, -9e9] }, ps = j.meshes[n.mesh].primitives.map(p => ({ P: al(p.attributes.POSITION), N: al(p.attributes.NORMAL), I: al(p.indices), m: j.materials[p.material] || {} }));
       for (const [ad, sec] of [['kati', p => p.m.alphaMode !== 'BLEND'], ['saydam', p => p.m.alphaMode === 'BLEND']]) {
         const s = ps.filter(sec), nv = s.reduce((a, p) => a + p.P.length / 3, 0), ni = s.reduce((a, p) => a + p.I.length, 0); if (!ni) continue;
-        const q = { P: new Float32Array(nv * 3), N: new Float32Array(nv * 3), C: new Uint8Array(nv * 4), I: new Uint32Array(ni) }; let v = 0, i = 0;
+        const q = { P: new Float32Array(nv * 3), N: new Float32Array(nv * 3), C: new Uint8Array(nv * 4), I: new Uint32Array(ni) }, KI = []; let v = 0, i = 0;
         for (const p of s) {
           const c = p.m.pbrMetallicRoughness?.baseColorFactor || [.8, .8, .8, 1], r = [srgb(c[0]), srgb(c[1]), srgb(c[2]), ad === 'saydam' ? Math.round(c[3] * 255) : p.m.name === 'boya' ? 255 : p.m.name === 'boya2' ? 170 : 0];
-          q.P.set(p.P, v * 3); q.N.set(p.N, v * 3); for (let k = 0; k < p.P.length / 3; k++) q.C.set(r, (v + k) * 4); for (let k = 0; k < p.I.length; k++) q.I[i + k] = p.I[k] + v; v += p.P.length / 3; i += p.I.length;
+          q.P.set(p.P, v * 3); q.N.set(p.N, v * 3); for (let k = 0; k < p.P.length / 3; k++) q.C.set(r, (v + k) * 4); for (let k = 0; k < p.I.length; k++) q.I[i + k] = p.I[k] + v; if (!/^desen/.test(p.m.name || '')) KI.push([i, i + p.I.length]); v += p.P.length / 3; i += p.I.length;
         }
         for (let k = 0; k < q.P.length; k++) { const x = k % 3; if (q.P[k] < g.lo[x]) g.lo[x] = q.P[k]; if (q.P[k] > g.hi[x]) g.hi[x] = q.P[k]; }
+        if (KI.length && KI.reduce((a, [x, y]) => a + y - x, 0) < ni) { q.KI = new Uint32Array(KI.reduce((a, [x, y]) => a + y - x, 0)); let o = 0; for (const [x, y] of KI) { q.KI.set(q.I.subarray(x, y), o); o += y - x; } } // desen katmanları (kamuflaj lekeleri) çerçeveye girmez
         g[ad] = q;
       }
       return g;

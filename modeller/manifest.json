@@ -6978,6 +6978,198 @@
     "turret": 3004
    },
    "sameAs": "CGF_M60TM"
+  },
+  "ZMA Cephe Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/ZMA_Cephe_Hedefi.glb"
+   },
+   "origin": "ground",
+   "triangles": {
+    "body": 1468
+   },
+   "target": {
+    "pdfSize_cm": [
+     310.0,
+     220.0
+    ],
+    "note": "ZMA'nın önden görünümü, 310×220 cm"
+   },
+   "bodySize_LHW_m": [
+    0.04,
+    2.2,
+    3.1
+   ],
+   "detailed": false
+  },
+  "ZMA Geniş Cephe Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/ZMA_Genis_Cephe_Hedefi.glb"
+   },
+   "origin": "ground",
+   "triangles": {
+    "body": 608
+   },
+   "target": {
+    "pdfSize_cm": [
+     541.0,
+     170.0
+    ],
+    "note": "ZMA'nın yandan görünümü, 541×170 cm"
+   },
+   "bodySize_LHW_m": [
+    0.04,
+    1.7,
+    5.41
+   ],
+   "detailed": false
+  },
+  "Kamyon Cephe Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/Kamyon_Cephe_Hedefi.glb"
+   },
+   "origin": "ground",
+   "triangles": {
+    "body": 2704
+   },
+   "target": {
+    "pdfSize_cm": [
+     260.0,
+     260.0
+    ],
+    "note": "Kamyonun önden görünümü, 260×260 cm"
+   },
+   "bodySize_LHW_m": [
+    0.04,
+    2.6,
+    2.6
+   ],
+   "detailed": false
+  },
+  "Tanksavar Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/Tanksavar_Hedefi.glb"
+   },
+   "origin": "ground",
+   "triangles": {
+    "body": 692
+   },
+   "target": {
+    "pdfSize_cm": [
+     122.0,
+     122.0
+    ],
+    "note": "Tanksavar hedefi, 122×122 cm"
+   },
+   "bodySize_LHW_m": [
+    0.04,
+    1.22,
+    1.22
+   ],
+   "detailed": false
+  },
+  "Avcı Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/Avci_Hedefi.glb"
+   },
+   "origin": "ground",
+   "triangles": {
+    "body": 820
+   },
+   "target": {
+    "pdfSize_cm": [
+     45.0,
+     222.0
+    ],
+    "note": "Tank silahlarıyla atışta kullanılan avcı hedefi, 45×222 cm (25 cm kazık dahil)"
+   },
+   "bodySize_LHW_m": [
+    0.04,
+    2.22,
+    0.45
+   ],
+   "detailed": false
+  },
+  "Terörist Unsur Barınağı Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/Terorist_Unsur_Barinagi_Hedefi.glb"
+   },
+   "origin": "ground",
+   "triangles": {
+    "body": 1728
+   },
+   "target": {
+    "pdfSize_cm": [
+     600.0,
+     400.0
+    ],
+    "note": "MMTM mürettebat muharebe atışı, terörist unsur barınağı, 600×400 cm"
+   },
+   "bodySize_LHW_m": [
+    0.04,
+    4.0,
+    6.0
+   ],
+   "detailed": false
+  },
+  "Beton Barikat Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/Beton_Barikat_Hedefi.glb"
+   },
+   "origin": "ground",
+   "triangles": {
+    "body": 64
+   },
+   "target": {
+    "pdfSize_cm": [
+     260.0,
+     150.0
+    ],
+    "note": "MMTM mürettebat muharebe atışı, beton barikat, 260×150 cm"
+   },
+   "bodySize_LHW_m": [
+    0.04,
+    1.5,
+    2.6
+   ],
+   "detailed": false
+  },
+  "Bina İçerisinde Terörist Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/Bina_Icerisinde_Terorist_Hedefi.glb"
+   },
+   "origin": "ground",
+   "triangles": {
+    "body": 528
+   },
+   "target": {
+    "pdfSize_cm": [
+     240.0,
+     240.0
+    ],
+    "note": "MMTM mürettebat muharebe atışı, bina içerisinde terörist, 240×240 cm, pencere 120×120 cm"
+   },
+   "bodySize_LHW_m": [
+    0.04,
+    2.4,
+    2.4
+   ],
+   "detailed": false
   }
  }
 }

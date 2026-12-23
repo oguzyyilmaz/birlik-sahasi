@@ -9159,12 +9159,12 @@
    },
    "origin": "ground",
    "triangles": {
-    "body": 96
+    "body": 856
    },
    "icon": {
     "svg": "ikon_svg/hedef/Helikopter_Hedefi.svg",
     "png": "ikon_png/hedef/Helikopter_Hedefi.png",
-    "viewSize_m": 11.024,
+    "viewSize_m": 5.173,
     "view": "front"
    },
    "simple": true,
@@ -9172,7 +9172,14 @@
     1.19,
     3.97,
     9.4
-   ]
+   ],
+   "target": {
+    "pdfSize_cm": [
+     488.0,
+     305.0
+    ],
+    "note": "Helikopterin önden görünümü, 488×305 cm"
+   }
   },
   "Sütre Gerisindeki Tank Cephe Hedefi": {
    "category": "Hedefler ve OWNSHIP",
@@ -9182,12 +9189,12 @@
    },
    "origin": "ground",
    "triangles": {
-    "body": 72
+    "body": 740
    },
    "icon": {
     "svg": "ikon_svg/hedef/Sutre_Gerisindeki_Tank_Cephe_Hedefi.svg",
     "png": "ikon_png/hedef/Sutre_Gerisindeki_Tank_Cephe_Hedefi.png",
-    "viewSize_m": 6.784,
+    "viewSize_m": 3.551,
     "view": "front"
    },
    "simple": true,
@@ -9195,7 +9202,14 @@
     3.37,
     1.95,
     6.5
-   ]
+   ],
+   "target": {
+    "pdfSize_cm": [
+     335.0,
+     120.0
+    ],
+    "note": "Tankın 1 m sütre gerisinden önden görünümü, 335×120 cm"
+   }
   },
   "Tank Cephe Hedefi": {
    "category": "Hedefler ve OWNSHIP",
@@ -9205,12 +9219,12 @@
    },
    "origin": "ground",
    "triangles": {
-    "body": 60
+    "body": 1368
    },
    "icon": {
     "svg": "ikon_svg/hedef/Tank_Cephe_Hedefi.svg",
     "png": "ikon_png/hedef/Tank_Cephe_Hedefi.png",
-    "viewSize_m": 2.438,
+    "viewSize_m": 3.551,
     "view": "front"
    },
    "simple": true,
@@ -9218,7 +9232,14 @@
     1.67,
     2.32,
     2.3
-   ]
+   ],
+   "target": {
+    "pdfSize_cm": [
+     335.0,
+     220.0
+    ],
+    "note": "Tankın açıkta önden görünümü, 335×220 cm"
+   }
   },
   "Tank Geniş Cephe Hedefi": {
    "category": "Hedefler ve OWNSHIP",
@@ -9228,12 +9249,12 @@
    },
    "origin": "ground",
    "triangles": {
-    "body": 72
+    "body": 896
    },
    "icon": {
     "svg": "ikon_svg/hedef/Tank_Genis_Cephe_Hedefi.svg",
     "png": "ikon_png/hedef/Tank_Genis_Cephe_Hedefi.png",
-    "viewSize_m": 8.904,
+    "viewSize_m": 7.42,
     "view": "front"
    },
    "simple": true,
@@ -9241,7 +9262,14 @@
     1.19,
     2.32,
     7.3
-   ]
+   ],
+   "target": {
+    "pdfSize_cm": [
+     700.0,
+     220.0
+    ],
+    "note": "Tankın yandan görünümü, 700×220 cm"
+   }
   },
   "Tank Kule Hedefi": {
    "category": "Hedefler ve OWNSHIP",
@@ -9251,12 +9279,12 @@
    },
    "origin": "ground",
    "triangles": {
-    "body": 48
+    "body": 680
    },
    "icon": {
     "svg": "ikon_svg/hedef/Tank_Kule_Hedefi.svg",
     "png": "ikon_png/hedef/Tank_Kule_Hedefi.png",
-    "viewSize_m": 1.802,
+    "viewSize_m": 2.65,
     "view": "front"
    },
    "simple": true,
@@ -9264,7 +9292,14 @@
     1.66,
     1.23,
     1.9
-   ]
+   ],
+   "target": {
+    "pdfSize_cm": [
+     250.0,
+     80.0
+    ],
+    "note": "Tankın kule mevzisinden görünümü, 250×80 cm"
+   }
   },
   "Leopard2A4 UKSS": {
    "category": "Hedefler ve OWNSHIP",
@@ -9528,6 +9563,246 @@
     1.72,
     3.66
    ]
+  },
+  "ZMA Cephe Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/ZMA_Cephe_Hedefi.glb"
+   },
+   "origin": "ground",
+   "triangles": {
+    "body": 1468
+   },
+   "target": {
+    "pdfSize_cm": [
+     310.0,
+     220.0
+    ],
+    "note": "ZMA'nın önden görünümü, 310×220 cm"
+   },
+   "simple": true,
+   "detailedSize_LHW_m": [
+    0.04,
+    2.2,
+    3.1
+   ],
+   "icon": {
+    "svg": "ikon_svg/hedef/ZMA_Cephe_Hedefi.svg",
+    "png": "ikon_png/hedef/ZMA_Cephe_Hedefi.png",
+    "viewSize_m": 3.286,
+    "view": "front"
+   }
+  },
+  "ZMA Geniş Cephe Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/ZMA_Genis_Cephe_Hedefi.glb"
+   },
+   "origin": "ground",
+   "triangles": {
+    "body": 608
+   },
+   "target": {
+    "pdfSize_cm": [
+     541.0,
+     170.0
+    ],
+    "note": "ZMA'nın yandan görünümü, 541×170 cm"
+   },
+   "simple": true,
+   "detailedSize_LHW_m": [
+    0.04,
+    1.7,
+    5.41
+   ],
+   "icon": {
+    "svg": "ikon_svg/hedef/ZMA_Genis_Cephe_Hedefi.svg",
+    "png": "ikon_png/hedef/ZMA_Genis_Cephe_Hedefi.png",
+    "viewSize_m": 5.735,
+    "view": "front"
+   }
+  },
+  "Kamyon Cephe Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/Kamyon_Cephe_Hedefi.glb"
+   },
+   "origin": "ground",
+   "triangles": {
+    "body": 2704
+   },
+   "target": {
+    "pdfSize_cm": [
+     260.0,
+     260.0
+    ],
+    "note": "Kamyonun önden görünümü, 260×260 cm"
+   },
+   "simple": true,
+   "detailedSize_LHW_m": [
+    0.04,
+    2.6,
+    2.6
+   ],
+   "icon": {
+    "svg": "ikon_svg/hedef/Kamyon_Cephe_Hedefi.svg",
+    "png": "ikon_png/hedef/Kamyon_Cephe_Hedefi.png",
+    "viewSize_m": 2.756,
+    "view": "front"
+   }
+  },
+  "Tanksavar Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/Tanksavar_Hedefi.glb"
+   },
+   "origin": "ground",
+   "triangles": {
+    "body": 692
+   },
+   "target": {
+    "pdfSize_cm": [
+     122.0,
+     122.0
+    ],
+    "note": "Tanksavar hedefi, 122×122 cm"
+   },
+   "simple": true,
+   "detailedSize_LHW_m": [
+    0.04,
+    1.22,
+    1.22
+   ],
+   "icon": {
+    "svg": "ikon_svg/hedef/Tanksavar_Hedefi.svg",
+    "png": "ikon_png/hedef/Tanksavar_Hedefi.png",
+    "viewSize_m": 1.293,
+    "view": "front"
+   }
+  },
+  "Avcı Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/Avci_Hedefi.glb"
+   },
+   "origin": "ground",
+   "triangles": {
+    "body": 820
+   },
+   "target": {
+    "pdfSize_cm": [
+     45.0,
+     222.0
+    ],
+    "note": "Tank silahlarıyla atışta kullanılan avcı hedefi, 45×222 cm (25 cm kazık dahil)"
+   },
+   "simple": true,
+   "detailedSize_LHW_m": [
+    0.04,
+    2.22,
+    0.45
+   ],
+   "icon": {
+    "svg": "ikon_svg/hedef/Avci_Hedefi.svg",
+    "png": "ikon_png/hedef/Avci_Hedefi.png",
+    "viewSize_m": 2.353,
+    "view": "front"
+   }
+  },
+  "Terörist Unsur Barınağı Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/Terorist_Unsur_Barinagi_Hedefi.glb"
+   },
+   "origin": "ground",
+   "triangles": {
+    "body": 1728
+   },
+   "target": {
+    "pdfSize_cm": [
+     600.0,
+     400.0
+    ],
+    "note": "MMTM mürettebat muharebe atışı, terörist unsur barınağı, 600×400 cm"
+   },
+   "simple": true,
+   "detailedSize_LHW_m": [
+    0.04,
+    4.0,
+    6.0
+   ],
+   "icon": {
+    "svg": "ikon_svg/hedef/Terorist_Unsur_Barinagi_Hedefi.svg",
+    "png": "ikon_png/hedef/Terorist_Unsur_Barinagi_Hedefi.png",
+    "viewSize_m": 6.36,
+    "view": "front"
+   }
+  },
+  "Beton Barikat Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/Beton_Barikat_Hedefi.glb"
+   },
+   "origin": "ground",
+   "triangles": {
+    "body": 64
+   },
+   "target": {
+    "pdfSize_cm": [
+     260.0,
+     150.0
+    ],
+    "note": "MMTM mürettebat muharebe atışı, beton barikat, 260×150 cm"
+   },
+   "simple": true,
+   "detailedSize_LHW_m": [
+    0.04,
+    1.5,
+    2.6
+   ],
+   "icon": {
+    "svg": "ikon_svg/hedef/Beton_Barikat_Hedefi.svg",
+    "png": "ikon_png/hedef/Beton_Barikat_Hedefi.png",
+    "viewSize_m": 2.756,
+    "view": "front"
+   }
+  },
+  "Bina İçerisinde Terörist Hedefi": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "body",
+   "files": {
+    "body": "hedef/Bina_Icerisinde_Terorist_Hedefi.glb"
+   },
+   "origin": "ground",
+   "triangles": {
+    "body": 528
+   },
+   "target": {
+    "pdfSize_cm": [
+     240.0,
+     240.0
+    ],
+    "note": "MMTM mürettebat muharebe atışı, bina içerisinde terörist, 240×240 cm, pencere 120×120 cm"
+   },
+   "simple": true,
+   "detailedSize_LHW_m": [
+    0.04,
+    2.4,
+    2.4
+   ],
+   "icon": {
+    "svg": "ikon_svg/hedef/Bina_Icerisinde_Terorist_Hedefi.svg",
+    "png": "ikon_png/hedef/Bina_Icerisinde_Terorist_Hedefi.png",
+    "viewSize_m": 2.544,
+    "view": "front"
+   }
   }
  }
 }
