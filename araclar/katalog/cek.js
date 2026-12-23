@@ -10,7 +10,7 @@ await p.goto(`http://localhost:${8160+{ayr:0,basit:1,'2b':2}[PK]}/${PK==='ayr'?'
 await p.evaluate(()=>{for(const e of document.querySelectorAll('#ust,#pad,#pan,#kaynak,#bil,#menu,#ayar'))e.style.display='none';try{localStorage.clear()}catch{}});
 const ADIM=6;let n=0;
 for(let i=0;i<L.length;i+=ADIM){const B=L.slice(i,i+ADIM).filter(x=>!fs.existsSync(`${OUT}/${String(L.indexOf(x)).padStart(3,'0')}.jpg`));if(!B.length)continue;
-  await p.evaluate(async ([B,PK2])=>{const H=window.__saha;H.S.length=0;B.forEach((u,j)=>{const t=H.TUR[u.k];if(t)t.y=0;H.S.push({id:j+1,t:u.k,f:PK2==='2b'?1:0,x:j*500,z:40,g:PK2==='2b'?38:200,k:0,s:0,gd:0,kd:0,sd:0,rd:0})});H.seci(null);
+  await p.evaluate(async ([B,PK2])=>{const H=window.__saha;H.S.length=0;B.forEach((u,j)=>{const t=H.TUR[u.k];if(t)t.y=0;H.S.push({id:j+1,t:u.k,f:0,x:j*500,z:40,g:PK2==='2b'?38:200,k:0,s:0,gd:0,kd:0,sd:0,rd:0})});H.seci(null);
     await Promise.all(B.flatMap(u=>Object.values(H.TUR[u.k]?.f||{}).map(f=>H.model(f).catch(()=>{}))));H.kirlet()},[B,PK]);
   for(let j=0;j<B.length;j++){const u=B[j],R_=Math.max(u.L,u.W,u.H*1.2,.25),d=R_ < 1.3 ? R_ * 3 + .6 : R_*(PK==='2b'?2.1:1.7)+3;
     await p.evaluate(([x,d,pt])=>{const H=window.__saha,C=H.V.cam;H.hedef.x=x;H.hedef.z=40;H.hedef.d=d;C.x=x;C.z=40;C.d=d;C.pitch=pt;C.yaw=-.65;H.kirlet()},[j*500,d,PK==='2b'?1.25:.5]);
