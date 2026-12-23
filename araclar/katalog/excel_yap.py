@@ -15,6 +15,10 @@ def grup(i,u):
         return ('asker',alt),ad,'Hafif silah işareti'+(' (ok)' if t=='tufek' else ' (ok + çizgi)' if t=='mt' else ' (kısa ok)' if t=='tabanca' else ' (ok + şapka + çizgi)' if t=='tas' else ' (ok + siyah daire)' if t=='bomba' else ': Y figürü' if t=='silahsiz' else '')
     if k=='hava': return ('hava',alt),{'uçak':'Uçak','helikopter':'Helikopter','İHA':'İHA','drone':'Drone / FPV','paramotor':'Paramotor'}[alt],{'uçak':'Gövde, ok kanat, kuyruk','helikopter':'Gövde, kuyruk, saydam rotor diski','İHA':'İnce gövde, uzun düz kanat','drone':'Dört kol ve pervane','paramotor':'Kanat yayı ve pilot'}[alt]
     if k=='ustten': return ('ustten',u['k']),u['ad'],'Basit paketin üstten görünümü ('+u['kat'].lower()+')'
+    if alt=='zırhlı':
+        ZAD={'amb':'Zırhlı ambulans','ttza':'Zırhlı taktik tekerlekli araç','teker':'Zırhlı tekerlekli araç','obus':'Zırhlı obüs'}
+        ZAC={'amb':'ZPT gövdesi (önü üçgen) + beyaz zeminde kızıl hilal','ttza':'ZPT gövdesi (önü üçgen), kule ve namlu','teker':'ZPT gövdesi (önü üçgen)','obus':'ZPT gövdesi, kule ve uzun namlu'}
+        return (k,'z'),ZAD[k],ZAC[k]
     return (k,''),AD[k],ACI[k]
 G={}
 for i,u in enumerate(L):

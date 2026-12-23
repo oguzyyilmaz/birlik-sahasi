@@ -9,10 +9,10 @@ const c=await b.newContext({viewport:{width:300,height:300},deviceScaleFactor:1}
 const p=await c.newPage();p.on('pageerror',e=>console.log('HATA',e.message));
 await p.goto('http://localhost:8170/?paket=2b');await p.waitForFunction(()=>window.__saha&&!document.getElementById('yuk'),null,{timeout:90000});
 await p.evaluate(()=>{for(const e of document.querySelectorAll('#ust,#pad,#pan,#kaynak,#bil,#menu,#ayar'))e.style.display='none';try{localStorage.clear()}catch{}});
-for(const i of T){const u=L[i];
+for(const i of T){const u=L[i];if(fs.existsSync(`${OUT}/${String(i).padStart(3,"0")}_5.jpg`))continue;
   await p.evaluate(async ([u,DUR])=>{const H=window.__saha;H.S.length=0;const t=H.TUR[u.k];if(t)t.y=0;DUR.forEach(([f,d],j)=>H.S.push({id:j+1,t:u.k,f,x:j*500,z:40,g:0,k:0,s:0,gd:d,kd:d,sd:d,rd:d}));H.seci(null);
     await Promise.all(Object.values(H.TUR[u.k]?.f||{}).map(f=>H.model(f).catch(()=>{})));H.kirlet()},[u,DUR]);
-  const d=Math.max(YR[i],.3)*3+.3;
+  const d=Math.max(YR[i],.3)*(/zpt|ZIRH|ARMOR|Zırh|Aktan/i.test(u.k)?3.6:3)+.3;
   for(let j=0;j<6;j++){await p.evaluate(([x,d])=>{const H=window.__saha,C=H.V.cam;H.hedef.x=x;H.hedef.z=40;H.hedef.d=d;C.x=x;C.z=40;C.d=d;C.pitch=1.5;C.yaw=0;H.kirlet()},[j*500,d]);
     await p.waitForTimeout(350);await p.screenshot({path:`${OUT}/${String(i).padStart(3,'0')}_${j}.jpg`,type:'jpeg',quality:85});}
 }

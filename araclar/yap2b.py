@@ -21,6 +21,10 @@ TTZA = set('BTR 60,BTR-80,BTR-90,VAB,Mowag Piranha II,PARS,PARS III 8X8,PARS III
 OBUS = {'MKE Yavuz T-155'}; KURTAR = {'M-88 Tank Kurtarıcı'}; ISTIHKAM = {'İstihkam Savaş Aracı'}
 AMBUL = {'Ambulans', 'Zırhlı Ambulans'}
 
+def ev(W, L):  # ZPT gövdesi: dikdörtgen, önü üçgen; üçgen boyu uzun araçta genişliğe bağlı kalır
+    u = -L / 2 + min(L * .4, W * .75); return [(0, -L / 2), (W / 2, u), (W / 2, L / 2), (-W / 2, L / 2), (-W / 2, u)]
+ZIRHLI = re.compile(r'z[ıi]rhl[ıi]|(?<!un)armou?red', re.I)
+zirhli = lambda ad, k: k in ('ttza', 'teker', 'amb', 'obus') and bool(ZIRHLI.search(ad))  # elips gövdeli zırhlılar ZPT gövdesi alır
 def sinif(ad, v, kat):
     for k, S in (('pulluk', PULLUK), ('kopru', KOPRU), ('tnk', TNK), ('zma', ZMA), ('usv', UCAKSAVAR), ('zpt', ZPT), ('ttza', TTZA), ('obus', OBUS), ('kurtar', KURTAR), ('istihkam', ISTIHKAM)):
         if ad in S: return k
@@ -61,9 +65,10 @@ def arac(ad, v, k):
     kare = min(W, L) * .6; nw = max(.14, W * .1); onu = -L / 2
     G = []; Tt = []; Gn = []
     if k in ('tnk', 'pulluk', 'kopru', 'kurtar', 'istihkam'): G.append((BOYA, 1, dik(-W / 2, -L / 2, W / 2, L / 2)))
+    elif zirhli(ad, k): G.append((BOYA, 1, ev(W, L)))
     elif k in ('ttza', 'teker', 'amb', 'obus'): G.append((BOYA, 1, elips(0, 0, W / 2, L / 2)))
     elif k in ('zma', 'usv'): G.append((BOYA, 1, [(0, -L / 2), (W * .62, 0), (0, L / 2), (-W * .62, 0)]))
-    elif k == 'zpt': G.append((BOYA, 1, [(0, -L / 2), (W / 2, -L * .1), (W / 2, L / 2), (-W / 2, L / 2), (-W / 2, -L * .1)]))
+    elif k == 'zpt': G.append((BOYA, 1, ev(W, L)))
     # kule ve namlu: kule dosyası varsa ona, yoksa silah dosyasına, o da yoksa gövdeye
     silahli = k in ('tnk', 'pulluk', 'zma', 'usv', 'ttza', 'obus') and (f.get('turret') or f.get('gun') or k in ('pulluk',))
     if silahli:
@@ -174,6 +179,7 @@ for bol in ('names', 'types'):
         e.pop('icon', None); e['flat2d'] = True; e['symbol2d'] = k or 'ustten'
         if k == 'asker': e['symbol2d_alt'] = asker(ad)[1] + (f'×{asker(ad)[2]}' if asker(ad)[2] > 1 else '')
         if k == 'hava': e['symbol2d_alt'] = HAVA_TUR.get(ad, 'uçak')
+        if zirhli(ad, k): e['symbol2d_alt'] = 'zırhlı'
 m2['_conventions']['flat2d'] = '2B paket: harita yuzeyine yatirilmis duz semboller (TNK dikdortgen, TTZA elips, ZMA baklava, ZPT ev, tekerlekli elips; askerler silah isaretiyle). Ayni dosya adlari, kule ve silah donus noktalari; yuzeyler +Y bakar.'
 json.dump(m2, open(os.path.join(HED, 'manifest.json'), 'w'), ensure_ascii=False, indent=1)
 print(len(yazilan), 'dosya', topl // 1000, 'KB', say)
