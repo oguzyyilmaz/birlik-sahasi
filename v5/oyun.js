@@ -433,7 +433,7 @@ let lobi = { oyuncular: new Map(), kurucu: '', ayar: null }, gonderZ = 0;
 Ag.on = (tip, kim, o) => {
   if (tip === 'es') { lobiCiz(); if (o === false) { lobi.oyuncular.delete(kim); if (D && kim === lobi.kurucu && !D.bitti) { D.bitti = { kazanan: -2 }; son('Odayı kuran oyuncu ayrıldı.'); } if (D) D.birlik = D.birlik.filter(u => u.sahip !== kim); lobiYay(); lobiCiz(); } else benYay(); return; }
   if (tip === 'role' || tip === 'dogrudan') { lobiCiz(); return; } if (tip !== 'mesaj') return;
-  const m = o; if (m.t === 'ben') { lobi.oyuncular.set(kim, { id: kim, ad: String(m.ad || 'Oyuncu').slice(0, 18), tank: TUR[m.tank] ? m.tank : 'M48A5T2', oz: temizOz(m.oz, TUR[m.tank] ? m.tank : 'M48A5T2'), takim: lobi.oyuncular.get(kim)?.takim }); lobiYay(); lobiCiz(); return; }
+  const m = o; if (m.t === 'ben') { const adV = String(m.ad || '').trim().slice(0, 18); lobi.oyuncular.set(kim, { id: kim, ad: adV || 'Oyuncu', adVar: !!adV, hazir: !!m.hazir && !!adV, tank: TUR[m.tank] ? m.tank : 'M48A5T2', oz: temizOz(m.oz, TUR[m.tank] ? m.tank : 'M48A5T2'), takim: lobi.oyuncular.get(kim)?.takim }); lobiYay(); lobiCiz(); return; }
   if (m.t === 'lobi' && kim === m.kurucu && !lobi.ben) { lobi.kurucu = kim; lobi.ayar = m.ayar; lobi.liste = m.oyuncular; if ((m.ayar.k || '') !== (HRT ? P.get('k') || '' : '')) { location.search = '?' + new URLSearchParams({ ...(m.ayar.k ? { k: m.ayar.k } : {}), oda: Ag.oda }); return; } lobiCiz(); return; }
   if (m.t === 'basla' && kim === lobi.kurucu && !D) { kur(m.ayar, m.oyuncular, false, m.tohum); return; }
   if (!D) return;
@@ -450,7 +450,10 @@ Ag.on = (tip, kim, o) => {
   if (m.t === 'mod' && !D.kurucu) { const eski = D.dalga; D.puan = m.puan; Object.assign(D, m.d); if (D.mod === 'dalga' && D.dalga !== eski && ben()?.olu) canlandir(ben()); const yeni = m.yeni || []; for (const y of yeni) if (!D.birlik.some(u => u.id === y.id)) { D.birlik.push(birlik(y)); yukle(y.t); } return; }
   if (m.t === 'bitti' && !D.kurucu) { D.puan = m.puan; D.bitti = { kazanan: m.kazanan }; son(); }
 };
-const benYay = () => Ag.oda && Ag.gonder({ t: 'ben', ad: A.ad || 'Oyuncu', tank: A.tank, oz: ozellik(A.tank, gel(A.tank)) });
+const benYay = () => Ag.oda && Ag.gonder({ t: 'ben', ad: A.ad || '', tank: A.tank, oz: ozellik(A.tank, gel(A.tank)), hazir: !!(lobi.hazir && A.ad) });
+const benKayit = () => ({ id: Ag.id, ad: A.ad || 'Kurucu', adVar: !!A.ad, hazir: !!(lobi.hazir && A.ad), tank: A.tank, oz: ozellik(A.tank, gel(A.tank)) });
+const herkesHazir = L => L.length > 0 && L.every(o => o.adVar && o.hazir); // maç ancak herkes adını yazıp hazır olunca başlar
+function benGuncel() { if (lobi.ben && Ag.id) { lobi.oyuncular.set(Ag.id, { ...benKayit(), takim: lobi.oyuncular.get(Ag.id)?.takim }); lobiYay(); } else benYay(); lobiCiz(); }
 function lobiYay() { if (!lobi.ben) return; const L = [...lobi.oyuncular.values()]; L.forEach((o, i) => { if (o.takim === undefined) o.takim = A.mod === 'dalga' ? 0 : i % 2; }); lobi.liste = L; Ag.gonder({ t: 'lobi', kurucu: Ag.id, ayar: lobi.ayar, oyuncular: L }); }
 function agTik() {
   if (!D || !D.cevrim) return; const t = performance.now(); if (t - gonderZ < 66) return; gonderZ = t;
@@ -638,7 +641,7 @@ function son(neden) {
     $('sSv').hidden = o.yeni === o.eski; $('sSv').textContent = `Seviye ${o.yeni}'e çıktın!` + (yeni.length ? ` Satın alınabilir yeni tanklar: ${yeni.join(', ')}.` : ''); }
   $('son').dataset.s = kazan === true ? 'k' : kazan === false ? 'y' : ''; setTimeout(() => ekran('son'), 1200); $('sYeni').hidden = D.cevrim && !D.kurucu;
 }
-$('sYeni').onclick = () => { if (D && !D.odendi) odul(false); if (D?.cevrim) { const a = lobi.ayar; D = null; ekran('lobi'); basla(a); } else tekBasina(); };
+$('sYeni').onclick = () => { if (D && !D.odendi) odul(false); if (D?.cevrim) { const a = lobi.ayar; D = null; ekran('lobi'); lobiCiz(); if (lobi.ben && herkesHazir(lobi.liste || [])) basla(a); } else tekBasina(); };
 $('sMenu').onclick = $('dCik').onclick = () => { if (D && !D.odendi) odul(false); if (Ag.oda) { Ag.ayril(); history.replaceState(null, '', location.pathname + (P.get('k') ? '?k=' + P.get('k') : '')); } D = null; dur = false; lobi = { oyuncular: new Map() }; ekran('giris'); girisCiz(); };
 $('dDevam').onclick = durdur; $('bDur').onclick = durdur;
 $('bSes').onclick = () => { A.ses = A.ses ? 0 : 1; sakla(); sesCiz(); }; const sesCiz = () => { $('bSes').setAttribute('aria-pressed', !!A.ses); $('bSes').setAttribute('aria-label', A.ses ? 'Sesi kapat' : 'Sesi aç'); $('bSes').classList.toggle('kis', !A.ses); };
@@ -682,22 +685,29 @@ $('bTek').onclick = () => { yataya(); Ag.oda = ''; tekBasina(); };
 $('bKur').onclick = () => { const k = Array.from(crypto.getRandomValues(new Uint8Array(4)), b => 'ABCDEFGHJKLMNPRSTUVYZ23456789'[b % 29]).join(''); odaGir(k, true); };
 $('jF').onsubmit = e => { e.preventDefault(); const k = $('kod').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''); if (k.length < 4) { $('kod').focus(); return; } odaGir(k, false); };
 async function odaGir(kod, kurucu) {
-  lobi = { oyuncular: new Map(), ben: kurucu, kurucu: kurucu ? null : '', ayar: kurucu ? { mod: A.mod, zor: A.zor, sure: A.sure, k: P.get('k') || '' } : null }; ekran('lobi'); $('lKod').textContent = kod; lobiCiz();
+  lobi = { oyuncular: new Map(), ben: kurucu, kurucu: kurucu ? null : '', hazir: false, ayar: kurucu ? { mod: A.mod, zor: A.zor, sure: A.sure, k: P.get('k') || '' } : null }; ekran('lobi'); $('lKod').textContent = kod; lobiCiz();
   const q = new URLSearchParams(location.search); q.set('oda', kod); if (kurucu) q.set('kur', '1'); else q.delete('kur'); history.replaceState(null, '', '?' + q);
-  try { await Ag.katil(kod); } catch { $('lDurum').textContent = 'Bağlantı açılamadı. Sayfayı yenile.'; return; } if (kurucu) { lobi.kurucu = Ag.id; lobi.oyuncular.set(Ag.id, { id: Ag.id, ad: A.ad || 'Kurucu', tank: A.tank, oz: ozellik(A.tank, gel(A.tank)) }); lobiYay(); }
+  try { await Ag.katil(kod); } catch { $('lDurum').textContent = 'Bağlantı açılamadı. Sayfayı yenile.'; return; } if (kurucu) { lobi.kurucu = Ag.id; lobi.oyuncular.set(Ag.id, benKayit()); lobiYay(); }
   benYay(); lobiCiz(); clearInterval(odaZ); odaZ = setInterval(() => { if (lobi.ben && !D) lobiYay(); else if (!D) benYay(); }, 2000);
 }
 function lobiCiz() {
   if ($('lobi').hidden) return; const L = lobi.liste || [...lobi.oyuncular.values()], k = Ag.acik?.() || 0, h = 'birlik-sahasi'; $('lKur').hidden = !lobi.ben; $('lBekle').hidden = lobi.ben;
-  $('lDurum').textContent = !Ag.id ? 'Bağlanıyor' : k ? (L.length > 1 ? `${L.length} oyuncu odada` : 'Arkadaşın bekleniyor. Kodu ya da bağlantıyı paylaş.') : 'Rölelere bağlanılıyor';
-  $('lListe').replaceChildren(...L.map(o => { const e = document.createElement('li'), d = document.createElement('i'), a = document.createElement('span'), s = document.createElement('small'); d.style.background = TAKIM[o.takim ?? 0].css; a.textContent = (o.ad || 'Oyuncu') + (o.id === Ag.id ? ' (sen)' : ''); s.textContent = (TUR[o.tank]?.ad || '') + (o.id !== Ag.id && Ag.es.has(o.id) ? Ag.dogrudanMi(o.id) ? ' · doğrudan' : ' · röle üzerinden' : ''); e.append(d, a, s); return e; }));
-  $('lMod').textContent = lobi.ayar ? `${MOD[lobi.ayar.mod].ad} · ${(lobi.ayar.sure || 300) / 60} dk · ${lobi.ayar.k ? 'Harita ' + lobi.ayar.k : 'Düz saha'} · ${ZOR[lobi.ayar.zor || 'normal'].ad}` : 'Oda bilgisi bekleniyor'; $('bBasla').disabled = !lobi.ben || L.length < 1;
+  const hz = L.filter(o => o.adVar && o.hazir).length; $('lDurum').textContent = !Ag.id ? 'Bağlanıyor' : k ? (L.length > 1 ? `${L.length} oyuncu odada · ${hz}/${L.length} hazır` : 'Arkadaşın bekleniyor. Kodu ya da bağlantıyı paylaş.') : 'Rölelere bağlanılıyor';
+  if (document.activeElement !== $('lAd')) $('lAd').value = A.ad || ''; $('bHazir').disabled = !A.ad; $('bHazir').setAttribute('aria-pressed', !!(lobi.hazir && A.ad)); $('bHazir').textContent = lobi.hazir && A.ad ? 'Hazırım ✓' : 'Hazırım';
+  $('lHazirB').textContent = !A.ad ? 'Önce adını yaz, sonra Hazırım\'a bas.' : herkesHazir(L) ? 'Herkes hazır.' : 'Maç, odadaki herkes adını yazıp hazır olunca başlatılabilir.';
+  $('lListe').replaceChildren(...L.map(o => { const e = document.createElement('li'), d = document.createElement('i'), a = document.createElement('span'), s = document.createElement('small'); d.style.background = TAKIM[o.takim ?? 0].css; a.textContent = (o.ad || 'Oyuncu') + (o.id === Ag.id ? ' (sen)' : ''); const dr = document.createElement('b'); dr.textContent = !o.adVar ? 'Ad bekleniyor' : o.hazir ? 'Hazır' : 'Hazır değil'; s.append(dr, (TUR[o.tank]?.ad ? ' · ' + TUR[o.tank].ad : '') + (o.id !== Ag.id && Ag.es.has(o.id) ? Ag.dogrudanMi(o.id) ? ' · doğrudan' : ' · röle üzerinden' : '')); e.className = o.adVar && o.hazir ? 'hazir' : ''; e.append(d, a, s);
+    if (lobi.ben && lobi.ayar?.mod !== 'dalga') { const tb = document.createElement('button'); tb.className = 'takimB'; tb.dataset.id = o.id; const t = TAKIM[o.takim ?? 0]; tb.textContent = t.ad; tb.style.background = t.css; tb.setAttribute('aria-label', `${o.ad || 'Oyuncu'}: takım ${t.ad}, değiştirmek için bas`); e.append(tb); } // takımı odayı kuran belirler
+    return e; }));
+  $('lMod').textContent = lobi.ayar ? `${MOD[lobi.ayar.mod].ad} · ${(lobi.ayar.sure || 300) / 60} dk · ${lobi.ayar.k ? 'Harita ' + lobi.ayar.k : 'Düz saha'} · ${ZOR[lobi.ayar.zor || 'normal'].ad}` : 'Oda bilgisi bekleniyor'; $('bBasla').disabled = !lobi.ben || !herkesHazir(L); $('bBasla').title = herkesHazir(L) ? '' : 'Herkes adını yazıp hazır olmalı';
   for (const b of $('lModlar').children) b.setAttribute('aria-pressed', b.dataset.v === lobi.ayar?.mod);
 }
+$('lListe').onclick = e => { const b = e.target.closest('.takimB'); if (!b || !lobi.ben || lobi.ayar?.mod === 'dalga') return; const o = lobi.oyuncular.get(b.dataset.id); if (!o) return; o.takim = (o.takim ?? 0) ? 0 : 1; lobiYay(); lobiCiz(); };
 $('lModlar').onclick = e => { const b = e.target.closest('[data-v]'); if (b && lobi.ben) { A.mod = lobi.ayar.mod = b.dataset.v; sakla(); lobi.oyuncular.forEach(o => o.takim = undefined); lobiYay(); lobiCiz(); } };
 $('bKopya').onclick = async () => { const u = location.origin + location.pathname + '?' + new URLSearchParams({ ...(P.get('k') ? { k: P.get('k') } : {}), oda: $('lKod').textContent }); try { await navigator.clipboard.writeText(u); $('bKopya').textContent = 'Kopyalandı'; } catch { $('lLink').hidden = false; $('lLink').textContent = u; } setTimeout(() => $('bKopya').textContent = 'Bağlantıyı kopyala', 2000); };
 $('bLobiCik').onclick = () => $('sMenu').click();
-$('bBasla').onclick = () => basla(lobi.ayar);
+$('bBasla').onclick = () => { lobiYay(); if (herkesHazir(lobi.liste || [])) basla(lobi.ayar); else lobiCiz(); };
+$('lAd').oninput = e => { const y = e.target.value.trim().slice(0, 18); if (y !== A.ad) { A.ad = y; lobi.hazir = false; sakla(); $('ad').value = A.ad; } benGuncel(); };
+$('bHazir').onclick = () => { if (!A.ad) { $('lAd').focus(); return; } lobi.hazir = !lobi.hazir; benGuncel(); };
 function basla(ayar) { yataya(); lobiYay(); const tohum0 = Date.now() | 0, o = lobi.liste.map(x => ({ id: x.id, sahip: x.id, ad: x.ad, t: x.tank, oz: x.oz, takim: ayar.mod === 'dalga' ? 0 : x.takim })); Ag.gonder({ t: 'basla', ayar, oyuncular: o, tohum: tohum0 }); kur(ayar, o, true, tohum0); }
 
 /* ---- menüde klavye: oklar tank seçer, 1-3 mod, Enter oynar ---- */
