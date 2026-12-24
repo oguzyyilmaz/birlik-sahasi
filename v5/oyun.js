@@ -13,6 +13,13 @@ const EK = { 'CGF_ALTAY': 'Altay', 'CGF_T-64': 'T-64', 'CGF_LEO1A5': 'Leopard 1A
 function katalog(m) {
   const kul = new Set(Object.values(m.names).map(v => v.files.body)), L = Object.entries(m.names);
   for (const [k, v] of Object.entries(m.types)) if (!kul.has(v.files.body) && !v.sameAs) L.push([k, { ...v, category: v.files.body.startsWith('hava') ? 'Hava araçları' : 'Araçlar' }]);
+  // Ownship'lerde kule gövdeye katıldı (yalnız silah döner); oyunda tankların kulesi döner: aynı tankın kuleli dosyaları kullanılır
+  const CGF = { 'M60T': 'CGF_M60TM', 'Modernize M60T': 'CGF_M60TM', 'Leopard 2A4': 'CGF_LEO2A4', 'Leopard 1T': 'CGF_LEO1T' }, ESKI = { 'M60A3': 1, 'M48A5T2': 1 };
+  for (const e of L) { const [k, v] = e; if (!v.fixedTurretPivot) continue;
+    const c = CGF[k] && m.types[CGF[k]];
+    e[1] = c ? { ...v, files: c.files, turretPivot: c.turretPivot, gunPivot: c.gunPivot, gunParent: c.gunParent }
+      : ESKI[k] ? { ...v, files: { body: `../v5/modeller/kara/${k}.glb`, turret: `../v5/modeller/kara/${k}_Turret.glb` }, turretPivot: v.fixedTurretPivot, gunPivot: undefined, gunParent: undefined }
+      : { ...v, files: { body: v.files.body, turret: v.files.gun }, turretPivot: v.gunPivot, gunPivot: undefined, gunParent: undefined }; } // UKSS, SARP vb.: dönen silah kule gibi
   const C = {}; for (const [k, v] of L) { const [bL, bH, bW] = v.bodySize_LHW_m; C[k] = { ad: EK[k] || k, kat: v.category, f: v.files, kuleP: v.turretPivot, silahP: v.gunPivot, silahUst: v.gunParent, don: v.spinNodes || [], L: bL, H: bH, W: bW }; }
   return C;
 }
