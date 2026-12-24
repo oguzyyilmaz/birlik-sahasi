@@ -963,27 +963,20 @@
    ]
   },
   "OWNSHIP_MODLEO2A4": {
-   "kind": "turret+gun",
+   "kind": "gun",
    "files": {
     "body": "kara/OWNSHIP_MODLEO2A4.glb",
-    "turret": "kara/OWNSHIP_MODLEO2A4_Turret.glb",
     "gun": "kara/OWNSHIP_MODLEO2A4_Gun.glb"
    },
-   "turretPivot": [
-    0.1,
-    1.665,
-    0.0
-   ],
    "gunPivot": [
-    -1.25,
-    0.86,
+    -1.15,
+    2.525,
     0.0
    ],
-   "gunParent": "turret",
+   "gunParent": "body",
    "origin": "ground",
    "triangles": {
-    "body": 36,
-    "turret": 36,
+    "body": 72,
     "gun": 88
    },
    "icon": {
@@ -997,7 +990,14 @@
     7.82,
     1.74,
     3.85
-   ]
+   ],
+   "ownship": "kule gövdede sabit; UKSS silahı döner",
+   "fixedTurretPivot": [
+    0.1,
+    1.665,
+    0.0
+   ],
+   "ownshipGun": "ukss"
   },
   "OWNSHIP_ZPTZMA": {
    "kind": "turret+gun",
@@ -1733,7 +1733,13 @@
     9.5,
     4.23,
     3.85
-   ]
+   ],
+   "fixedTurretPivot": [
+    0.35,
+    1.645,
+    0.0
+   ],
+   "ownshipGun": "ukss"
   },
   "CGF_F16": {
    "kind": "body",
@@ -2749,20 +2755,15 @@
  "names": {
   "PARS": {
    "category": "Araçlar",
-   "kind": "turret",
+   "kind": "gun",
    "files": {
     "body": "kara/PARS.glb",
-    "turret": "kara/PARS_Turret.glb"
+    "gun": "kara/PARS_Gun.glb"
    },
-   "turretPivot": [
-    -0.3,
-    2.245,
-    0.0
-   ],
    "origin": "ground",
    "triangles": {
-    "body": 24,
-    "turret": 36
+    "body": 50,
+    "gun": 10
    },
    "icon": {
     "svg": "ikon_svg/kara/PARS.svg",
@@ -2775,24 +2776,32 @@
     7.08,
     3.9,
     3.08
-   ]
+   ],
+   "gunPivot": [
+    -0.3,
+    2.245,
+    0.0
+   ],
+   "gunParent": "body",
+   "ownship": "kule gövdede sabit; ana top namlusu silah dosyasında, kule merkezinde döner",
+   "fixedTurretPivot": [
+    -0.3,
+    2.245,
+    0.0
+   ],
+   "ownshipGun": "namlu"
   },
   "M60A3": {
    "category": "Araçlar",
-   "kind": "turret",
+   "kind": "gun",
    "files": {
     "body": "kara/M60A3.glb",
-    "turret": "kara/M60A3_Turret.glb"
+    "gun": "kara/M60A3_Gun.glb"
    },
-   "turretPivot": [
-    0.35,
-    1.645,
-    0.0
-   ],
    "origin": "ground",
    "triangles": {
-    "body": 36,
-    "turret": 36
+    "body": 62,
+    "gun": 10
    },
    "icon": {
     "svg": "ikon_svg/kara/M60A3.svg",
@@ -2805,7 +2814,20 @@
     7.07,
     1.72,
     3.63
-   ]
+   ],
+   "gunPivot": [
+    0.35,
+    1.645,
+    0.0
+   ],
+   "gunParent": "body",
+   "ownship": "kule gövdede sabit; ana top namlusu silah dosyasında, kule merkezinde döner",
+   "fixedTurretPivot": [
+    0.35,
+    1.645,
+    0.0
+   ],
+   "ownshipGun": "namlu"
   },
   "Challenger 2": {
    "category": "Araçlar",
@@ -3442,20 +3464,15 @@
   },
   "M48A5T2": {
    "category": "Araçlar",
-   "kind": "turret",
+   "kind": "gun",
    "files": {
     "body": "kara/M48A5T2.glb",
-    "turret": "kara/M48A5T2_Turret.glb"
+    "gun": "kara/M48A5T2_Gun.glb"
    },
-   "turretPivot": [
-    0.3,
-    1.595,
-    0.0
-   ],
    "origin": "ground",
    "triangles": {
-    "body": 36,
-    "turret": 36
+    "body": 62,
+    "gun": 10
    },
    "icon": {
     "svg": "ikon_svg/kara/M48A5T2.svg",
@@ -3468,26 +3485,33 @@
     6.52,
     1.67,
     3.63
-   ]
+   ],
+   "gunPivot": [
+    0.3,
+    1.595,
+    0.0
+   ],
+   "gunParent": "body",
+   "ownship": "kule gövdede sabit; ana top namlusu silah dosyasında, kule merkezinde döner",
+   "fixedTurretPivot": [
+    0.3,
+    1.595,
+    0.0
+   ],
+   "ownshipGun": "namlu"
   },
   "M60T": {
    "category": "Araçlar",
-   "kind": "turret",
+   "kind": "gun",
    "files": {
-    "body": "kara/CGF_M60TM.glb",
-    "turret": "kara/CGF_M60TM_Turret.glb"
+    "body": "kara/M60T.glb",
+    "gun": "kara/M60T_Gun.glb"
    },
-   "turretPivot": [
-    0.35,
-    1.645,
-    0.0
-   ],
    "origin": "ground",
    "triangles": {
-    "body": 36,
-    "turret": 36
+    "body": 62,
+    "gun": 10
    },
-   "sameAs": "CGF_M60TM",
    "icon": {
     "svg": "ikon_svg/kara/CGF_M60TM.svg",
     "png": "ikon_png/kara/CGF_M60TM.png",
@@ -3499,7 +3523,20 @@
     7.07,
     1.72,
     3.66
-   ]
+   ],
+   "gunPivot": [
+    0.35,
+    1.645,
+    0.0
+   ],
+   "gunParent": "body",
+   "ownship": "kule gövdede sabit; ana top namlusu silah dosyasında, kule merkezinde döner",
+   "fixedTurretPivot": [
+    0.35,
+    1.645,
+    0.0
+   ],
+   "ownshipGun": "namlu"
   },
   "T-80": {
    "category": "Araçlar",
@@ -4445,7 +4482,14 @@
     9.5,
     4.23,
     3.85
-   ]
+   ],
+   "fixedTurretPivot": [
+    0.35,
+    1.645,
+    0.0
+   ],
+   "ownshipGun": "ukss",
+   "ownship": "kule gövdede sabit; SARP silahı döner"
   },
   "M60 SARP DUAL": {
    "category": "Araçlar",
@@ -4476,7 +4520,14 @@
     9.52,
     4.05,
     3.63
-   ]
+   ],
+   "fixedTurretPivot": [
+    0.35,
+    1.645,
+    0.0
+   ],
+   "ownshipGun": "ukss",
+   "ownship": "kule gövdede sabit; SARP silahı döner"
   },
   "M60 SHARP-SHOOTER": {
    "category": "Araçlar",
@@ -4507,7 +4558,14 @@
     9.52,
     4.05,
     3.63
-   ]
+   ],
+   "fixedTurretPivot": [
+    0.35,
+    1.645,
+    0.0
+   ],
+   "ownshipGun": "ukss",
+   "ownship": "kule gövdede sabit; SARP silahı döner"
   },
   "DRONE": {
    "category": "Hava araçları",
@@ -9303,27 +9361,20 @@
   },
   "Leopard2A4 UKSS": {
    "category": "Hedefler ve OWNSHIP",
-   "kind": "turret+gun",
+   "kind": "gun",
    "files": {
     "body": "kara/OWNSHIP_MODLEO2A4.glb",
-    "turret": "kara/OWNSHIP_MODLEO2A4_Turret.glb",
     "gun": "kara/OWNSHIP_MODLEO2A4_Gun.glb"
    },
-   "turretPivot": [
-    0.1,
-    1.665,
-    0.0
-   ],
    "gunPivot": [
-    -1.25,
-    0.86,
+    -1.15,
+    2.525,
     0.0
    ],
-   "gunParent": "turret",
+   "gunParent": "body",
    "origin": "ground",
    "triangles": {
-    "body": 36,
-    "turret": 36,
+    "body": 72,
     "gun": 88
    },
    "sameAs": "OWNSHIP_MODLEO2A4",
@@ -9338,31 +9389,31 @@
     7.82,
     1.74,
     3.85
-   ]
+   ],
+   "ownship": "kule gövdede sabit; UKSS silahı döner",
+   "fixedTurretPivot": [
+    0.1,
+    1.665,
+    0.0
+   ],
+   "ownshipGun": "ukss"
   },
   "M60 UKSS": {
    "category": "Hedefler ve OWNSHIP",
-   "kind": "turret+gun",
+   "kind": "gun",
    "files": {
     "body": "hedef/M60_UKSS.glb",
-    "turret": "hedef/M60_UKSS_Turret.glb",
     "gun": "hedef/M60_UKSS_Gun.glb"
    },
-   "turretPivot": [
-    0.35,
-    1.645,
-    0.0
-   ],
    "gunPivot": [
-    -0.95,
-    1.0,
+    -0.6,
+    2.645,
     0.0
    ],
-   "gunParent": "turret",
+   "gunParent": "body",
    "origin": "ground",
    "triangles": {
-    "body": 36,
-    "turret": 36,
+    "body": 72,
     "gun": 88
    },
    "icon": {
@@ -9376,7 +9427,14 @@
     7.07,
     1.72,
     3.66
-   ]
+   ],
+   "ownship": "kule gövdede sabit; UKSS silahı döner",
+   "fixedTurretPivot": [
+    0.35,
+    1.645,
+    0.0
+   ],
+   "ownshipGun": "ukss"
   },
   "Vuran SarpDual": {
    "category": "Hedefler ve OWNSHIP",
@@ -9443,20 +9501,15 @@
   },
   "LEO2T": {
    "category": "Hedefler ve OWNSHIP",
-   "kind": "turret",
+   "kind": "gun",
    "files": {
     "body": "hedef/LEO2T.glb",
-    "turret": "hedef/LEO2T_Turret.glb"
+    "gun": "hedef/LEO2T_Gun.glb"
    },
-   "turretPivot": [
-    0.1,
-    1.665,
-    0.0
-   ],
    "origin": "ground",
    "triangles": {
-    "body": 36,
-    "turret": 36
+    "body": 62,
+    "gun": 10
    },
    "icon": {
     "svg": "ikon_svg/hedef/LEO2T.svg",
@@ -9469,26 +9522,33 @@
     7.82,
     1.74,
     4.08
-   ]
-  },
-  "Leopard 2A4": {
-   "category": "Hedefler ve OWNSHIP",
-   "kind": "turret",
-   "files": {
-    "body": "kara/CGF_LEO2A4.glb",
-    "turret": "kara/CGF_LEO2A4_Turret.glb"
-   },
-   "turretPivot": [
+   ],
+   "gunPivot": [
     0.1,
     1.665,
     0.0
    ],
+   "gunParent": "body",
+   "ownship": "kule gövdede sabit; ana top namlusu silah dosyasında, kule merkezinde döner",
+   "fixedTurretPivot": [
+    0.1,
+    1.665,
+    0.0
+   ],
+   "ownshipGun": "namlu"
+  },
+  "Leopard 2A4": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "gun",
+   "files": {
+    "body": "hedef/Leopard_2A4.glb",
+    "gun": "hedef/Leopard_2A4_Gun.glb"
+   },
    "origin": "ground",
    "triangles": {
-    "body": 36,
-    "turret": 36
+    "body": 62,
+    "gun": 10
    },
-   "sameAs": "CGF_LEO2A4",
    "icon": {
     "svg": "ikon_svg/kara/CGF_LEO2A4.svg",
     "png": "ikon_png/kara/CGF_LEO2A4.png",
@@ -9500,26 +9560,33 @@
     7.82,
     1.74,
     3.85
-   ]
+   ],
+   "gunPivot": [
+    0.1,
+    1.665,
+    0.0
+   ],
+   "gunParent": "body",
+   "ownship": "kule gövdede sabit; ana top namlusu silah dosyasında, kule merkezinde döner",
+   "fixedTurretPivot": [
+    0.1,
+    1.665,
+    0.0
+   ],
+   "ownshipGun": "namlu"
   },
   "Leopard 1T": {
    "category": "Hedefler ve OWNSHIP",
-   "kind": "turret",
+   "kind": "gun",
    "files": {
-    "body": "kara/CGF_LEO1T.glb",
-    "turret": "kara/CGF_LEO1T_Turret.glb"
+    "body": "hedef/Leopard_1T.glb",
+    "gun": "hedef/Leopard_1T_Gun.glb"
    },
-   "turretPivot": [
-    0.15,
-    1.505,
-    0.0
-   ],
    "origin": "ground",
    "triangles": {
-    "body": 36,
-    "turret": 36
+    "body": 62,
+    "gun": 10
    },
-   "sameAs": "CGF_LEO1T",
    "icon": {
     "svg": "ikon_svg/kara/CGF_LEO1T.svg",
     "png": "ikon_png/kara/CGF_LEO1T.png",
@@ -9531,26 +9598,33 @@
     7.21,
     1.58,
     3.4
-   ]
+   ],
+   "gunPivot": [
+    0.15,
+    1.505,
+    0.0
+   ],
+   "gunParent": "body",
+   "ownship": "kule gövdede sabit; ana top namlusu silah dosyasında, kule merkezinde döner",
+   "fixedTurretPivot": [
+    0.15,
+    1.505,
+    0.0
+   ],
+   "ownshipGun": "namlu"
   },
   "Modernize M60T": {
    "category": "Hedefler ve OWNSHIP",
-   "kind": "turret",
+   "kind": "gun",
    "files": {
-    "body": "kara/CGF_M60TM.glb",
-    "turret": "kara/CGF_M60TM_Turret.glb"
+    "body": "kara/M60T.glb",
+    "gun": "kara/M60T_Gun.glb"
    },
-   "turretPivot": [
-    0.35,
-    1.645,
-    0.0
-   ],
    "origin": "ground",
    "triangles": {
-    "body": 36,
-    "turret": 36
+    "body": 62,
+    "gun": 10
    },
-   "sameAs": "CGF_M60TM",
    "icon": {
     "svg": "ikon_svg/kara/CGF_M60TM.svg",
     "png": "ikon_png/kara/CGF_M60TM.png",
@@ -9562,7 +9636,21 @@
     7.07,
     1.72,
     3.66
-   ]
+   ],
+   "gunPivot": [
+    0.35,
+    1.645,
+    0.0
+   ],
+   "gunParent": "body",
+   "ownship": "kule gövdede sabit; ana top namlusu silah dosyasında, kule merkezinde döner",
+   "sameAs": "M60T",
+   "fixedTurretPivot": [
+    0.35,
+    1.645,
+    0.0
+   ],
+   "ownshipGun": "namlu"
   },
   "ZMA Cephe Hedefi": {
    "category": "Hedefler ve OWNSHIP",
@@ -9803,6 +9891,70 @@
     "viewSize_m": 2.544,
     "view": "front"
    }
+  },
+  "Kirpi Sarp Mono": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_KIRPI1.glb",
+    "gun": "kara/M60_SarpMono_Gun.glb"
+   },
+   "gunPivot": [
+    0.1,
+    2.89,
+    0.0
+   ],
+   "gunParent": "body",
+   "origin": "ground",
+   "triangles": {
+    "body": 24,
+    "gun": 88
+   },
+   "icon": {
+    "svg": "ikon_svg/kara/CGF_KIRPI1.svg",
+    "png": "ikon_png/kara/CGF_KIRPI1.png",
+    "viewSize_m": 7.77,
+    "view": "top"
+   },
+   "simple": true,
+   "detailedSize_LHW_m": [
+    7.63,
+    4.65,
+    3.03
+   ],
+   "ownship": "Kirpi 1 gövdesi, M60 SARP MONO silahı"
+  },
+  "Kirpi Sarp Dual": {
+   "category": "Hedefler ve OWNSHIP",
+   "kind": "gun",
+   "files": {
+    "body": "kara/CGF_KIRPI1.glb",
+    "gun": "kara/M60_SARP_DUAL_Gun.glb"
+   },
+   "gunPivot": [
+    0.1,
+    2.89,
+    0.0
+   ],
+   "gunParent": "body",
+   "origin": "ground",
+   "triangles": {
+    "body": 24,
+    "gun": 88
+   },
+   "icon": {
+    "svg": "ikon_svg/kara/CGF_KIRPI1.svg",
+    "png": "ikon_png/kara/CGF_KIRPI1.png",
+    "viewSize_m": 7.77,
+    "view": "top"
+   },
+   "simple": true,
+   "detailedSize_LHW_m": [
+    7.63,
+    4.65,
+    3.03
+   ],
+   "ownship": "Kirpi 1 gövdesi, M60 SARP DUAL silahı"
   }
  }
 }

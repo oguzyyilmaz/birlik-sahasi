@@ -26,6 +26,11 @@ def grup(i,u):
 G={}
 for i,u in enumerate(L):
     g,ad,ac=grup(i,u); G.setdefault(g,{'ad':ad,'ac':ac,'i':i,'L':[]})['L'].append(u)
+_M2=json.load(open('/home/claude/birlik-sahasi/2b/manifest.json'))
+for d in G.values():  # grubun örneği: kulesi duran ilk üye (yoksa ilk üye)
+    for u in d['L']:
+        v_=_M2['names'].get(u['k']) or _M2['types'][u['k']]
+        if v_['files'].get('turret'): d['i']=next(i for i,x in enumerate(L) if x['k']==u['k']); break
 json.dump([d['i'] for d in G.values()],open('temsil.json','w'))
 INCE=Side(style='thin',color='C9D3D3'); KEN=Border(top=INCE,bottom=INCE,left=INCE,right=INCE)
 BAS=Font(name='Arial',bold=True,color='FFFFFF',size=11); NOR=Font(name='Arial',size=10); KAL=Font(name='Arial',size=10,bold=True); DIM=Font(name='Arial',size=9,color='5F7378')
@@ -53,7 +58,7 @@ ws0.column_dimensions['A'].width=26
 for c in 'BCDE': ws0.column_dimensions[c].width=20.5
 ws0.column_dimensions['F'].width=40
 ws0['A1']='Taraf renkleri ve durumlar'; ws0['A1'].font=Font(name='Arial',bold=True,size=14)
-ws0['A2']='Örnek: M60A3 (TNK sembolü). "Semboller" sayfasındaki bütün semboller renksiz gösterilmiştir; sahada taraf seçilince boyalı yüzey bu renklere döner.'; ws0['A2'].font=DIM
+ws0['A2']='Örnek: T-72 (TNK sembolü). "Semboller" sayfasındaki bütün semboller renksiz gösterilmiştir; sahada taraf seçilince boyalı yüzey bu renklere döner.'; ws0['A2'].font=DIM
 for c,t in enumerate(['Taraf','Sağlam','Kule hasarlı','Gövde hasarlı','İmha','Sahada'],1):
     x=ws0.cell(4,c,t); x.font=BAS; x.fill=BASF; x.border=KEN; x.alignment=Alignment(vertical='center',horizontal='center' if 2<=c<=5 else 'left')
 ws0.row_dimensions[4].height=22
@@ -62,9 +67,9 @@ for k,(ad,renk,hx,j0,nt) in enumerate(SAT):
     r=5+k; ws0.row_dimensions[r].height=110
     x=ws0.cell(r,1,f'{ad} ({renk})'); x.font=Font(name='Arial',bold=True,size=12,color='FFFFFF'); x.fill=PatternFill('solid',fgColor=hx); x.alignment=Alignment(vertical='center',indent=1); x.border=KEN
     for j in range(4):
-        im=XImg(f'ornk4/001_{j0+j}.jpg'); im.width=im.height=140; ws0.add_image(im,f'{"BCDE"[j]}{r}'); ws0.cell(r,2+j).border=KEN
+        im=XImg(f'ornk4/004_{j0+j}.jpg'); im.width=im.height=140; ws0.add_image(im,f'{"BCDE"[j]}{r}'); ws0.cell(r,2+j).border=KEN
     x=ws0.cell(r,6,nt); x.font=NOR; x.alignment=Alignment(vertical='center',wrap_text=True); x.border=KEN
-for k,t in enumerate(['Kule (ve kuleye bağlı silah) yalnızca sağlam ya da hasarlı olur; hasarlı kulenin içi boştur, yalnız çerçevesi kalır. Bütün paketlerde (ayrıntılı, basit, 2B) böyledir.',
+for k,t in enumerate(['Kule (ve kuleye bağlı silah) yalnızca sağlam ya da hasarlı olur; kulesi gövdede sabit olan ownship\'lerde (M60A3, Leopard 2A4, UKSS ve SARP\'lı modeller vb.) bu durum dönen silaha uygulanır; hasarlı kulenin içi boştur, yalnız çerçevesi kalır. Bütün paketlerde (ayrıntılı, basit, 2B) böyledir.',
  'Gövde: hasarlıda kendi renginde %60 opaklık, imhada %10 opaklık; ikisinde de koyu çerçeve kalır. Opaklık 3B sahanın ayarlarından değiştirilebilir. "İmha" sütunu: gövde imha, kule hasarlı.',
  'Taraf renkleri net ve opaktır (NATO sembol renklerine yakın): dost #00A8DC, düşman #E8302A, tarafsız #1FAF3A. Bütün paketlerde aynıdır.',
  'Renksiz nesneler (bina, yol, ağaç vb.) taraf seçilse de kendi renginde kalır.']):

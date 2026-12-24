@@ -2366,5 +2366,21 @@
   "L": 0.04,
   "H": 2.4,
   "W": 2.4
+ },
+ {
+  "k": "Kirpi Sarp Mono",
+  "ad": "Kirpi Sarp Mono",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 7.63,
+  "H": 4.65,
+  "W": 3.03
+ },
+ {
+  "k": "Kirpi Sarp Dual",
+  "ad": "Kirpi Sarp Dual",
+  "kat": "Hedefler ve OWNSHIP",
+  "L": 7.63,
+  "H": 4.65,
+  "W": 3.03
  }
 ]

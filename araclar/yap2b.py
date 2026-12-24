@@ -17,7 +17,7 @@ PULLUK = {'MINE PLOUGH TANK', 'Pulluklu Tank'}; KOPRU = {'TANK WITH SCISSOR BRID
 ZMA = set('ZMA-FNSS,ACV300,MARDER-1A3,SABER-25,CGF_ARMORED_COMBAT_VEHICLE,Leonidas-2,OWNSHIP_ZPTZMA,Kaplan Silah Taşıyıcı'.split(','))
 UCAKSAVAR = {'ZSU-23-4'}
 ZPT = set('M113 A1,CGF_M113_A2,GZPT-FNSS,CGF_ADVANCED ARMORED PERSONNEL CARRIER'.split(','))
-TTZA = set('BTR 60,BTR-80,BTR-90,VAB,Mowag Piranha II,PARS,PARS III 8X8,PARS III 8X8 (RUAG),RUAG,BMP-1,BMP-2,BMP-3,BMP-1P,BRDM,AV8,M1126 Stryker,Kobra-1 Keskin,Kobra-2,Cobra 1,Kirpi-2,Kirpi 1,Vuran,Ejder Yalçın,HIZIR,Amazon,Aktan (Zırhlı),Aktan (Zırhsız),Pars Silah Taşıyıcı,CGF_TTZA,CGF_ASKERI_TEKERLEKLI,CGF_90,Humvee,Jeep Comanche,Panhard VBL,Vuran SarpDual,Vuran SarpMono'.split(','))
+TTZA = set('Kirpi Sarp Mono,Kirpi Sarp Dual,BTR 60,BTR-80,BTR-90,VAB,Mowag Piranha II,PARS,PARS III 8X8,PARS III 8X8 (RUAG),RUAG,BMP-1,BMP-2,BMP-3,BMP-1P,BRDM,AV8,M1126 Stryker,Kobra-1 Keskin,Kobra-2,Cobra 1,Kirpi-2,Kirpi 1,Vuran,Ejder Yalçın,HIZIR,Amazon,Aktan (Zırhlı),Aktan (Zırhsız),Pars Silah Taşıyıcı,CGF_TTZA,CGF_ASKERI_TEKERLEKLI,CGF_90,Humvee,Jeep Comanche,Panhard VBL,Vuran SarpDual,Vuran SarpMono'.split(','))
 OBUS = {'MKE Yavuz T-155'}; KURTAR = {'M-88 Tank Kurtarıcı'}; ISTIHKAM = {'İstihkam Savaş Aracı'}
 AMBUL = {'Ambulans', 'Zırhlı Ambulans'}
 
@@ -78,6 +78,12 @@ def arac(ad, v, k):
             if f.get('gun'):  # kule kare, namlu silah dosyasında
                 Tt += kule_namlu(c[0], c[1], kare, 0, nw)[:1]; Gn += kule_namlu(gpa[0], gpa[1], 0, (gpa[1] - onu) + nl_ek, nw, cift)[1:]
             else: Tt += kule_namlu(c[0], c[1], kare, nl, nw, cift)
+        elif f.get('gun') and v.get('fixedTurretPivot'):  # ownship: kule gövdede sabit, dönen parça silah dosyasında
+            ft = v['fixedTurretPivot']; c = (ft[2], -ft[0])
+            if v.get('ownshipGun') == 'ukss':  # ana kule ve top sabit; UKSS küçük kare ve kısa namlu
+                G += kule_namlu(c[0], c[1], kare, (c[1] - onu) + nl_ek, nw); Gn += [(BEYAZ, 1, P_) for _, _, P_ in kule_namlu(gpa[0], gpa[1], kare * .34, kare * .8, nw * .7)]  # UKSS beyaz: siyah kule üstünde seçilsin
+            else:  # namlu: kare gövdede, namlu kule merkezinden döner
+                G += kule_namlu(c[0], c[1], kare, 0, nw)[:1]; Gn += kule_namlu(gpa[0], gpa[1], 0, (gpa[1] - onu) + nl_ek, nw, cift)[1:]
         elif f.get('gun'):
             c = gpa; Gn += kule_namlu(c[0], c[1], kare * (.8 if k == 'ttza' else .55 if k == 'zpt' else 1), (c[1] - onu) + nl_ek * (.7 if k == 'zpt' else 1), nw * (.8 if k == 'zpt' else 1), cift)
         else:
