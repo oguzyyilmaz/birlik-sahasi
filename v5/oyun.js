@@ -221,7 +221,7 @@ function isabet(id, p, katil, hz = 40, sek = false, bl = '', mt = '') { // yaln�
 }
 function oldur(u, katil) { u.olu = true; u.oluT = D.zaman; u.yangin = 0; if (u.id === D.benId) durbunAc(false); efekt('patla', [u.x, zem(u).y + 1.5, u.z], 2.4); Ag.gonder({ t: 'oldu', id: u.id, k: katil }); olum(u.id, katil); 
 }
-function olum(id, katil) { const u = D.birlik.find(x => x.id === id), k = D.birlik.find(x => x.id === katil); if (u) { u.olu = true; u.oluT ??= D.zaman; } if (u?.id === D.benId) { D.ist.olum++; D.seri = 0; D.seriAl = {}; } if (k && u && k.takim !== u.takim) { k.vurus++; if (k.id === D.benId) { D.ist.oldur++; seriEkle(100); if (D.zaman - (D.sonOldur ?? -99) < 10) D.ist.seri = 1; D.sonOldur = D.zaman; D.vurYazi = { t: D.zaman, m: 'İMHA!', c: '#ff9e1a', b: 1 }; yazi([u.x, zem(u).y + T(u).H + 1.5, u.z], 'İmha', '#ff9e1a'); } if (D.kurucu) D.puan[k.takim] += D.mod === 'dalga' ? 100 : 1; } if (u && k) haber(`${k.ad} → ${u.ad}`, TAKIM[k.takim].css); if (D.kurucu) MODLAR[D.mod].olum?.(u, k); }
+function olum(id, katil) { const u = D.birlik.find(x => x.id === id), k = D.birlik.find(x => x.id === katil); if (u) { u.olu = true; u.oluT ??= D.zaman; u.olm = (u.olm || 0) + 1; } if (u?.id === D.benId) { D.ist.olum++; D.seri = 0; D.seriAl = {}; } if (k && u && k.takim !== u.takim) { k.vurus++; if (k.id === D.benId) { D.ist.oldur++; seriEkle(100); if (D.zaman - (D.sonOldur ?? -99) < 10) D.ist.seri = 1; D.sonOldur = D.zaman; D.vurYazi = { t: D.zaman, m: 'İMHA!', c: '#ff9e1a', b: 1 }; yazi([u.x, zem(u).y + T(u).H + 1.5, u.z], 'İmha', '#ff9e1a'); } if (D.kurucu) D.puan[k.takim] += D.mod === 'dalga' ? 100 : 1; } if (u && k) haber(`${k.ad} → ${u.ad}`, TAKIM[k.takim].css); if (D.kurucu) MODLAR[D.mod].olum?.(u, k); }
 
 /* ---- efektler (üst katmanda 2B çizilir) ---- */
 function efekt(tip, p, b = 1, ek) { if (D.efekt.length > 500) return; D.efekt.push({ tip, p: [...p], b, t: D.zaman, ...ek }); }
@@ -293,7 +293,18 @@ function kadro(oyuncular, n0, n1) { // oyuncuları takımlara koyar, eksikleri b
   const n = [0, 1].map(t => L.filter(o => o.takim === t).length); return L.map(o => birlik({ ...o, ...dogus(o.takim, o.i, n[o.takim]) }));
 }
 function canlandir(u, hemen) { if (u.id === D.benId) durbunAc(false); const n = D.birlik.filter(x => x.takim === u.takim).indexOf(u), p = dogus(u.takim, n, 6); Object.assign(u, p, { k: 0, gd: 0, kd: 0, sis: 2, mermi: MERMI_MAX, tmMermi: TM_MAX, tmIsi: 0, tmKilit: 0, palet: 0, motor: 0, yangin: 0, namlu: 0, gc: u.oz.can, kc: u.oz.kcan, olu: false, oluT: null, hiz: 0, dolum: 1 }); if (u.id === D.benId) kameraYon(true); }
-function bitir(kazanan) { if (D.bitti || !D.kurucu) return; D.bitti = { kazanan }; Ag.gonder({ t: 'bitti', kazanan, puan: D.puan }); son(); }
+function bitir(kazanan) { if (D.bitti || !D.kurucu) return; D.bitti = { kazanan }; D.skor = skorTablo(); Ag.gonder({ t: 'bitti', kazanan, puan: D.puan, skor: D.skor }); son(); }
+function skorTablo() { // maç sonu: oyuncular ayrı satır, bilgisayar tankları takım başına özet
+  const ins = D.birlik.filter(u => u.sahip), bot = D.birlik.filter(u => !u.sahip);
+  const L = ins.map(u => ({ id: u.id, ad: String(u.ad || 'Oyuncu').slice(0, 18), takim: u.takim, tank: TUR[u.t]?.ad || u.t, v: u.vurus || 0, o: u.olm || 0 }));
+  for (const t of [0, 1]) { const b = bot.filter(u => u.takim === t); if (b.length) L.push({ id: 'bot' + t, ad: `${TAKIM[t].ad} bilgisayar tankları (${b.length})`, takim: t, tank: '', v: b.reduce((a, u) => a + (u.vurus || 0), 0), o: b.reduce((a, u) => a + (u.olm || 0), 0), bot: 1 }); }
+  return L.sort((a, c) => (a.bot || 0) - (c.bot || 0) || c.v - a.v || a.o - c.o);
+}
+function skorCiz() { const L = (D.skor || skorTablo()).filter(o => o && typeof o === 'object'), tb = $('sTablo'); tb.hidden = !L.length; if (!L.length) return;
+  const r = (h, ...c) => { const e = document.createElement('tr'); for (const [i, x] of c.entries()) { const d = document.createElement(h); if (x instanceof Node) d.append(x); else d.textContent = x; if (i > 2) d.className = 'say'; e.append(d); } return e; };
+  const govde = L.map((o, i) => { const n = document.createElement('span'), d = document.createElement('i'); d.style.background = TAKIM[o.takim]?.css || '#999'; n.append(d, String(o.ad) + (o.id === D.benId ? ' (sen)' : '')); const e = r('td', o.bot ? '' : String(i + 1), n, String(o.tank || ''), String(o.v | 0), String(o.o | 0)); if (o.id === D.benId) e.className = 'ben'; if (o.bot) e.className = 'bot'; return e; });
+  tb.querySelector('thead').replaceChildren(r('th', '#', 'Oyuncu', 'Tank', 'Vurduğu', 'Vurulduğu')); tb.querySelector('tbody').replaceChildren(...govde); }
+function skorYazi() { const L = D.skor || skorTablo(); return [`Birlik sahası · ${MOD[D.mod].ad} · ${$('sB').textContent}`, D.mod === 'dalga' ? `Dalga ${D.dalga}, takım puanı ${D.puan[0]}` : `Mavi ${D.puan[0]} – Kırmızı ${D.puan[1]}`, ...L.map((o, i) => `${o.bot ? '•' : i + 1 + '.'} ${o.ad} [${TAKIM[o.takim]?.ad || ''}]${o.tank ? ' ' + o.tank : ''}: ${o.v | 0} vurdu, ${o.o | 0} vuruldu`)].join('\n'); }
 
 /* ---- oyunu kurma ---- */
 async function kur(ayar, oyuncular, kurucu, tohum0) {
@@ -448,7 +459,7 @@ Ag.on = (tip, kim, o) => {
   if (m.t === 'sis') { const u = D.birlik.find(x => x.id === m.id); if (u && !sahibim(u) && Array.isArray(m.L)) sisEkle(u, m.L.slice(0, 3).filter(c => Number.isFinite(c?.x) && Number.isFinite(c?.z))); return; }
   if (m.t === 'oldu') { const u = D.birlik.find(x => x.id === m.id); if (u && !u.olu) efekt('patla', [u.x, zem(u).y + 1.5, u.z], 2.4); olum(m.id, m.k); return; }
   if (m.t === 'mod' && !D.kurucu) { const eski = D.dalga; D.puan = m.puan; Object.assign(D, m.d); if (D.mod === 'dalga' && D.dalga !== eski && ben()?.olu) canlandir(ben()); const yeni = m.yeni || []; for (const y of yeni) if (!D.birlik.some(u => u.id === y.id)) { D.birlik.push(birlik(y)); yukle(y.t); } return; }
-  if (m.t === 'bitti' && !D.kurucu) { D.puan = m.puan; D.bitti = { kazanan: m.kazanan }; son(); }
+  if (m.t === 'bitti' && !D.kurucu) { D.puan = m.puan; if (Array.isArray(m.skor)) D.skor = m.skor.slice(0, 40); D.bitti = { kazanan: m.kazanan }; son(); }
 };
 const benYay = () => Ag.oda && Ag.gonder({ t: 'ben', ad: A.ad || '', tank: A.tank, oz: ozellik(A.tank, gel(A.tank)), hazir: !!(lobi.hazir && A.ad) });
 const benKayit = () => ({ id: Ag.id, ad: A.ad || 'Kurucu', adVar: !!A.ad, hazir: !!(lobi.hazir && A.ad), tank: A.tank, oz: ozellik(A.tank, gel(A.tank)) });
@@ -635,12 +646,14 @@ function gorevCiz() { const L = gorevler(); $('gorevL').replaceChildren(...L.map
 function son(neden) {
   const u = ben(), k = D.bitti.kazanan, kazan = D.mod === 'dalga' ? null : k === -1 ? null : u ? k === u.takim : k === 0, o = odul(!neden);
   $('sB').textContent = neden ? 'Maç bitti' : D.mod === 'dalga' ? `Dalga ${D.dalga}'e kadar dayandın` : k === -1 ? 'Berabere' : kazan ? 'Kazandın' : 'Kaybettin';
+  skorCiz();
   $('sA').textContent = (neden || (D.mod === 'dalga' ? `Takım puanı ${D.puan[0]}.` : `Skor: Mavi ${D.puan[0]}, Kırmızı ${D.puan[1]}.`)) + ` Vurduğun tank ${D.ist.oldur}, vurulduğun ${D.ist.olum}.`;
   if (o) { $('sOdul').replaceChildren(...o.satir.map(([a, n, p, x]) => { const e = document.createElement('li'), s1 = document.createElement('span'), s2 = document.createElement('b'); s1.textContent = n > 1 ? `${a} × ${n}` : a; s2.textContent = `+${para(p)} tunç · +${x} deneyim`; e.append(s1, s2); return e; }));
     $('sTop').textContent = `Toplam +${para(o.pa)} tunç, +${o.xp} deneyim${o.c !== 1 ? ` (zorluk çarpanı ×${o.c})` : ''}`; const yeni = TANKLAR().filter(t => KADEME[kademe(t)].sv > o.eski && KADEME[kademe(t)].sv <= o.yeni).map(t => TUR[t].ad);
     $('sSv').hidden = o.yeni === o.eski; $('sSv').textContent = `Seviye ${o.yeni}'e çıktın!` + (yeni.length ? ` Satın alınabilir yeni tanklar: ${yeni.join(', ')}.` : ''); }
   $('son').dataset.s = kazan === true ? 'k' : kazan === false ? 'y' : ''; setTimeout(() => ekran('son'), 1200); $('sYeni').hidden = D.cevrim && !D.kurucu;
 }
+$('sPay').onclick = async () => { const y = skorYazi(); try { if (navigator.share && dokun) await navigator.share({ title: 'Maç sonucu', text: y }); else { await navigator.clipboard.writeText(y); $('sPay').textContent = 'Kopyalandı'; setTimeout(() => $('sPay').textContent = 'Skoru paylaş', 2000); } } catch { } };
 $('sYeni').onclick = () => { if (D && !D.odendi) odul(false); if (D?.cevrim) { const a = lobi.ayar; D = null; ekran('lobi'); lobiCiz(); if (lobi.ben && herkesHazir(lobi.liste || [])) basla(a); } else tekBasina(); };
 $('sMenu').onclick = $('dCik').onclick = () => { if (D && !D.odendi) odul(false); if (Ag.oda) { Ag.ayril(); history.replaceState(null, '', location.pathname + (P.get('k') ? '?k=' + P.get('k') : '')); } D = null; dur = false; lobi = { oyuncular: new Map() }; ekran('giris'); girisCiz(); };
 $('dDevam').onclick = durdur; $('bDur').onclick = durdur;
