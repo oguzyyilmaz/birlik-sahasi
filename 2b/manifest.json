@@ -8565,32 +8565,24 @@
    "symbol2d": "ttza"
   },
   "Video Kamera": {
-   "category": "Yapılar ve nesneler",
-   "kind": "gun",
+   "category": "Hava araçları",
+   "kind": "body",
    "files": {
-    "body": "yapi_nesne/Video_Kamera.glb",
-    "gun": "yapi_nesne/Video_Kamera_Gun.glb"
+    "body": "hava/Video_Kamera.glb"
    },
-   "gunPivot": [
-    0.0,
-    0.34,
-    0.0
-   ],
-   "gunParent": "body",
-   "origin": "ground",
+   "origin": "center",
    "triangles": {
-    "body": 20,
-    "gun": 11
+    "body": 11
    },
-   "note": "Üç ayaklı sehpada video kamera; kamera pan başıyla birlikte döner",
    "simple": true,
    "detailedSize_LHW_m": [
-    1.08,
-    1.56,
-    1.24
+    0.28,
+    0.17,
+    0.19
    ],
    "flat2d": true,
-   "symbol2d": "kamera"
+   "symbol2d": "kamera",
+   "note": "Havada gezen video kamera; tek parça, bütün olarak yön değiştirir"
   }
  }
 }

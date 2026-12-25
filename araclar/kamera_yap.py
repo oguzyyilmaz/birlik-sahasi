@@ -1,5 +1,5 @@
-"""Video kamera: kullanıcının GLB'si (araclar/kaynak/video_kamera.glb) üç ayaklı sehpaya oturtulur.
-Gövde = sehpa (sabit), silah = kamera (pan başıyla birlikte döner, gunPivot sehpa başı).
+"""Video kamera: kullanıcının GLB'si (araclar/kaynak/video_kamera.glb), havada gezen kamera (Hava araçları, ortası orijinde).
+Tek parça; kamera bütün olarak yön değiştirir (sehpa yok).
 - Ayrıntılı: kaynak kamera; doku renkleri üçgen başına malzemeye aktarılır (düz saha çizici doku okumaz), mercek ileri (+X) döndürülür.
 - Basit: aynı yerleşim kutu ve borularla.
 - 2B: tepeden sehpa ayakları, kamera ve yarı saydam görüş açısı (kamerayla döner).
@@ -9,7 +9,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 from ownship_yap import yaz
 from yap2b_ortak import ucgenle, lin
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AD, DOSYA, KAT = 'Video Kamera', 'yapi_nesne/Video_Kamera', 'Yapılar ve nesneler'
+AD, DOSYA, KAT = 'Video Kamera', 'hava/Video_Kamera', 'Hava araçları'
+ESKI = ['yapi_nesne/Video_Kamera.glb', 'yapi_nesne/Video_Kamera_Gun.glb']  # sehpalı ilk sürüm
+ORTA = .085  # kamera yüksekliğinin yarısı: ortası orijine
 BAS_Y = 1.36                      # sehpa başı (kameranın dönüş noktası), m
 AYAK_R, AYAK_Y = .62, 1.22        # ayak uçlarının yarıçapı ve ayak bileziği yüksekliği
 RENK = {'ayak': '#2b2c30', 'metal': '#7d8086', 'kolon': '#3a3c40', 'govde': '#cfd1d3', 'mercek': '#3c3d40', 'siper': '#242427', 'turuncu': '#f08a30', 'tutamak': '#2f3034'}
@@ -66,19 +68,17 @@ def kaynak_kamera(K):  # kullanıcının kamerası: doku rengi -> malzeme, merce
     im = j['images'][j['textures'][j['materials'][pr['material']]['pbrMetallicRoughness']['baseColorTexture']['index']]['source']]; v = j['bufferViews'][im['bufferView']]
     T = Image.open(io.BytesIO(B[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']])).convert('RGB'); W, H = T.size; px = T.load()
     xs, zs = P[0::3], P[2::3]; cz = (min(xs) + max(xs)) / 2  # dönünce x -> -z: yanal ortalama
-    don = lambda x, y, z: (z, y + .015, -(x - cz))           # Ry(90°): +Z (mercek) -> +X; tabla payı 1,5 cm
+    cy = (min(P[1::3]) + max(P[1::3])) / 2; don = lambda x, y, z: (z, y - cy, -(x - cz))  # Ry(90°): +Z (mercek) -> +X; ortası orijinde
     for t in range(0, len(I), 3):
         i0, i1, i2 = I[t:t + 3]; u = (UV[2 * i0] + UV[2 * i1] + UV[2 * i2]) / 3; w = (UV[2 * i0 + 1] + UV[2 * i1 + 1] + UV[2 * i2 + 1]) / 3
         c = px[min(W - 1, max(0, int(u * W))), min(H - 1, max(0, int(w * H)))]; renk = '#%02x%02x%02x' % c
         q = [don(*P[3 * i:3 * i + 3]) for i in (i0, i1, i2)]; nn = N[3 * i0:3 * i0 + 3]; K.ucgen(renk, *q, n=[nn[2], nn[1], -nn[0]])
-    kutu(K, RENK['metal'], -.06, 0, -.045, .06, .015, .045)  # tabla
 
 def pan_kolu(K, n): boru(K, RENK['tutamak'], [-.04, -.03, 0], [-.46, -.12, .05], .011, .011, n)
 
-def basit_kamera(K):
-    kutu(K, RENK['govde'], -.13, .035, -.055, .09, .155, .055); kutu(K, RENK['mercek'], .09, .05, -.045, .17, .14, .045); kutu(K, RENK['turuncu'], .09, .048, -.047, .1, .142, .047)
-    kutu(K, RENK['siper'], .17, .04, -.065, .225, .15, .065); kutu(K, RENK['tutamak'], -.06, .155, -.015, .06, .185, .015); kutu(K, RENK['siper'], -.18, .07, -.03, -.13, .13, .03)
-    kutu(K, RENK['metal'], -.06, 0, -.045, .06, .035, .045)
+def basit_kamera(K, y=-.095):  # ortası orijinde
+    kutu(K, RENK['govde'], -.13, .035 + y, -.055, .09, .155 + y, .055); kutu(K, RENK['mercek'], .09, .05 + y, -.045, .17, .14 + y, .045); kutu(K, RENK['turuncu'], .09, .048 + y, -.047, .1, .142 + y, .047)
+    kutu(K, RENK['siper'], .17, .04 + y, -.065, .225, .15 + y, .065); kutu(K, RENK['tutamak'], -.06, .155 + y, -.015, .06, .185 + y, .015); kutu(K, RENK['siper'], -.18, .07 + y, -.03, -.13, .13 + y, .03)
 
 def duz_govde(K, y):  # 2B gövde: üç ayak şeridi ve merkez
     w = .03
@@ -95,18 +95,17 @@ def duz_kamera(K, y):  # 2B silah: kamera dikdörtgeni, mercek, siper ve görü�
     for (renk, x_0, z_0, x_1, z_1, dy) in (('#121518', -.15, -.075, .25, .075, .004), (RENK['govde'], -.13, -.055, .09, .055, .008), (RENK['mercek'], .09, -.045, .17, .045, .008), (RENK['siper'], .17, -.065, .225, .065, .008), (RENK['tutamak'], -.06, -.015, .06, .015, .012)):
         K.cokgen(renk, dik(x_0, z_0, x_1, z_1, y + dy), [0, 1, 0])
 
-def kayit(v, tri, olcu, gp):
-    v.update({'category': KAT, 'kind': 'gun', 'files': {'body': DOSYA + '.glb', 'gun': DOSYA + '_Gun.glb'}, 'gunPivot': gp, 'gunParent': 'body', 'origin': 'ground', 'triangles': tri,
-              'note': 'Üç ayaklı sehpada video kamera; kamera pan başıyla birlikte döner'})
+def kayit(v, tri):
+    for k in ('gunPivot', 'gunParent', 'note', 'source', 'fixedTurretPivot'): v.pop(k, None)
+    v.update({'category': KAT, 'kind': 'body', 'files': {'body': DOSYA + '.glb'}, 'origin': 'center', 'triangles': {'body': tri},
+              'note': 'Havada gezen video kamera; tek parça, bütün olarak yön değiştirir'})
     return v
 
 def ikon(dosya_svg, dosya_png):  # basit paketin tepeden ikonu
     from PIL import Image, ImageDraw
-    V = 1.5; S = 256; k = S / V; q = lambda x, z: (S / 2 + z * k, S / 2 - x * k)
+    V = .5; S = 256; k = S / V; q = lambda x, z: (S / 2 + z * k, S / 2 - x * k)
     im = Image.new('RGBA', (S * 4, S * 4), (0, 0, 0, 0)); d = ImageDraw.Draw(im); q4 = lambda x, z: tuple(4 * c for c in q(x, z))
     yollar = []
-    for kk in range(3):
-        a = 2 * math.pi * kk / 3; d.line([q4(0, 0), q4(AYAK_R * math.cos(a), -AYAK_R * math.sin(a))], fill=RENK['ayak'], width=int(4 * .035 * k)); yollar.append(f'<line x1="0" y1="0" x2="{-AYAK_R * math.sin(a):.3f}" y2="{-AYAK_R * math.cos(a):.3f}" stroke="{RENK["ayak"]}" stroke-width=".035"/>')
     for renk, x0, z0, x1, z1 in ((RENK['govde'], -.13, -.055, .09, .055), (RENK['mercek'], .09, -.045, .17, .045), (RENK['siper'], .17, -.065, .225, .065)):
         d.rectangle([q4(x1, z0), q4(x0, z1)], fill=renk, outline='#121518', width=6); yollar.append(f'<rect x="{z0}" y="{-x1}" width="{z1 - z0:.3f}" height="{x1 - x0:.3f}" fill="{renk}" stroke="#121518" stroke-width=".01"/>')
     im.resize((S, S), Image.LANCZOS).save(dosya_png)
@@ -116,21 +115,25 @@ def ikon(dosya_svg, dosya_png):  # basit paketin tepeden ikonu
 if __name__ == '__main__':
     kip = sys.argv[1] if len(sys.argv) > 1 else '3b'
     if kip == '3b':
-        for pk, n in (('modeller', 8), ('basit', 4)):
-            G = Kova(); sehpa(G, n); S_ = Kova()
-            (kaynak_kamera if pk == 'modeller' else basit_kamera)(S_); pan_kolu(S_, n)
-            tb = yaz(f'{KOK}/{pk}/{DOSYA}.glb', 'Video_Kamera', G.parcalar()); tg = yaz(f'{KOK}/{pk}/{DOSYA}_Gun.glb', 'Video_Kamera_Gun', S_.parcalar())
-            mf = f'{KOK}/{pk}/manifest.json'; m = json.load(open(mf)); olcu = [round(2 * AYAK_R * .87, 2), round(BAS_Y + .2, 2), round(2 * AYAK_R, 2)]
-            v = kayit(m['names'].setdefault(AD, {}), {'body': tb, 'gun': tg}, olcu, [0.0, BAS_Y, 0.0])
-            if pk == 'modeller': v['bodySize_LHW_m'] = olcu; v['source'] = 'araclar/kaynak/video_kamera.glb (kullanıcı), sehpa eklendi'
+        for pk in ('modeller', 'basit'):
+            K = Kova(); (kaynak_kamera if pk == 'modeller' else basit_kamera)(K)
+            tb = yaz(f'{KOK}/{pk}/{DOSYA}.glb', 'Video_Kamera', K.parcalar())
+            mf = f'{KOK}/{pk}/manifest.json'; m = json.load(open(mf)); olcu = [.28, .17, .19]
+            v = kayit(m['names'].setdefault(AD, {}), tb)
+            if pk == 'modeller': v['bodySize_LHW_m'] = olcu; v['source'] = 'araclar/kaynak/video_kamera.glb (kullanıcı)'
             else:
-                v['simple'] = True; v['detailedSize_LHW_m'] = olcu; os.makedirs(f'{KOK}/basit/ikon_svg/yapi_nesne', exist_ok=True); os.makedirs(f'{KOK}/basit/ikon_png/yapi_nesne', exist_ok=True)
+                v['simple'] = True; v['detailedSize_LHW_m'] = olcu; os.makedirs(f'{KOK}/basit/ikon_svg/hava', exist_ok=True); os.makedirs(f'{KOK}/basit/ikon_png/hava', exist_ok=True)
                 V = ikon(f'{KOK}/basit/ikon_svg/{DOSYA}.svg', f'{KOK}/basit/ikon_png/{DOSYA}.png'); v['icon'] = {'svg': f'ikon_svg/{DOSYA}.svg', 'png': f'ikon_png/{DOSYA}.png', 'viewSize_m': V, 'view': 'top'}
-            json.dump(m, open(mf, 'w'), ensure_ascii=False, indent=1); print(pk, 'gövde', tb, 'kamera', tg, 'üçgen')
+                for f in ('ikon_svg/yapi_nesne/Video_Kamera.svg', 'ikon_png/yapi_nesne/Video_Kamera.png'):
+                    if os.path.exists(f'{KOK}/basit/{f}'): os.remove(f'{KOK}/basit/{f}')
+            for f in ESKI:
+                if os.path.exists(f'{KOK}/{pk}/{f}'): os.remove(f'{KOK}/{pk}/{f}')
+            json.dump(m, open(mf, 'w'), ensure_ascii=False, indent=1); print(pk, tb, 'üçgen')
     else:
-        G = Kova(); duz_govde(G, .32); S_ = Kova(); duz_kamera(S_, 0.0)
-        tb = yaz(f'{KOK}/2b/{DOSYA}.glb', 'Video_Kamera', G.parcalar()); tg = yaz(f'{KOK}/2b/{DOSYA}_Gun.glb', 'Video_Kamera_Gun', S_.parcalar())
+        K = Kova(); duz_kamera(K, .42); tb = yaz(f'{KOK}/2b/{DOSYA}.glb', 'Video_Kamera', K.parcalar())
+        for f in ESKI:
+            if os.path.exists(f'{KOK}/2b/{f}'): os.remove(f'{KOK}/2b/{f}')
         mf = f'{KOK}/2b/manifest.json'; m = json.load(open(mf)); mB = json.load(open(f'{KOK}/basit/manifest.json'))
         e = m['names'].setdefault(AD, json.loads(json.dumps(mB['names'][AD]))); e.pop('icon', None)
-        kayit(e, {'body': tb, 'gun': tg}, None, [0.0, .34, 0.0]); e.update({'flat2d': True, 'symbol2d': 'kamera'})
-        json.dump(m, open(mf, 'w'), ensure_ascii=False, indent=1); print('2b gövde', tb, 'kamera', tg)
+        kayit(e, tb); e.update({'flat2d': True, 'symbol2d': 'kamera'}); e.pop('symbol2d_alt', None)
+        json.dump(m, open(mf, 'w'), ensure_ascii=False, indent=1); print('2b', tb, 'üçgen')
