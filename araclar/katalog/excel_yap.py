@@ -14,6 +14,7 @@ def grup(i,u):
         t,_,n=alt.partition('×'); ad=ASK.get(t,t)+(f' ({ {"2":"tim","3":"manga","4":"takım","5":"kısım"}.get(n,n)}: {n} işaret)' if n else '')
         return ('asker',alt),ad,'Hafif silah işareti'+(' (ok)' if t=='tufek' else ' (ok + çizgi)' if t=='mt' else ' (kısa ok)' if t=='tabanca' else ' (ok + şapka + çizgi)' if t=='tas' else ' (ok + siyah daire)' if t=='bomba' else ': Y figürü' if t=='silahsiz' else '')
     if k=='hava': return ('hava',alt),{'uçak':'Uçak','helikopter':'Helikopter','İHA':'İHA','drone':'Drone / FPV','paramotor':'Paramotor'}[alt],{'uçak':'Gövde, ok kanat, kuyruk','helikopter':'Gövde, kuyruk, kalın rotor palleri ve kuyruk rotoru','İHA':'İnce gövde, uzun düz kanat','drone':'Dört kol ve pervane','paramotor':'Kanat yayı ve pilot'}[alt]
+    if k=='kamera': return ('kamera',''),'Video kamera','Üç ayaklı sehpa ve kamera; yarı saydam sarı görüş açısı kamerayla döner'
     if k=='hedef':
         import sys as _s; _s.path.insert(0,'/home/claude/birlik-sahasi/araclar'); import hedef_yap as _h
         t,C=_h.HEDEF[u['k']][1][0]; return ('hedef',u['k']),u['ad'],_h.HEDEF[u['k']][2]+('; tuğla desenli' if any(x=='t' for x,_ in _h.HEDEF[u['k']][1]) else '; çöl kamuflajlı')+' silüet, haritaya yatırılmış'
@@ -52,6 +53,7 @@ YAP={'Zırhlı taktik tekerlekli araç':'2B\'de silahın dönüş noktası geriy
      'ZPT (zırhlı personel taşıyıcı)':'Silah kulesi 2B\'ye eklendi (M113 A1, M113 A2, GZPT-FNSS, Gelişmiş ZPT); kule dönüyor ve hasar alabiliyor.',
      'Helikopter Hedefi':'Tank hedefleri çalışmanızı paylaşırsanız hedef sembollerini ona göre düzenleriz.'}
 for _a in ('Tank Cephe Hedefi','Sütre Gerisindeki Tank Cephe Hedefi','Tank Geniş Cephe Hedefi','Tank Kule Hedefi','Helikopter Hedefi'): YAP[_a]='Paylaştığınız PDF\'e göre yeniden çizildi: gerçek ölçüde, kamuflaj desenli silüet (basit 3B pano ve 2B).'
+YAP['Video kamera']='Yeni: gönderdiğiniz kamera üç ayaklı sehpaya oturtuldu; kamera sehpa başında döner. Ayrıntılı (doku renkleri malzemeye aktarıldı), basit ve 2B.'
 for _a in ('ZMA Cephe Hedefi','ZMA Geniş Cephe Hedefi','Kamyon Cephe Hedefi','Tanksavar Hedefi','Avcı Hedefi','Terörist Unsur Barınağı Hedefi','Beton Barikat Hedefi','Bina İçerisinde Terörist Hedefi'): YAP[_a]='Yeni: PDF\'teki ölçüyle basit 3B pano ve 2B sembol olarak eklendi (ayrıntılı modeli yok).'
 # --- 1. sayfa: tek örnek, dört taraf, dört durum ---
 ws0.column_dimensions['A'].width=26
@@ -95,7 +97,7 @@ def dolu(f):  # 2B GLB'de çizilmiş üçgen var mı
     A=j['accessors']; return any(max(x-y for x,y in zip(A[p['attributes']['POSITION']]['max'],A[p['attributes']['POSITION']]['min']))>.01 for m_ in j.get('meshes',[]) for p in m_['primitives'])  # boş yer tutucu üçgen sayılmaz
 r=3; yazilan=0
 for g,d in G.items():
-    if d['ad'] not in DEG and d['ad'] not in ('Zırhlı tekerlekli araç',) and g[0]!='hedef': continue  # kullanıcının çıkardığı alan/hat satırları
+    if d['ad'] not in DEG and d['ad'] not in ('Zırhlı tekerlekli araç',) and g[0] not in ('hedef','kamera'): continue  # kullanıcının çıkardığı alan/hat satırları
     v=M2['names'].get(L[d['i']]['k']) or M2['types'][L[d['i']]['k']]; kuleli=any(dolu(v['files'][p]) for p in ('turret','gun') if v['files'].get(p)) or ekdugum(v['files']['body'])
     im=XImg(f"ikon_renksiz/{d['i']:03d}.png"); im.width=im.height=96; ws.add_image(im,f'A{r}')
     for j in range(4):

@@ -7308,6 +7308,32 @@
     "gun": 1220
    },
    "ownship": "Kirpi 1 gövdesi, M60 SARP DUAL silahı"
+  },
+  "Video Kamera": {
+   "category": "Yapılar ve nesneler",
+   "kind": "gun",
+   "files": {
+    "body": "yapi_nesne/Video_Kamera.glb",
+    "gun": "yapi_nesne/Video_Kamera_Gun.glb"
+   },
+   "gunPivot": [
+    0.0,
+    1.36,
+    0.0
+   ],
+   "gunParent": "body",
+   "origin": "ground",
+   "triangles": {
+    "body": 368,
+    "gun": 8812
+   },
+   "note": "Üç ayaklı sehpada video kamera; kamera pan başıyla birlikte döner",
+   "bodySize_LHW_m": [
+    1.08,
+    1.56,
+    1.24
+   ],
+   "source": "araclar/kaynak/video_kamera.glb (kullanıcı), sehpa eklendi"
   }
  }
 }
