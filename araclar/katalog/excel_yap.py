@@ -14,7 +14,7 @@ def grup(i,u):
         t,_,n=alt.partition('×'); ad=ASK.get(t,t)+(f' ({ {"2":"tim","3":"manga","4":"takım","5":"kısım"}.get(n,n)}: {n} işaret)' if n else '')
         return ('asker',alt),ad,'Hafif silah işareti'+(' (ok)' if t=='tufek' else ' (ok + çizgi)' if t=='mt' else ' (kısa ok)' if t=='tabanca' else ' (ok + şapka + çizgi)' if t=='tas' else ' (ok + siyah daire)' if t=='bomba' else ': Y figürü' if t=='silahsiz' else '')
     if k=='hava': return ('hava',alt),{'uçak':'Uçak','helikopter':'Helikopter','İHA':'İHA','drone':'Drone / FPV','paramotor':'Paramotor'}[alt],{'uçak':'Gövde, ok kanat, kuyruk','helikopter':'Gövde, kuyruk, kalın rotor palleri ve kuyruk rotoru','İHA':'İnce gövde, uzun düz kanat','drone':'Dört kol ve pervane','paramotor':'Kanat yayı ve pilot'}[alt]
-    if k=='kamera': return ('kamera',''),'Video kamera','Havada gezen kamera (Hava araçları); yarı saydam sarı görüş açısı kamerayla döner'
+    if k=='kamera': return ('kamera',''),'Video kamera','Havada gezen kamera (Hava araçları); tepeden kamera çizimi, hüzme yok'
     if k=='hedef':
         import sys as _s; _s.path.insert(0,'/home/claude/birlik-sahasi/araclar'); import hedef_yap as _h
         t,C=_h.HEDEF[u['k']][1][0]; return ('hedef',u['k']),u['ad'],_h.HEDEF[u['k']][2]+('; tuğla desenli' if any(x=='t' for x,_ in _h.HEDEF[u['k']][1]) else '; çöl kamuflajlı')+' silüet, haritaya yatırılmış'
@@ -53,7 +53,7 @@ YAP={'Zırhlı taktik tekerlekli araç':'2B\'de silahın dönüş noktası geriy
      'ZPT (zırhlı personel taşıyıcı)':'Silah kulesi 2B\'ye eklendi (M113 A1, M113 A2, GZPT-FNSS, Gelişmiş ZPT); kule dönüyor ve hasar alabiliyor.',
      'Helikopter Hedefi':'Tank hedefleri çalışmanızı paylaşırsanız hedef sembollerini ona göre düzenleriz.'}
 for _a in ('Tank Cephe Hedefi','Sütre Gerisindeki Tank Cephe Hedefi','Tank Geniş Cephe Hedefi','Tank Kule Hedefi','Helikopter Hedefi'): YAP[_a]='Paylaştığınız PDF\'e göre yeniden çizildi: gerçek ölçüde, kamuflaj desenli silüet (basit 3B pano ve 2B).'
-YAP['Video kamera']='Yeni: gönderdiğiniz kamera havada gezen hava aracı olarak eklendi (sehpa yok, sahada 4 m yükseklikte uçar, tek parça döner). Ayrıntılı (doku renkleri malzemeye aktarıldı), basit ve 2B.'
+YAP['Video kamera']='Yeni: gönderdiğiniz kamera havada gezen hava aracı olarak eklendi (sehpa yok, sahada 4 m yükseklikte uçar, tek parça döner). 2B hüzme kaldırıldı. Ayrıntılı (doku renkleri malzemeye aktarıldı), basit ve 2B.'
 for _a in ('ZMA Cephe Hedefi','ZMA Geniş Cephe Hedefi','Kamyon Cephe Hedefi','Tanksavar Hedefi','Avcı Hedefi','Terörist Unsur Barınağı Hedefi','Beton Barikat Hedefi','Bina İçerisinde Terörist Hedefi'): YAP[_a]='Yeni: PDF\'teki ölçüyle basit 3B pano ve 2B sembol olarak eklendi (ayrıntılı modeli yok).'
 # --- 1. sayfa: tek örnek, dört taraf, dört durum ---
 ws0.column_dimensions['A'].width=26

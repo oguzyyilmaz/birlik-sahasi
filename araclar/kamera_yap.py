@@ -88,10 +88,9 @@ def duz_govde(K, y):  # 2B gövde: üç ayak şeridi ve merkez
         K.dortgen(RENK['ayak'], A_, D_, C_, B_, n=[0, 1, 0])
     K.cokgen(RENK['metal'], [[.08 * math.cos(2 * math.pi * k / 16), y + .002, .08 * math.sin(2 * math.pi * k / 16)] for k in range(16)], [0, 1, 0])
 
-def duz_kamera(K, y):  # 2B silah: kamera dikdörtgeni, mercek, siper ve görüş açısı (yarı saydam)
+def duz_kamera(K, y):  # 2B kamera: dikdörtgen, mercek, siper (hüzme yok)
     dik = lambda x0, z0, x1, z1, yy: [[x0, yy, z0], [x1, yy, z0], [x1, yy, z1], [x0, yy, z1]]
     a = math.radians(22); L = 3.2; x0 = .23
-    K.cokgen('#ffd84d', [[x0, y, 0], [x0 + L, y, -L * math.tan(a)], [x0 + L, y, L * math.tan(a)]], [0, 1, 0], alfa=.28, ad='desen_gorus')
     for (renk, x_0, z_0, x_1, z_1, dy) in (('#121518', -.15, -.075, .25, .075, .004), (RENK['govde'], -.13, -.055, .09, .055, .008), (RENK['mercek'], .09, -.045, .17, .045, .008), (RENK['siper'], .17, -.065, .225, .065, .008), (RENK['tutamak'], -.06, -.015, .06, .015, .012)):
         K.cokgen(renk, dik(x_0, z_0, x_1, z_1, y + dy), [0, 1, 0])
 
