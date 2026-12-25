@@ -31,7 +31,7 @@ h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800
 .kapat{background:none;width:44px;padding:10px}
 #taraf{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:6px;padding:0 16px 10px}#taraf button{border:3px solid transparent;padding:7px}#taraf button[aria-pressed=true]{border-color:var(--ink)}#taraf button:nth-child(1){background:#5d6247}#taraf button:nth-child(2){background:#0089b8}#taraf button:nth-child(3){background:#c8261f}#taraf button:nth-child(4){background:#178a2e}#kF{padding:0 16px 16px;display:grid;gap:10px}#kF small{color:var(--dim);font-size:14px}#kH{color:var(--imha);font-size:15px}#kIn{width:100%}#ara{margin:0 16px 8px}#ara,#kIn{background:#072a32;border:2px solid var(--line);border-radius:6px;padding:8px 12px;min-height:44px;font:600 16px/1.2 Saira,'Segoe UI',sans-serif;color:inherit;user-select:text;-webkit-user-select:text}#ara::placeholder{color:var(--dim)}#kat{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;flex:none;scrollbar-width:thin}#kat button{flex:none;padding:8px 12px;min-height:40px;font-size:15px}#kat button[aria-pressed=true]{background:var(--ink);color:#0a3640}
 #liste{overflow-y:auto;padding:0 16px 16px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}#liste p{color:var(--dim);padding:8px 0}
-.izg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.izg button{padding:4px 4px 8px;font-size:14px;overflow-wrap:anywhere;hyphens:auto;display:grid;justify-items:center;align-content:start;gap:2px}.izg i{display:block;width:100%;aspect-ratio:8/5;background-image:url(resimler.webp?v=20261225a);background-size:1700% auto}
+.izg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.izg button{padding:4px 4px 8px;font-size:14px;overflow-wrap:anywhere;hyphens:auto;display:grid;justify-items:center;align-content:start;gap:2px}.izg i{display:block;width:100%;aspect-ratio:8/5;background-image:url(resimler.webp?v=20261225b);background-size:1700% auto}
 #ayar,#konum{top:68px;left:16px;width:320px}#ayar .ic{padding:0 16px 16px;display:grid;gap:14px}#ayar label{display:grid;gap:4px}#ayar input[type=range]{width:100%;height:32px;accent-color:var(--acc);margin:0}#ayar .kut{grid-template-columns:24px 1fr;align-items:start;gap:10px}#ayar .kut input{width:22px;height:22px;margin:1px 0;accent-color:var(--acc)}
 #ayar small{color:var(--dim);font-size:14px}
 </style>
@@ -45,7 +45,7 @@ h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800
 <label class="kut" for="kilit"><input type="checkbox" id="kilit"><span>Hasarlı parça çalışmasın<br><small>Gövde hasarlıysa birlik gitmez, kule hasarlıysa dönmez.</small></span></label>
 <div style="display:grid;gap:6px"><span>Model sürümü</span><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px"><button id="bAyr" aria-pressed="true">Ayrıntılı</button><button id="bBas" aria-pressed="false">Basit</button><button id="b2B" aria-pressed="false">2B</button></div><small>Basit modeller çok az üçgenlidir, telefonda daha akıcı çalışır. 2B modeller yere yatırılmış üstten görünüm çizimleridir; harita 3B kalır. Saha yeniden yüklenir.</small></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><button id="bOrnek">Örnek saha</button><button id="bTemiz">Sahayı boşalt</button></div>
-<small>Sürükle: kamerayı çevir. Tekerlek ya da iki parmak: yaklaş, kaydır. Seçili birliği sürükle: yerini değiştir. Klavye: oklar gövde, Q ve E kule, Delete sil.</small></div></section>
+<small>Sürükle: kamerayı çevir. Tekerlek ya da iki parmak: yaklaş, kaydır. Seçili birliği sürükle: yerini değiştir. Klavye: oklar gövde, Q ve E kule, uçan birimde R ve F yükseklik, T ve G eğim, Delete sil.</small></div></section>
 
 <style>
 #pan{position:fixed;z-index:4;width:300px;background:var(--pan);border-radius:10px;box-shadow:0 10px 30px #0006;left:0;top:0}
@@ -57,7 +57,7 @@ h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800
 #bil{position:fixed;left:50%;top:72px;transform:translateX(-50%);background:var(--ink);color:#0a3640;border-radius:8px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;font-weight:600;z-index:8;width:max-content;max-width:calc(100% - 32px)}#bil span{padding:6px 8px 6px 0}#bil button{background:#0a3640;color:var(--ink);padding:8px 12px}
 @media(max-width:700px){#ust{padding:10px 12px}#ust .oyunL{display:inline-grid;place-items:center;min-height:44px;padding:0 14px;border-radius:6px;background:#bf3022;color:#fff;font-weight:600;text-decoration:none}#ust .oyunL:focus-visible{outline:3px solid var(--acc);outline-offset:2px}#ust h1{display:none}#menu,#ayar,#konum{left:0;right:0;bottom:0;top:auto;width:100%;border-radius:14px 14px 0 0;max-height:72%}#menu{height:72%}
 #pan{width:calc(100% - 16px);max-width:420px}#panI{grid-template-columns:128px 1fr;gap:10px;padding:0 10px 10px;align-items:center}#panI.tek{grid-template-columns:128px 1fr}#kad{width:128px;height:128px}#pR{display:grid;gap:8px}.hs button{font-size:14px;padding:4px 0}.par .s{grid-template-columns:1fr 44px 46px 44px}.par .s button{min-height:40px}#pad{right:8px;grid-template-columns:repeat(3,52px)}#pad button{height:50px}}
-@media(min-width:701px){#pR{display:grid;gap:12px}}
+@media(min-width:701px){#pR{display:grid;gap:12px}}.par.ek output{white-space:nowrap;font-size:18px}
 </style>
 <section id="pan" hidden aria-label="Seçili birlik"><header id="panB"><i id="pT"></i><h2 id="pA"></h2><button class="kapat" id="bSil" aria-label="Birliği sil"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h14M8 5V3h4v2M5 5l1 12h8l1-12M8.5 8.500v5M11.5 8.500v5"/></svg></button><button class="kapat" id="bKuc" aria-label="Paneli küçült" aria-expanded="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></button></header>
 <div id="panI"><svg id="kad" viewBox="-84 -84 168 168" aria-hidden="true"><circle r="80" fill="#072a32"/><g id="kN"></g>
@@ -69,14 +69,14 @@ h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800
 <div id="pad" aria-label="Yön okları"></div>
 <div id="bil" role="status" hidden><span id="bilM"></span><button id="bilG">Geri al</button></div>
 
-<script src="glb.js?v=20261225a"></script><script src="cizim.js?v=20261225a"></script>
+<script src="glb.js?v=20261225b"></script><script src="cizim.js?v=20261225b"></script>
 <script>
 { // ?k=enlem,boylam ya da ?harita ile açılınca Cesium haritası yüklenir
   const p = new URLSearchParams(location.search), C = 'https://cdn.jsdelivr.net/npm/cesium@1.146.0/Build/Cesium/', yuk = s => new Promise((r, h) => { const e = document.createElement('script'); e.src = s; e.onload = r; e.onerror = h; document.body.append(e); });
   (async () => {
-    if (p.has('k') || p.has('harita')) { window.CESIUM_BASE_URL = C; document.getElementById('yukM').textContent = 'Harita yükleniyor'; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = C + 'Widgets/widgets.css'; document.head.append(l); await yuk(C + 'Cesium.js'); await yuk('harita.js?v=20261225a'); window.CesiumCizim = CesiumCizim; }
-    else await yuk('harita.js?v=20261225a');
-    await yuk('saha.js?v=20261225a');
+    if (p.has('k') || p.has('harita')) { window.CESIUM_BASE_URL = C; document.getElementById('yukM').textContent = 'Harita yükleniyor'; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = C + 'Widgets/widgets.css'; document.head.append(l); await yuk(C + 'Cesium.js'); await yuk('harita.js?v=20261225b'); window.CesiumCizim = CesiumCizim; }
+    else await yuk('harita.js?v=20261225b');
+    await yuk('saha.js?v=20261225b');
   })().catch(() => { document.getElementById('yukM').textContent = 'Harita yüklenemedi. Bağlantını kontrol edip sayfayı yenile.'; document.getElementById('yukP').hidden = true; });
 }
 </script>
